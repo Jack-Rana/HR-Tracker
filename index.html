@@ -677,6 +677,57 @@ main{width:100%;max-width:880px;padding:12px 12px 92px}
   #contractors .pp:not(.lbl) > input,#mheGroups .pp:not(.lbl) > input{height:44px;min-height:44px;font-size:17px;border-radius:13px}
   #mheGroups .act.act-po .pp.pp1 > input{height:44px;min-height:44px;font-size:16px}
 }
+/* ---------- v4.0: Page 2 HR, Workforce & Shift Operations ---------- */
+main.p1-hidden,.p2-page[hidden],.ops-nav-btn[hidden],#quickNoteToggle[hidden]{display:none!important}
+.ops-nav-btn{position:fixed;right:74px;bottom:25px;z-index:1200;height:44px;max-width:calc(100vw - 88px);padding:0 14px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:linear-gradient(135deg,#17365d 0%,#1d4ed8 100%);color:#fff;font:800 12.5px/1.1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 20px rgba(23,54,93,.28),0 3px 0 #0f2442,inset 0 1px 0 rgba(255,255,255,.30);transition:transform .12s ease,box-shadow .12s ease}
+.ops-nav-btn:hover{filter:brightness(1.05)}
+.ops-nav-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0f2442}
+.p2-page{width:100%;max-width:980px;margin:0 auto;padding:14px 12px 48px}
+.p2-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 16px;margin-bottom:15px;border-radius:20px;background:linear-gradient(135deg,#17365d 0%,#1d4e89 55%,#0f6b78 100%);color:#fff;box-shadow:0 14px 28px rgba(23,54,93,.24),0 5px 0 #0e2442,inset 0 1px 0 rgba(255,255,255,.28)}
+.p2-topbar-title{font-size:16.5px;font-weight:800;line-height:1.2}
+.p2-topbar-sub{font-size:11.5px;color:rgba(255,255,255,.84);margin-top:2px}
+.p2-back-btn{border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.18);color:#fff;border-radius:12px;padding:9px 14px;min-height:40px;font:800 13px/1 inherit;cursor:pointer;white-space:nowrap}
+.p2-back-btn:hover{background:rgba(255,255,255,.28)}
+.p2-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px;padding-bottom:11px;border-bottom:1px solid rgba(203,213,225,.75)}
+.p2-lock-status{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+.p2-lock-status.is-unlocked{background:#dcfce7;color:#065f46;border-color:#86efac}
+.p2-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.p2-edit-btn{border:0;border-radius:12px;padding:9px 15px;min-height:40px;font:800 13px/1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#2563eb 0%,#1d4ed8 100%);color:#fff;box-shadow:0 4px 0 #1e3a8a,0 6px 14px rgba(37,99,235,.22)}
+.p2-edit-btn.is-editing{background:linear-gradient(180deg,#1aa16e 0%,#16845b 100%);box-shadow:0 4px 0 #0f5c3f,0 6px 14px rgba(22,132,91,.24)}
+.p2-edit-btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(15,35,65,.2)}
+.p2-reset-btn{border:1px solid #cbd7e8;background:#fff;color:#17365d;border-radius:11px;padding:9px 12px;min-height:40px;font:700 12px/1 inherit;cursor:pointer}
+.p2-tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1.5px solid #334155;background:#fff;box-shadow:0 6px 18px rgba(19,41,75,.07);transition:box-shadow .2s ease,border-color .2s ease}
+#p2TablesCard.is-edit-mode .p2-tbl-wrap{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12),0 8px 20px rgba(37,99,235,.08)}
+table.p2-tbl{width:100%;border-collapse:collapse;min-width:650px;font-size:13px;font-variant-numeric:tabular-nums;color:#0f172a}
+table.p2-tbl.cl-tbl{min-width:520px}
+table.p2-tbl th,table.p2-tbl td{border:1px solid #475569;padding:6px 8px;text-align:center;vertical-align:middle}
+table.p2-tbl .p2-tbl-banner th{background:linear-gradient(180deg,#eef5ff 0%,#e2ecf9 100%);color:#13294b;font-size:14px;font-weight:900;padding:9px 10px}
+table.p2-tbl .p2-tbl-cols th{background:#f8fafc;color:#1e293b;font-size:12.5px;font-weight:800;padding:7px 8px;white-space:nowrap}
+table.p2-tbl td.sno{font-weight:800;width:48px;background:#fafcff}
+table.p2-tbl td.vendor,table.p2-tbl td.loc{font-weight:800;background:#fafcff;color:#13294b}
+table.p2-tbl td.veh,table.p2-tbl td.cname{font-weight:700;text-align:left;padding-left:10px}
+table.p2-tbl tr.total-row td{background:#eef5ff;font-weight:900;font-size:13.5px;color:#13294b;border-top:2px solid #334155}
+.p2-val{display:block;font-weight:700;min-height:20px}
+.p2-val.num{font-weight:800;font-size:13.5px}
+.p2-val.remark-view{text-align:left;font-weight:600;font-size:12.5px;color:#334155;min-width:110px}
+.p2-in{width:100%;max-width:74px;height:34px;min-height:34px!important;border:1.5px solid #93c5fd;border-radius:7px;text-align:center;font:800 13px/1 inherit;font-variant-numeric:tabular-nums;padding:2px 4px!important;outline:none;background:#eff6ff;color:#13294b;box-shadow:none!important}
+.p2-in.actual{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
+.p2-in.ps{background:#fff;border-color:#cbd5e1}
+.p2-in.ps.is-decimal-empty{background:#fffbeb;border:1.5px dashed #f59e0b}
+.p2-in.txt{max-width:none;min-width:72px;font-weight:700;background:#f8fafc;border-color:#cbd5e1;text-align:left;padding:4px 7px!important}
+.p2-in.sno-in{max-width:44px;background:#fff;border-color:#cbd5e1}
+.p2-in.remark-in{max-width:none;min-width:120px;font-weight:600;font-size:12px!important;background:#fff;border-color:#cbd5e1;text-align:left;padding:4px 7px!important}
+.p2-in:focus{border-color:#2563eb;box-shadow:0 0 0 2.5px rgba(37,99,235,.18)!important;background:#fff}
+.p2-gap{font-weight:800;color:#b45309;min-width:46px}
+.p2-gap.zero{color:#15803d}
+.p2-toast{font-size:12px;font-weight:700;color:#065f46;min-height:18px;margin-top:8px}
+@media(max-width:600px){
+  .ops-nav-btn{right:70px;bottom:19px;height:44px;max-width:calc(100vw - 82px);padding:0 12px;font-size:12px}
+  .p2-page{padding:10px 10px 40px}
+}
+@media(max-width:360px){
+  .ops-nav-btn{font-size:11px;padding:0 10px}
+}
 </style>
 </head>
 <body>
@@ -859,6 +910,84 @@ main{width:100%;max-width:880px;padding:12px 12px 92px}
 </footer>
 </main>
 
+<section id="page2Ops" class="p2-page" hidden aria-label="HR, Workforce and Shift Operations">
+  <div class="p2-topbar">
+    <div>
+      <div class="p2-topbar-title">🏢 HR, Workforce &amp; Shift Operations</div>
+      <div class="p2-topbar-sub">Apollo Supply Chain — FGS Operation (TBR &amp; LTR)</div>
+    </div>
+    <button type="button" class="p2-back-btn" id="p2BackBtn">← Back to Page 1</button>
+  </div>
+
+  <section class="card" id="p2TablesCard">
+    <div class="p2-toolbar">
+      <span class="p2-lock-status" id="p2LockStatus">🔒 Locked — View Only</span>
+      <div class="p2-btns">
+        <button type="button" class="p2-edit-btn" id="p2ToggleEditBtn">✏️ Edit Tables</button>
+        <button type="button" class="p2-reset-btn" id="p2ResetBtn">↻ Reset Default</button>
+      </div>
+    </div>
+
+    <div class="p2-tbl-wrap" style="margin-bottom:18px">
+      <table class="p2-tbl" aria-label="Apollo Supply chain MHE FGS Operation">
+        <thead>
+          <tr class="p2-tbl-banner"><th colspan="8">Apollo Supply chain -MHE-FGS- Operation(TBR&amp;LTR)</th></tr>
+          <tr class="p2-tbl-cols">
+            <th>S.NO</th>
+            <th>Vendor Name</th>
+            <th>Type of Vehicle</th>
+            <th>Plan</th>
+            <th>Actual</th>
+            <th>Gap</th>
+            <th>Per -Shift</th>
+            <th>Remark</th>
+          </tr>
+        </thead>
+        <tbody id="p2MheBody"></tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td colspan="2"></td>
+            <td style="text-align:left;padding-left:10px">Total</td>
+            <td id="p2MheTotPlan">67</td>
+            <td id="p2MheTotAct">54</td>
+            <td id="p2MheTotGap">13</td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="p2-tbl-wrap">
+      <table class="p2-tbl cl-tbl" aria-label="Apollo Supply chain CL FGS Operation">
+        <thead>
+          <tr class="p2-tbl-banner"><th colspan="6">Apollo Supply chain -CL'S-FGS- Operation(TBR&amp;LTR)</th></tr>
+          <tr class="p2-tbl-cols">
+            <th>S.NO</th>
+            <th>Location</th>
+            <th>Contract Name</th>
+            <th>Plan</th>
+            <th>Actual</th>
+            <th>Gap</th>
+          </tr>
+        </thead>
+        <tbody id="p2ClBody"></tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td colspan="2"></td>
+            <td style="text-align:left;padding-left:10px">Total</td>
+            <td id="p2ClTotPlan">271</td>
+            <td id="p2ClTotAct">308</td>
+            <td id="p2ClTotGap">0</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="p2-toast" id="p2Feedback" aria-live="polite"></div>
+  </section>
+</section>
+
 <div id="phoneDirectoryOverlay" class="directory-overlay" aria-hidden="true">
   <section class="directory-panel" role="dialog" aria-modal="true" aria-labelledby="directoryTitle">
     <div class="directory-header">
@@ -909,6 +1038,7 @@ main{width:100%;max-width:880px;padding:12px 12px 92px}
   </section>
 </div>
 
+<button type="button" id="openPage2Btn" class="ops-nav-btn" aria-label="Open HR, Workforce and Shift Operations page">HR, Workforce &amp; Shift Operations →</button>
 <button type="button" id="quickNoteToggle" class="quick-note-toggle" aria-controls="quickNoteDrawer" aria-expanded="false" title="Open quick note">🗒️</button>
 <aside id="quickNoteDrawer" class="quick-note-drawer" aria-hidden="true">
   <div class="quick-note-head">
@@ -3464,6 +3594,278 @@ $("directoryNumberOptions").addEventListener("click",e=>{
  if(c&&n)callDirectoryNumber(c,n);
 });
 
+</script>
+<script>
+(function(){
+  const P2_STORAGE_KEY = "hrManpowerPage2Ops_v1";
+  const DEFAULT_MHE = [
+    { sno: "1", vendor: "Watrana Rental", vehicles: [
+      { type: "RT", plan: 24, actual: 19, perShift: null, remark: "" },
+      { type: "FLT", plan: 4, actual: 3, perShift: "", remark: "" },
+      { type: "Clamp", plan: 6, actual: 5, perShift: null, remark: "" }
+    ]},
+    { sno: "2", vendor: "Fonty", vehicles: [
+      { type: "RT", plan: 6, actual: 6, perShift: null, remark: "" },
+      { type: "DDRT", plan: 6, actual: 6, perShift: null, remark: "" },
+      { type: "FLT", plan: 12, actual: 8, perShift: null, remark: "" }
+    ]},
+    { sno: "3", vendor: "SRS", vehicles: [
+      { type: "RT", plan: 6, actual: 4, perShift: null, remark: "" }
+    ]},
+    { sno: "4", vendor: "Gear", vehicles: [
+      { type: "Clamp", plan: 3, actual: 3, perShift: null, remark: "" }
+    ]}
+  ];
+  const DEFAULT_CL = [
+    { sno: "1", location: "Packing(TBR&LTR)", contracts: ["Krthik", "SRS", "GDS"], plan: 153, actual: 176 },
+    { sno: "2", location: "Loader&Unloader(TBR&LTR)", contracts: ["Krthik", "Sandhiya", "Aarambha", "UHS"], plan: 94, actual: 103 },
+    { sno: "3", location: "PDI", contracts: ["Krthik", "GDS"], plan: 24, actual: 29 }
+  ];
+
+  const byId = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+  const clone = obj => JSON.parse(JSON.stringify(obj));
+
+  function readP2State(){
+    try {
+      const raw = JSON.parse(localStorage.getItem(P2_STORAGE_KEY) || "null");
+      if (raw && Array.isArray(raw.mhe) && Array.isArray(raw.cl)) return raw;
+    } catch(e){}
+    return { mhe: clone(DEFAULT_MHE), cl: clone(DEFAULT_CL) };
+  }
+  function saveP2State(){
+    try {
+      localStorage.setItem(P2_STORAGE_KEY, JSON.stringify({ updatedAt: new Date().toISOString(), mhe: p2State.mhe, cl: p2State.cl }));
+      return true;
+    } catch(e){ return false; }
+  }
+
+  let p2State = readP2State();
+  let isEditMode = false;
+
+  function calcGap(plan, actual){ return Math.max(0, (Number(plan)||0) - (Number(actual)||0)); }
+  function calcPerShiftAuto(plan){
+    const p = Number(plan);
+    if (!Number.isFinite(p) || plan === "" || p <= 0) return { isWhole: true, val: "" };
+    if (p % 3 === 0) return { isWhole: true, val: String(p / 3) };
+    return { isWhole: false, val: "" };
+  }
+
+  function renderP2Tables(){
+    const card = byId("p2TablesCard"), badge = byId("p2LockStatus"), btn = byId("p2ToggleEditBtn");
+    card.classList.toggle("is-edit-mode", isEditMode);
+    badge.classList.toggle("is-unlocked", isEditMode);
+    badge.textContent = isEditMode ? "✏️ Edit Mode Active — Change any cell" : "🔒 Locked — Cells cannot be edited";
+    btn.classList.toggle("is-editing", isEditMode);
+    btn.textContent = isEditMode ? "🔒 Lock & Save Tables" : "✏️ Edit Tables";
+
+    let mRows = "";
+    p2State.mhe.forEach((grp, gi) => {
+      grp.vehicles.forEach((v, vi) => {
+        const auto = calcPerShiftAuto(v.plan);
+        const psVal = auto.isWhole ? auto.val : (v.perShift ?? "");
+        const gap = calcGap(v.plan, v.actual);
+        mRows += "<tr>";
+        if (vi === 0) {
+          if (isEditMode) {
+            mRows += `<td class="sno" rowspan="${grp.vehicles.length}"><input class="p2-in sno-in" type="text" data-p2-msno="${gi}" value="${esc(grp.sno)}" aria-label="S.NO"></td>`;
+            mRows += `<td class="vendor" rowspan="${grp.vehicles.length}"><input class="p2-in txt" type="text" data-p2-mven="${gi}" value="${esc(grp.vendor)}" aria-label="Vendor Name"></td>`;
+          } else {
+            mRows += `<td class="sno" rowspan="${grp.vehicles.length}">${esc(grp.sno)}</td>`;
+            mRows += `<td class="vendor" rowspan="${grp.vehicles.length}">${esc(grp.vendor)}</td>`;
+          }
+        }
+        if (isEditMode) {
+          mRows += `<td class="veh"><input class="p2-in txt" type="text" data-p2-mtype="${gi}:${vi}" value="${esc(v.type)}" aria-label="Type of Vehicle"></td>`;
+          mRows += `<td><input class="p2-in" type="text" inputmode="numeric" data-p2-mp="${gi}:${vi}" value="${esc(v.plan)}" aria-label="Plan"></td>`;
+          mRows += `<td><input class="p2-in actual" type="text" inputmode="numeric" data-p2-ma="${gi}:${vi}" value="${esc(v.actual)}" aria-label="Actual"></td>`;
+          mRows += `<td class="p2-gap ${gap===0?"zero":""}" data-p2-mg="${gi}:${vi}">${gap}</td>`;
+          mRows += `<td><input class="p2-in ps ${!auto.isWhole && psVal==="" ? "is-decimal-empty" : ""}" type="text" inputmode="decimal" data-p2-mps="${gi}:${vi}" value="${esc(psVal)}" placeholder="${!auto.isWhole ? "Fill" : ""}" ${auto.isWhole ? "readonly title='Auto Plan ÷ 3'" : "title='Decimal Plan ÷ 3 — fill manually'"} aria-label="Per Shift"></td>`;
+          mRows += `<td><input class="p2-in remark-in" type="text" data-p2-mr="${gi}:${vi}" value="${esc(v.remark)}" placeholder="Operation remark..." aria-label="Remark"></td>`;
+        } else {
+          mRows += `<td class="veh">${esc(v.type)}</td>`;
+          mRows += `<td><span class="p2-val num">${esc(v.plan)}</span></td>`;
+          mRows += `<td><span class="p2-val num">${esc(v.actual)}</span></td>`;
+          mRows += `<td class="p2-gap ${gap===0?"zero":""}">${gap}</td>`;
+          mRows += `<td><span class="p2-val num">${esc(psVal)}</span></td>`;
+          mRows += `<td><span class="p2-val remark-view">${esc(v.remark)}</span></td>`;
+        }
+        mRows += "</tr>";
+      });
+    });
+    byId("p2MheBody").innerHTML = mRows;
+
+    let cRows = "";
+    p2State.cl.forEach((grp, ci) => {
+      const gap = calcGap(grp.plan, grp.actual);
+      grp.contracts.forEach((cname, ki) => {
+        cRows += "<tr>";
+        if (ki === 0) {
+          if (isEditMode) {
+            cRows += `<td class="sno" rowspan="${grp.contracts.length}"><input class="p2-in sno-in" type="text" data-p2-csno="${ci}" value="${esc(grp.sno)}" aria-label="CL S.NO"></td>`;
+            cRows += `<td class="loc" rowspan="${grp.contracts.length}"><input class="p2-in txt" type="text" data-p2-cloc="${ci}" value="${esc(grp.location)}" aria-label="Location"></td>`;
+          } else {
+            cRows += `<td class="sno" rowspan="${grp.contracts.length}">${esc(grp.sno)}</td>`;
+            cRows += `<td class="loc" rowspan="${grp.contracts.length}">${esc(grp.location)}</td>`;
+          }
+        }
+        if (isEditMode) {
+          cRows += `<td class="cname"><input class="p2-in txt" type="text" data-p2-cname="${ci}:${ki}" value="${esc(cname)}" aria-label="Contract Name"></td>`;
+        } else {
+          cRows += `<td class="cname">${esc(cname)}</td>`;
+        }
+        if (ki === 0) {
+          if (isEditMode) {
+            cRows += `<td rowspan="${grp.contracts.length}"><input class="p2-in" type="text" inputmode="numeric" data-p2-cp="${ci}" value="${esc(grp.plan)}" aria-label="CL Plan"></td>`;
+            cRows += `<td rowspan="${grp.contracts.length}"><input class="p2-in actual" type="text" inputmode="numeric" data-p2-ca="${ci}" value="${esc(grp.actual)}" aria-label="CL Actual"></td>`;
+          } else {
+            cRows += `<td rowspan="${grp.contracts.length}"><span class="p2-val num">${esc(grp.plan)}</span></td>`;
+            cRows += `<td rowspan="${grp.contracts.length}"><span class="p2-val num">${esc(grp.actual)}</span></td>`;
+          }
+          cRows += `<td class="p2-gap ${gap===0?"zero":""}" rowspan="${grp.contracts.length}" data-p2-cg="${ci}">${gap}</td>`;
+        }
+        cRows += "</tr>";
+      });
+    });
+    byId("p2ClBody").innerHTML = cRows;
+    updateP2Totals();
+  }
+
+  function updateP2Totals(){
+    let mp=0, ma=0, mg=0;
+    p2State.mhe.forEach((grp, gi) => grp.vehicles.forEach((v, vi) => {
+      const p=Number(v.plan)||0, a=Number(v.actual)||0, g=calcGap(p,a);
+      mp+=p; ma+=a; mg+=g;
+      const gc=document.querySelector(`[data-p2-mg="${gi}:${vi}"]`);
+      if(gc){ gc.textContent=g; gc.className=`p2-gap ${g===0?"zero":""}`; }
+    }));
+    byId("p2MheTotPlan").textContent = mp;
+    byId("p2MheTotAct").textContent = ma;
+    byId("p2MheTotGap").textContent = mg;
+
+    let cp=0, ca=0, cg=0;
+    p2State.cl.forEach((grp, ci) => {
+      const p=Number(grp.plan)||0, a=Number(grp.actual)||0, g=calcGap(p,a);
+      cp+=p; ca+=a; cg+=g;
+      const gc=document.querySelector(`[data-p2-cg="${ci}"]`);
+      if(gc){ gc.textContent=g; gc.className=`p2-gap ${g===0?"zero":""}`; }
+    });
+    byId("p2ClTotPlan").textContent = cp;
+    byId("p2ClTotAct").textContent = ca;
+    byId("p2ClTotGap").textContent = cg;
+  }
+
+  function cleanDigits(str){ return String(str||"").replace(/[^\d]/g,""); }
+  function cleanDecimal(str){
+    const s = String(str||"").replace(/[^0-9.]/g,"");
+    const idx = s.indexOf(".");
+    return idx < 0 ? s : s.slice(0, idx+1) + s.slice(idx+1).replace(/\./g,"");
+  }
+
+  const p2Root = byId("page2Ops");
+  p2Root.addEventListener("input", e => {
+    e.stopPropagation();
+    if (!isEditMode) return;
+    const t = e.target;
+    if (t.dataset.p2Msno !== undefined) { p2State.mhe[Number(t.dataset.p2Msno)].sno = t.value; saveP2State(); return; }
+    if (t.dataset.p2Mven !== undefined) { p2State.mhe[Number(t.dataset.p2Mven)].vendor = t.value; saveP2State(); return; }
+    if (t.dataset.p2Mtype !== undefined) {
+      const [gi, vi] = t.dataset.p2Mtype.split(":").map(Number);
+      p2State.mhe[gi].vehicles[vi].type = t.value; saveP2State(); return;
+    }
+    if (t.dataset.p2Mp !== undefined || t.dataset.p2Ma !== undefined) {
+      const clean = cleanDigits(t.value);
+      if (t.value !== clean) t.value = clean;
+      const key = t.dataset.p2Mp ?? t.dataset.p2Ma;
+      const [gi, vi] = key.split(":").map(Number);
+      const v = p2State.mhe[gi].vehicles[vi];
+      if (t.dataset.p2Mp !== undefined) {
+        v.plan = clean === "" ? "" : Number(clean);
+        const auto = calcPerShiftAuto(v.plan);
+        const psEl = document.querySelector(`[data-p2-mps="${gi}:${vi}"]`);
+        if (psEl) {
+          if (auto.isWhole) {
+            psEl.value = auto.val; psEl.readOnly = true; psEl.placeholder = "";
+            psEl.classList.remove("is-decimal-empty"); v.perShift = null;
+          } else {
+            if (v.perShift == null) psEl.value = "";
+            psEl.readOnly = false; psEl.placeholder = "Fill";
+            psEl.classList.toggle("is-decimal-empty", psEl.value === "");
+          }
+        }
+      } else {
+        v.actual = clean === "" ? "" : Number(clean);
+      }
+      updateP2Totals(); saveP2State(); return;
+    }
+    if (t.dataset.p2Mps !== undefined) {
+      const clean = cleanDecimal(t.value);
+      if (t.value !== clean) t.value = clean;
+      const [gi, vi] = t.dataset.p2Mps.split(":").map(Number);
+      p2State.mhe[gi].vehicles[vi].perShift = clean;
+      t.classList.toggle("is-decimal-empty", clean === "");
+      saveP2State(); return;
+    }
+    if (t.dataset.p2Mr !== undefined) {
+      const [gi, vi] = t.dataset.p2Mr.split(":").map(Number);
+      p2State.mhe[gi].vehicles[vi].remark = t.value; saveP2State(); return;
+    }
+    if (t.dataset.p2Csno !== undefined) { p2State.cl[Number(t.dataset.p2Csno)].sno = t.value; saveP2State(); return; }
+    if (t.dataset.p2Cloc !== undefined) { p2State.cl[Number(t.dataset.p2Cloc)].location = t.value; saveP2State(); return; }
+    if (t.dataset.p2Cname !== undefined) {
+      const [ci, ki] = t.dataset.p2Cname.split(":").map(Number);
+      p2State.cl[ci].contracts[ki] = t.value; saveP2State(); return;
+    }
+    if (t.dataset.p2Cp !== undefined || t.dataset.p2Ca !== undefined) {
+      const clean = cleanDigits(t.value);
+      if (t.value !== clean) t.value = clean;
+      const ci = Number(t.dataset.p2Cp ?? t.dataset.p2Ca);
+      if (t.dataset.p2Cp !== undefined) p2State.cl[ci].plan = clean === "" ? "" : Number(clean);
+      else p2State.cl[ci].actual = clean === "" ? "" : Number(clean);
+      updateP2Totals(); saveP2State();
+    }
+  });
+  p2Root.addEventListener("change", e => e.stopPropagation());
+
+  byId("p2ToggleEditBtn").addEventListener("click", () => {
+    isEditMode = !isEditMode;
+    renderP2Tables();
+    if (!isEditMode) {
+      const ok = saveP2State();
+      byId("p2Feedback").textContent = ok
+        ? "🔒 All cells saved and locked. Tap 'Edit Tables' to unlock again."
+        : "🔒 Tables locked (device storage unavailable).";
+    } else {
+      byId("p2Feedback").textContent = "✏️ Tables unlocked. Edit any cell, then click 'Lock & Save Tables'.";
+    }
+  });
+
+  byId("p2ResetBtn").addEventListener("click", () => {
+    if (!confirm("Reset both Page 2 tables back to default template values?")) return;
+    p2State = { mhe: clone(DEFAULT_MHE), cl: clone(DEFAULT_CL) };
+    saveP2State();
+    renderP2Tables();
+    byId("p2Feedback").textContent = "↻ Default Page 2 table values restored.";
+  });
+
+  function switchToPage(pageNum){
+    const p1Main = document.querySelector("main");
+    const openBtn = byId("openPage2Btn");
+    const qToggle = byId("quickNoteToggle");
+    const qDrawer = byId("quickNoteDrawer");
+    const isP2 = pageNum === 2;
+    if (p1Main) p1Main.classList.toggle("p1-hidden", isP2);
+    if (openBtn) openBtn.hidden = isP2;
+    if (qToggle) qToggle.hidden = isP2;
+    if (isP2 && qDrawer) qDrawer.classList.remove("open");
+    p2Root.hidden = !isP2;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  byId("openPage2Btn").addEventListener("click", () => switchToPage(2));
+  byId("p2BackBtn").addEventListener("click", () => switchToPage(1));
+  renderP2Tables();
+})();
 </script>
 </body>
 </html>
