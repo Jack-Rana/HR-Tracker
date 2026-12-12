@@ -1771,7 +1771,7 @@ function submitCurrentShift(){
     writeSubmissions(all);
     $("combinedDate").value = displayDate(date);
     $("combinedDatePicker").value = date;
-    draftClear();
+    draftSave();
     setFinalSummaryDismissed(date, false);
     showSubmissionStatus();
     $("submissionFeedback").textContent = `${shift} submitted successfully for ${date}.`;
@@ -2955,17 +2955,21 @@ refresh();
 const DRAFT_KEY="hrManpowerDraft_v1";
 let draftTimer=null;
 function draftFields(){const f={};document.querySelectorAll("input,select,textarea").forEach(e=>{if(!e.id||/^(directory|backup|vendorContact|vis|reportDate|combinedDate|shift$)/.test(e.id))return;f[e.id]=e.value});return f}
-function draftSave(){
+function draftSave(forceMeta=false){
  draftTimer=null;
  try{
-  const hasData=[...document.querySelectorAll('input[type="number"]')].some(e=>e.value!=="")||$("shiftRemark").value.trim()!==""||$("quickRemark").value.trim()!=="";
-  if(!hasData){localStorage.removeItem(DRAFT_KEY);return;}
-  localStorage.setItem(DRAFT_KEY,JSON.stringify({savedAt:new Date().toISOString(),date:parseDisplayDate(val("reportDate")),shift:val("shift"),fields:draftFields()}));
+  const prev=draftRead();
+  const hasPresent=[...document.querySelectorAll('input[type="number"]')].some(e=>!isPlanFieldId(e.id)&&e.value!=="");
+  const hasRemark=$("shiftRemark").value.trim()!==""||$("quickRemark").value.trim()!=="";
+  const hasMeta=forceMeta||!!(prev&&prev.userPicked);
+  if(!hasPresent&&!hasRemark&&!hasMeta){localStorage.removeItem(DRAFT_KEY);return;}
+  localStorage.setItem(DRAFT_KEY,JSON.stringify({savedAt:new Date().toISOString(),date:parseDisplayDate(val("reportDate")),shift:val("shift"),userPicked:hasMeta,fields:draftFields()}));
  }catch(e){}
 }
 function draftQueue(e){
  if(e&&e.target&&/^(directory|vendorContact|vis)/.test(e.target.id||""))return;
- clearTimeout(draftTimer);draftTimer=setTimeout(draftSave,800);
+ if(e&&e.target&&/^(shift|reportDate|reportDatePicker)$/.test(e.target.id||"")){clearTimeout(draftTimer);draftSave(true);return;}
+ clearTimeout(draftTimer);draftTimer=setTimeout(()=>draftSave(),150);
 }
 function draftClear(){clearTimeout(draftTimer);draftTimer=null;try{localStorage.removeItem(DRAFT_KEY)}catch(e){}}
 function draftRead(){try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null");return d&&d.fields?d:null}catch(e){return null}}
@@ -3069,10 +3073,19 @@ function clearSavedPlan(){
   updateSavedPlanUI();
   $("planCopyFeedback").textContent="Saved Plan removed.";
 }
-autoSelectShiftDate();
-if(applySavedPlan()){ refresh(); }
+const activeDraft=draftRead();
+const draftAgeOk=activeDraft&&activeDraft.savedAt&&!isNaN(new Date(activeDraft.savedAt))&&(Date.now()-new Date(activeDraft.savedAt)<=7*86400000);
+if(draftAgeOk){
+  draftApply(activeDraft);
+  if(applySavedPlan()){ refresh(); }
+  $("autoShiftHint").textContent=`Kept active ${val("shift")} data (${val("reportDate")}). It stays saved until you tap Clear Form.`;
+  $("autoShiftHint").hidden=false;
+}else{
+  if(activeDraft) draftClear();
+  autoSelectShiftDate();
+  if(applySavedPlan()){ refresh(); }
+}
 updateSavedPlanUI();
-draftBannerCheck();
 /* ---------- v2.1 additions ---------- */
 function localIso(d){d=d||new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
 function planPairs(){
