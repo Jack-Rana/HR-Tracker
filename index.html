@@ -1347,17 +1347,21 @@ function displayDate(iso){
 }
 function fmtDate(){const iso=parseDisplayDate($("reportDate").value);return iso?displayDate(iso):$("reportDate").value.trim();}
 
+const CL_12H_NAMES=new Set(["SA","ASC","UHS"]);
 function makeReport(){
- const L=[`*📅 ${fmtDate()}  |  ${$("shift").value}*`];
- let clEnteredPlan=0;
+ const shiftName=$("shift").value;
+ let clEnteredPlan=0,has8hCl=false,has12hCl=false;
  const rows=[];
  contractors.forEach((n,i)=>{
   const v=val("c"+i), pl=val("cp"+i);
   if(v==="")return;
+  if(CL_12H_NAMES.has(n))has12hCl=true;else has8hCl=true;
   const effPl=pl===""?num(v):num(pl);
   clEnteredPlan+=effPl;
   rows.push(`${n.padEnd(8)}: ${v} / ${effPl} Plan`);
  });
+ const shiftLabel=(shiftName==="Shift C"&&has12hCl&&!has8hCl)?"Shift C (7:00 pm to 7:00 am)":shiftName;
+ const L=[`*📅 ${fmtDate()}  |  ${shiftLabel}*`];
  if(rows.length||val("contractorPlanTotal")!==""){
   L.push("","*👷 CONTRACTOR HC*");
   if(rows.length)L.push("```",...rows,"```");
