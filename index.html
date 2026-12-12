@@ -1305,22 +1305,22 @@ function fmtDate(){const iso=parseDisplayDate($("reportDate").value);return iso?
 
 function makeReport(){
  const L=[`*📅 ${fmtDate()}  |  ${$("shift").value}*`];
- let anyClPlan=val("contractorPlanTotal")!=="", clEnteredPlan=0;
+ let clEnteredPlan=0;
  const rows=[];
  contractors.forEach((n,i)=>{
   const v=val("c"+i), pl=val("cp"+i);
   if(v==="")return;
-  if(pl!=="")anyClPlan=true;
-  clEnteredPlan+=(pl===""?num(v):num(pl));
-  rows.push(`${n.padEnd(8)}: ${v}${pl!==""?" / "+pl+" Plan":""}`);
+  const effPl=pl===""?num(v):num(pl);
+  clEnteredPlan+=effPl;
+  rows.push(`${n.padEnd(8)}: ${v} / ${effPl} Plan`);
  });
  if(rows.length||val("contractorPlanTotal")!==""){
   L.push("","*👷 CONTRACTOR HC*");
   if(rows.length)L.push("```",...rows,"```");
-  L.push(`*TOTAL PRESENT : ${totalContractors()}*`);
-  if(anyClPlan)L.push(`*TOTAL PLAN : ${val("contractorPlanTotal")!==""?num(val("contractorPlanTotal")):clEnteredPlan}*`);
+  const clPlanOut=val("contractorPlanTotal")!==""?num(val("contractorPlanTotal")):clEnteredPlan;
+  L.push(`*TOTAL PLAN : ${clPlanOut}*`,`*TOTAL PRESENT : ${totalContractors()}*`);
  }
- let anyMhePlan=val("mhePlanTotal")!=="", mheEnteredPlan=0;
+ let mheEnteredPlan=0;
  const mheBlocks=[];
  groups.forEach((g,gi)=>{
   const vLines=[];
@@ -1333,9 +1333,9 @@ function makeReport(){
    });
    if(p!==""||aLines.length){
     if(p!==""){
-     if(pl!=="")anyMhePlan=true;
-     mheEnteredPlan+=(pl===""?num(p):num(pl));
-     vLines.push(`  ${vehicleLabel(gi,vi)} : ${p}${pl!==""?" / "+pl+" Plan":""}`);
+     const effMPl=pl===""?num(p):num(pl);
+     mheEnteredPlan+=effMPl;
+     vLines.push(`  ${vehicleLabel(gi,vi)} : ${p} / ${effMPl} Plan`);
     }else{
      vLines.push(`  ${vehicleLabel(gi,vi)} :`);
     }
@@ -1347,7 +1347,7 @@ function makeReport(){
  if(mheBlocks.length||val("mhePlanTotal")!==""){
   L.push("","*🚜 MHE HC*",...mheBlocks);
   const mhePlanOut=val("mhePlanTotal")!==""?num(val("mhePlanTotal")):mheEnteredPlan;
-  L.push(`*MHE Plan : ${anyMhePlan?mhePlanOut:"-"}*`,`*MHE Actual : ${allVehicleActual()}*`);
+  L.push(`*MHE Plan : ${mhePlanOut}*`,`*MHE Actual : ${allVehicleActual()}*`);
  }
  L.push("","— Posted by Jack");
  return L.join("\n");
