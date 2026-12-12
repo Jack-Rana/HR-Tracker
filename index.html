@@ -1105,10 +1105,10 @@ const PHASES=["Phase I","Phase II","Phase III","Phase IV","Phase V"];
 const groups=[
  {name:"Watrana",vehicles:[{name:"RT",activities:[{name:"Dispatch",presentOnly:true},{name:"Putaway",presentOnly:true},{name:"Inventory",presentOnly:true}]},{name:"FLT",activities:[{name:"Receipt",presentOnly:true},{name:"Unloading",presentOnly:true}]},{name:"Wat-Clamp",activities:[]}]},
  {name:"SRS",vehicles:[{name:"RT",activities:[{phase:true,defaultPhase:"Phase IV",presentOnly:true},{name:"Inventory",presentOnly:true}]}]},
- {name:"Fonty",vehicles:[{name:"RT",activities:[{name:"Putaway",presentOnly:true},{name:"LTR",presentOnly:true}]},{name:"FLT",activities:[{name:"Receipt",presentOnly:true}]}]},
+ {name:"Fonty",vehicles:[{name:"RT",activities:[{name:"Putaway",presentOnly:true}]},{name:"FLT",activities:[{name:"Receipt",presentOnly:true}]},{name:"LRT",activities:[]},{name:"TBR",activities:[]}]},
  {name:"Gear",vehicles:[{name:"Clamp",activities:[]}]}
 ];
-const ICONS={RT:"🏗️",FLT:"🚜",Clamp:"🗜️",Dispatch:"🚚",Putaway:"📥",Inventory:"📋",Receipt:"🧾",Unloading:"🚛",LTR:"🔁",Phase:"🏭","Wat-Clamp":"🗜️"};
+const ICONS={RT:"🏗️",FLT:"🚜",Clamp:"🗜️",Dispatch:"🚚",Putaway:"📥",Inventory:"📋",Receipt:"🧾",Unloading:"🚛",LTR:"🔁",LRT:"🔁",TBR:"🛞",Phase:"🏭","Wat-Clamp":"🗜️"};
 const ic=n=>`<span class="ic">${ICONS[n]||"▫️"}</span>`;
 function num(v){if(v===""||v==null)return 0;const n=Number(v);return Number.isFinite(n)&&n>0?n:0}
 function val(id){const el=$(id);return el?el.value.trim():""}
@@ -1304,29 +1304,52 @@ function displayDate(iso){
 function fmtDate(){const iso=parseDisplayDate($("reportDate").value);return iso?displayDate(iso):$("reportDate").value.trim();}
 
 function makeReport(){
- const L=[];
- L.push(`*📅 ${fmtDate()}  |  ${$("shift").value}*`,"","*👷 CONTRACTOR HC*");
- let anyPlan=val("contractorPlanTotal")!=="";const rows=[];
- contractors.forEach((n,i)=>{const v=val("c"+i),pl=val("cp"+i);if(pl!=="")anyPlan=true;if(v!==""||pl!=="")rows.push(`${n.padEnd(8)}: ${v!==""?v:"-"}${pl!==""?" / "+pl+" Plan":""}`)});
- if(rows.length)L.push("```",...rows,"```");
- L.push(`*TOTAL PRESENT : ${totalContractors()}*`);
- if(anyPlan)L.push(`*TOTAL PLAN : ${contractorPlanEff()}*`);
- L.push("","*🚜 MHE HC*");
- let anyMhePlan=val("mhePlanTotal")!=="";
- groups.forEach((g,gi)=>{
-  L.push(`*${g.name}* -`);
-  g.vehicles.forEach((v,vi)=>{
-   const b=`m${gi}_${vi}`,p=val(b+"_p"),pl=val(b+"_l");
-   if(pl!=="")anyMhePlan=true;
-   if(p!==""||pl!=="")L.push(`  ${vehicleLabel(gi,vi)} : ${p!==""?p:"-"}${pl!==""?" / "+pl+" Plan":""}`);
-   v.activities.forEach((a,ai)=>{
-    const ap=val(`${b}_a${ai}_p`),al=val(`${b}_a${ai}_l`);
-    if(ap!==""||al!=="")L.push(`    ${actLabel(b,ai,a)} : ${ap!==""?ap:"-"}${al!==""?" / "+al+" Plan":""}`);
-   });
-  });
-  L.push("");
+ const L=[`*📅 ${fmtDate()}  |  ${$("shift").value}*`];
+ let anyClPlan=val("contractorPlanTotal")!=="", clEnteredPlan=0;
+ const rows=[];
+ contractors.forEach((n,i)=>{
+  const v=val("c"+i), pl=val("cp"+i);
+  if(v==="")return;
+  if(pl!=="")anyClPlan=true;
+  clEnteredPlan+=(pl===""?num(v):num(pl));
+  rows.push(`${n.padEnd(8)}: ${v}${pl!==""?" / "+pl+" Plan":""}`);
  });
- L.push(`*MHE Plan : ${anyMhePlan?mhePlanEff():"-"}*`,`*MHE Actual : ${allVehicleActual()}*`,"","— Posted by Jack");
+ if(rows.length||val("contractorPlanTotal")!==""){
+  L.push("","*👷 CONTRACTOR HC*");
+  if(rows.length)L.push("```",...rows,"```");
+  L.push(`*TOTAL PRESENT : ${totalContractors()}*`);
+  if(anyClPlan)L.push(`*TOTAL PLAN : ${val("contractorPlanTotal")!==""?num(val("contractorPlanTotal")):clEnteredPlan}*`);
+ }
+ let anyMhePlan=val("mhePlanTotal")!=="", mheEnteredPlan=0;
+ const mheBlocks=[];
+ groups.forEach((g,gi)=>{
+  const vLines=[];
+  g.vehicles.forEach((v,vi)=>{
+   const b=`m${gi}_${vi}`, p=val(b+"_p"), pl=val(b+"_l");
+   const aLines=[];
+   v.activities.forEach((a,ai)=>{
+    const ap=val(`${b}_a${ai}_p`), al=val(`${b}_a${ai}_l`);
+    if(ap!=="")aLines.push(`    ${actLabel(b,ai,a)} : ${ap}${al!==""?" / "+al+" Plan":""}`);
+   });
+   if(p!==""||aLines.length){
+    if(p!==""){
+     if(pl!=="")anyMhePlan=true;
+     mheEnteredPlan+=(pl===""?num(p):num(pl));
+     vLines.push(`  ${vehicleLabel(gi,vi)} : ${p}${pl!==""?" / "+pl+" Plan":""}`);
+    }else{
+     vLines.push(`  ${vehicleLabel(gi,vi)} :`);
+    }
+    vLines.push(...aLines);
+   }
+  });
+  if(vLines.length)mheBlocks.push(`*${g.name}* -`,...vLines,"");
+ });
+ if(mheBlocks.length||val("mhePlanTotal")!==""){
+  L.push("","*🚜 MHE HC*",...mheBlocks);
+  const mhePlanOut=val("mhePlanTotal")!==""?num(val("mhePlanTotal")):mheEnteredPlan;
+  L.push(`*MHE Plan : ${anyMhePlan?mhePlanOut:"-"}*`,`*MHE Actual : ${allVehicleActual()}*`);
+ }
+ L.push("","— Posted by Jack");
  return L.join("\n");
 }
 /* ---------- chart ---------- */
@@ -1838,7 +1861,7 @@ function makeReportSheet(date, records){
   }
 
   const shiftNames=["Shift A","Shift B","Shift C"];
-  const mheIds=["m0_0","m0_1","m0_2","m2_0","m2_1","m1_0","m3_0"];
+  const mheIds=["m0_0","m0_1","m0_2","m2_0","m2_1","m2_2","m2_3","m1_0","m3_0"];
   const clShiftTotals=(rec)=>{
     if(!rec) return null;
     const f=rec.fields||{};
@@ -1910,7 +1933,7 @@ function makeReportSheet(date, records){
   // MHE Vendor & Vehicle Rows (B..J)
   const mheGroups = [
     {vendor:"Watrana", vehicles:[["RT","m0_0"],["FLT","m0_1"],["Wat-Clamp","m0_2"]]},
-    {vendor:"Fonty", vehicles:[["RT","m2_0"],["DDRT",null],["FLT","m2_1"]]},
+    {vendor:"Fonty", vehicles:[["RT","m2_0"],["DDRT",null],["FLT","m2_1"],["LRT","m2_2"],["TBR","m2_3"]]},
     {vendor:"SRS", vehicles:[["RT","m1_0"]]},
     {vendor:"Gear India", vehicles:[["Clamp","m3_0"]]}
   ];
@@ -2396,7 +2419,7 @@ function buildCombinedPdfBlob(date, records){
   };
   const mheSpec=[
     {vendor:"Watrana",vehicles:[["RT","m0_0"],["FLT","m0_1"],["Wat-Clamp","m0_2"]]},
-    {vendor:"Fonty",vehicles:[["RT","m2_0"],["FLT","m2_1"]]},
+    {vendor:"Fonty",vehicles:[["RT","m2_0"],["FLT","m2_1"],["LRT","m2_2"],["TBR","m2_3"]]},
     {vendor:"SRS",vehicles:[["RT","m1_0"]]},
     {vendor:"Gear India",vehicles:[["Clamp","m3_0"]]}
   ];
@@ -2583,7 +2606,7 @@ function getVisualizerMetrics(records, shiftFilter="ALL"){
   const cpField=["cp0","cp1","cp2","cp3","cp4","cp5"];
   const mheVendors=[
     {name:"Watrana",ids:["m0_0","m0_1","m0_2"]},
-    {name:"Fonty",ids:["m2_0","m2_1"]},
+    {name:"Fonty",ids:["m2_0","m2_1","m2_2","m2_3"]},
     {name:"SRS",ids:["m1_0"]},
     {name:"Gear India",ids:["m3_0"]}
   ];
