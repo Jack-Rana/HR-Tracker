@@ -678,8 +678,9 @@ main{width:100%;max-width:880px;padding:12px 12px 92px}
   #mheGroups .act.act-po .pp.pp1 > input{height:44px;min-height:44px;font-size:16px}
 }
 /* ---------- v4.0: Page 2 HR, Workforce & Shift Operations ---------- */
-main.p1-hidden,.p2-page[hidden],.ops-nav-btn[hidden],#quickNoteToggle[hidden]{display:none!important}
-.ops-nav-btn{position:fixed;right:74px;bottom:25px;z-index:1200;height:44px;max-width:calc(100vw - 88px);padding:0 14px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:linear-gradient(135deg,#17365d 0%,#1d4ed8 100%);color:#fff;font:800 12.5px/1.1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 20px rgba(23,54,93,.28),0 3px 0 #0f2442,inset 0 1px 0 rgba(255,255,255,.30);transition:transform .12s ease,box-shadow .12s ease}
+main.p1-hidden,.p2-page[hidden],#quickNoteToggle[hidden]{display:none!important}
+.ops-footer-nav{display:flex;justify-content:flex-end;margin:16px 0 4px}
+.ops-nav-btn{position:static;height:44px;max-width:100%;padding:0 16px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:linear-gradient(135deg,#17365d 0%,#1d4ed8 100%);color:#fff;font:800 13px/1.1 inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 20px rgba(23,54,93,.24),0 3px 0 #0f2442,inset 0 1px 0 rgba(255,255,255,.30);transition:transform .12s ease,box-shadow .12s ease}
 .ops-nav-btn:hover{filter:brightness(1.05)}
 .ops-nav-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0f2442}
 .p2-page{width:100%;max-width:980px;margin:0 auto;padding:14px 12px 48px}
@@ -722,11 +723,11 @@ table.p2-tbl tr.total-row td{background:#eef5ff;font-weight:900;font-size:13.5px
 .p2-gap.zero{color:#15803d}
 .p2-toast{font-size:12px;font-weight:700;color:#065f46;min-height:18px;margin-top:8px}
 @media(max-width:600px){
-  .ops-nav-btn{right:70px;bottom:19px;height:44px;max-width:calc(100vw - 82px);padding:0 12px;font-size:12px}
+  .ops-nav-btn{height:44px;padding:0 14px;font-size:12.5px}
   .p2-page{padding:10px 10px 40px}
 }
 @media(max-width:360px){
-  .ops-nav-btn{font-size:11px;padding:0 10px}
+  .ops-nav-btn{font-size:11.5px;padding:0 12px}
 }
 </style>
 </head>
@@ -908,6 +909,9 @@ table.p2-tbl tr.total-row td{background:#eef5ff;font-weight:900;font-size:13.5px
     </div>
   </div>
 </footer>
+<div class="ops-footer-nav">
+  <button type="button" id="openPage2Btn" class="ops-nav-btn" aria-label="Open HR, Workforce and Shift Operations page">HR, Workforce &amp; Shift Operations →</button>
+</div>
 </main>
 
 <section id="page2Ops" class="p2-page" hidden aria-label="HR, Workforce and Shift Operations">
@@ -1038,7 +1042,6 @@ table.p2-tbl tr.total-row td{background:#eef5ff;font-weight:900;font-size:13.5px
   </section>
 </div>
 
-<button type="button" id="openPage2Btn" class="ops-nav-btn" aria-label="Open HR, Workforce and Shift Operations page">HR, Workforce &amp; Shift Operations →</button>
 <button type="button" id="quickNoteToggle" class="quick-note-toggle" aria-controls="quickNoteDrawer" aria-expanded="false" title="Open quick note">🗒️</button>
 <aside id="quickNoteDrawer" class="quick-note-drawer" aria-hidden="true">
   <div class="quick-note-head">
@@ -1282,6 +1285,7 @@ const groups=[
  {name:"Fonty",vehicles:[{name:"RT",activities:[{name:"Putaway",presentOnly:true}]},{name:"FLT",activities:[{name:"Receipt",presentOnly:true}]},{name:"LRT",activities:[]},{name:"TBR",activities:[]}]},
  {name:"Gear",vehicles:[{name:"Clamp",activities:[]}]}
 ];
+const MHE_DISPLAY_ORDER=[0,2,1,3]; // Card display order: Watrana, Fonty, SRS, Gear (preserves m0..m3 IDs)
 const ICONS={RT:"🏗️",FLT:"🚜",Clamp:"🗜️",Dispatch:"🚚",Putaway:"📥",Inventory:"📋",Receipt:"🧾",Unloading:"🚛",LTR:"🔁",LRT:"🔁",TBR:"🛞",Phase:"🏭","Wat-Clamp":"🗜️"};
 const ic=n=>`<span class="ic">${ICONS[n]||"▫️"}</span>`;
 function num(v){if(v===""||v==null)return 0;const n=Number(v);return Number.isFinite(n)&&n>0?n:0}
@@ -1300,7 +1304,7 @@ function build(){
   "UHS":{hours:"12 hours"}
 };
  $("contractors").innerHTML=contractors.map((n,i)=>{const cnt=(vendorContacts[n]||[]).length,meta=contractorMeta[n]||{};return `<div class="contractor"><div class="contractor-head"><label for="c${i}"><span class="contractor-name">👷 ${n}</span>${meta.full?`<span class="contractor-fullname">${meta.full}</span>`:""}<span class="contractor-hours">(${meta.hours||""})</span></label><button class="call-icon" type="button" data-vendor-btn="${vcEsc(n)}" data-vendor-mhe="0" aria-label="Contacts for ${vcEsc(n)}" title="${cnt?`Contacts (${cnt})`:"Add contacts"}" onclick="openVendorContacts('${n}')">${vendorContactIconHtml(cnt)}</button></div><div class="pp lbl"><span>Present</span><span>Plan</span></div><div class="pp">${inp("c"+i,"Present")}${inp("cp"+i,"Plan")}</div></div>`}).join("");
- $("mheGroups").innerHTML=groups.map((g,gi)=>{const cnt=(mheVendorContacts[g.name]||[]).length;return `<div class="group"><div class="group-head"><div class="group-title">🏢 ${g.name}</div><button class="call-icon" type="button" data-vendor-btn="${vcEsc(g.name)}" data-vendor-mhe="1" aria-label="Contacts for ${vcEsc(g.name)}" title="${cnt?`Contacts (${cnt})`:"Add contacts"}" onclick="openVendorContacts('${g.name}',true)">${vendorContactIconHtml(cnt)}</button></div><div class="vgrid">${g.vehicles.map((v,vi)=>{
+ $("mheGroups").innerHTML=MHE_DISPLAY_ORDER.map(gi=>{const g=groups[gi];const cnt=(mheVendorContacts[g.name]||[]).length;return `<div class="group"><div class="group-head"><div class="group-title">🏢 ${g.name}</div><button class="call-icon" type="button" data-vendor-btn="${vcEsc(g.name)}" data-vendor-mhe="1" aria-label="Contacts for ${vcEsc(g.name)}" title="${cnt?`Contacts (${cnt})`:"Add contacts"}" onclick="openVendorContacts('${g.name}',true)">${vendorContactIconHtml(cnt)}</button></div><div class="vgrid">${g.vehicles.map((v,vi)=>{
   const b=`m${gi}_${vi}`;
   const acts=v.activities.map((a,ai)=>{
    const isObj=a&&typeof a==="object";
@@ -1480,28 +1484,33 @@ function fmtDate(){const iso=parseDisplayDate($("reportDate").value);return iso?
 const CL_12H_NAMES=new Set(["SA","ASC","UHS"]);
 function makeReport(){
  const shiftName=$("shift").value;
- let clEnteredPlan=0,has8hCl=false,has12hCl=false;
+ let clEnteredPlan=0,hasClPlan=false,has8hCl=false,has12hCl=false;
  const rows=[];
  contractors.forEach((n,i)=>{
   const v=val("c"+i), pl=val("cp"+i);
   if(v==="")return;
   if(CL_12H_NAMES.has(n))has12hCl=true;else has8hCl=true;
+  if(pl!=="")hasClPlan=true;
   const effPl=pl===""?num(v):num(pl);
   clEnteredPlan+=effPl;
-  rows.push(`${n.padEnd(8)}: ${v} / ${effPl} Plan`);
+  rows.push(`${n.padEnd(8)}: ${v}${pl!==""?" / "+num(pl)+" Plan":""}`);
  });
  const shiftLabel=(shiftName==="Shift C"&&has12hCl&&!has8hCl)?"Shift C (7:00 pm to 7:00 am)":shiftName;
  const L=[`*📅 ${fmtDate()}  |  ${shiftLabel}*`];
- if(rows.length||val("contractorPlanTotal")!==""){
+ const rawClTotPlan=val("contractorPlanTotal");
+ if(rows.length||rawClTotPlan!==""){
   L.push("","*👷 CONTRACTOR HC*");
   if(rows.length)L.push("```",...rows,"```");
-  const clPlanOut=val("contractorPlanTotal")!==""?num(val("contractorPlanTotal")):clEnteredPlan;
-  L.push(`*TOTAL PLAN : ${clPlanOut}*`,`*TOTAL PRESENT : ${totalContractors()}*`);
+  if(hasClPlan||rawClTotPlan!==""){
+   const clPlanOut=rawClTotPlan!==""?num(rawClTotPlan):clEnteredPlan;
+   L.push(`*TOTAL PLAN : ${clPlanOut}*`);
+  }
+  L.push(`*TOTAL PRESENT : ${totalContractors()}*`);
  }
- let mheEnteredPlan=0;
+ let mheEnteredPlan=0,hasMhePlan=false;
  const mheBlocks=[];
- groups.forEach((g,gi)=>{
-  const vLines=[];
+ MHE_DISPLAY_ORDER.forEach(gi=>{
+  const g=groups[gi], vLines=[];
   g.vehicles.forEach((v,vi)=>{
    const b=`m${gi}_${vi}`, p=val(b+"_p"), pl=val(b+"_l");
    const aLines=[];
@@ -1511,9 +1520,10 @@ function makeReport(){
    });
    if(p!==""||aLines.length){
     if(p!==""){
+     if(pl!=="")hasMhePlan=true;
      const effMPl=pl===""?num(p):num(pl);
      mheEnteredPlan+=effMPl;
-     vLines.push(`  ${vehicleLabel(gi,vi)} : ${p} / ${effMPl} Plan`);
+     vLines.push(`  ${vehicleLabel(gi,vi)} : ${p}${pl!==""?" / "+num(pl)+" Plan":""}`);
     }else{
      vLines.push(`  ${vehicleLabel(gi,vi)} :`);
     }
@@ -1522,10 +1532,14 @@ function makeReport(){
   });
   if(vLines.length)mheBlocks.push(`*${g.name}* -`,...vLines,"");
  });
- if(mheBlocks.length||val("mhePlanTotal")!==""){
+ const rawMheTotPlan=val("mhePlanTotal");
+ if(mheBlocks.length||rawMheTotPlan!==""){
   L.push("","*🚜 MHE HC*",...mheBlocks);
-  const mhePlanOut=val("mhePlanTotal")!==""?num(val("mhePlanTotal")):mheEnteredPlan;
-  L.push(`*MHE Plan : ${mhePlanOut}*`,`*MHE Actual : ${allVehicleActual()}*`);
+  if(hasMhePlan||rawMheTotPlan!==""){
+   const mhePlanOut=rawMheTotPlan!==""?num(rawMheTotPlan):mheEnteredPlan;
+   L.push(`*MHE Plan : ${mhePlanOut}*`);
+  }
+  L.push(`*MHE Actual : ${allVehicleActual()}*`);
  }
  L.push("","— Posted by Jack");
  return L.join("\n");
@@ -1547,7 +1561,8 @@ function renderChart(){
  const clP=totalContractors(), clL=contractorPlanEff();
  const mheP=allVehicleActual(), rawMhe=val("mhePlanTotal");
  let mheVehiclePlan=0, mheRows="";
- groups.forEach((g,gi)=>{
+ MHE_DISPLAY_ORDER.forEach(gi=>{
+  const g=groups[gi];
   let gp=0,gl=0,anyAuto=false,vh="";
   g.vehicles.forEach((v,vi)=>{
    const b=`m${gi}_${vi}`,pr=val(b+"_p"),lr=val(b+"_l");
