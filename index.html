@@ -736,6 +736,17 @@ table.p2-tbl tr.total-row td{background:#eef5ff;font-weight:900;font-size:13.5px
 .vendor-edit-input:focus{border-color:#2563eb!important;background:#fff!important;box-shadow:0 0 0 3px rgba(37,99,235,.18),inset 0 1px 0 #fff!important}
 .vendor-edit-tag{position:absolute;right:6px;top:50%;transform:translateY(-50%);pointer-events:none;padding:2px 6px;border-radius:7px;background:#dbeafe;color:#1e40af;font-size:10px;font-weight:800;letter-spacing:.02em}
 #mheGroups .group-title{display:flex;align-items:center;gap:7px;flex:1;min-width:0}
+/* ---------- v4.2: Multi-Number Vendor Contacts, Strict Validation & Code Copy ---------- */
+.contact-person.vc-card{flex-direction:column;align-items:stretch;gap:7px;padding:10px 8px}
+.vc-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vc-card-top .contact-actions{gap:5px}
+.vc-num-list{display:grid;gap:5px}
+.vc-num-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:10px;background:#f7fafe;border:1px solid #e1eaf3}
+.vc-num-row .contact-number{margin:0;color:#243b5a;font-weight:700}
+.vendor-form-grid input.vc-bad{border-color:#dc2626!important;background:#fff5f5!important}
+.contact-copy-btn{flex:0 0 auto;background:#eaf3ff;color:#1d4ed8;border:1px solid #c5dcff;cursor:pointer;padding:10px 11px;font-size:12.5px}
+.vc-code-out{width:100%;min-height:110px;margin-top:8px;padding:8px;border:1px solid #cbd5e1;border-radius:10px;font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f8fafc;color:#0f172a;resize:vertical}
+.vc-code-out[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1077,8 +1088,12 @@ table.p2-tbl tr.total-row td{background:#eef5ff;font-weight:900;font-size:13.5px
             <input id="vendorContactName" type="text" placeholder="e.g. Suresh" autocomplete="off">
           </div>
           <div>
-            <label for="vendorContactNumber">Mobile Number</label>
-            <input id="vendorContactNumber" type="tel" inputmode="tel" placeholder="e.g. 9876543210 or +91..." autocomplete="off">
+            <label for="vendorContactNumber">Mobile Number (10 digits required)</label>
+            <input id="vendorContactNumber" type="tel" inputmode="numeric" placeholder="e.g. 9876543210" autocomplete="off">
+          </div>
+          <div>
+            <label for="vendorContactNumber2">2nd Mobile Number (Optional)</label>
+            <input id="vendorContactNumber2" type="tel" inputmode="numeric" placeholder="Optional 2nd 10-digit number" autocomplete="off">
           </div>
         </div>
         <p id="vendorContactFormMsg" class="vendor-form-msg" aria-live="polite"></p>
@@ -1089,8 +1104,10 @@ table.p2-tbl tr.total-row td{background:#eef5ff;font-weight:900;font-size:13.5px
       </form>
     </div>
     <p id="vendorContactFeedback" class="contact-autosave" aria-live="polite"></p>
+    <textarea id="vendorContactCodeOut" class="vc-code-out" readonly hidden></textarea>
     <div class="contact-footer">
       <button type="button" id="vendorContactAddBtn" class="contact-add-btn">＋ Add Contact</button>
+      <button type="button" id="vendorContactCopyCodeBtn" class="contact-copy-btn" title="Copy updated contacts JSON code for GitHub">📋 Copy Code</button>
       <button class="contact-close" id="contactClose" type="button">Close</button>
     </div>
   </div>
@@ -1174,9 +1191,9 @@ const defaultVendorContacts = {
   ],
   "GDS": [
     {name:"Swaminathan (A+B)", number:"9047687672"},
-    {name:"Mini", number:"9626897882"},
-    {name:"Mini2", number:"7639217255"},
-    {name:"Gopi MD", number:"9944788574"}
+    {name:"Gopi MD", number:"9944788574"},
+    {name:"GDS Mani super", numbers:["7639217255","9626897882"]},
+    {name:"GDS Mani Official", number:"6384844605"}
   ],
   "SRS": [
     {name:"Navaraj", number:"7708778110"},
@@ -1188,10 +1205,13 @@ const defaultVendorContacts = {
   ],
   "UHS": [
     {name:"Joseph", number:"9381123524"},
-    {name:"Mohan", number:"9980519924"}
+    {name:"Mohan", number:"9980519924"},
+    {name:"Sameer UHS", number:"9113193038"}
   ],
   "ASC": [
-    {name:"Shift Common", number:"8220517708"}
+    {name:"Shift Common", number:"8220517708"},
+    {name:"Karthick Driver", number:"6380906489"},
+    {name:"Dhanraj", number:"9444410290"}
   ]
 };
 
@@ -1219,6 +1239,43 @@ const defaultMheVendorContacts = {
 function vcEsc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function vcCleanPhone(s){return String(s||"").replace(/[^\d+]/g,"").replace(/(?!^)\+/g,"")}
 function vcDigits(s){return vcCleanPhone(s).replace(/\D/g,"")}
+function vcCore10(s){
+  let d=vcDigits(s);
+  if(d.length===12&&d.startsWith("91")) d=d.slice(2);
+  else if(d.length===11&&d.startsWith("0")) d=d.slice(1);
+  return d;
+}
+function vcValidatePhone10(raw){
+  const s=String(raw||"").trim();
+  if(!s) return {ok:false, msg:"Please enter a mobile number."};
+  if(/[a-zA-Z]/.test(s)) return {ok:false, msg:"Invalid mobile number: letters are not allowed."};
+  const d=vcCore10(s);
+  if(d.length<10) return {ok:false, msg:`Invalid mobile number: less than 10 digits (${d.length} entered). Enter 10 digits.`};
+  if(d.length>10) return {ok:false, msg:`Invalid mobile number: more than 10 digits (${d.length} entered). Enter 10 digits.`};
+  if(!/^[6-9]\d{9}$/.test(d)) return {ok:false, msg:"Invalid mobile number: must start with 6, 7, 8, or 9."};
+  if(/^(\d)\1{9}$/.test(d)) return {ok:false, msg:"Invalid random/repeated number (all digits same)."};
+  const seq="01234567890123456789", rev="98765432109876543210";
+  if(seq.includes(d)||rev.includes(d)||/^(\d\d)\1{4}$/.test(d)) return {ok:false, msg:"Invalid sequential/pattern number is not allowed."};
+  return {ok:true, number:d};
+}
+function vcGetNumbers(c){
+  const rawList=Array.isArray(c?.numbers)&&c.numbers.length?c.numbers:(c?.number?[c.number]:[]);
+  const seen=new Set(), out=[];
+  rawList.forEach(n=>{const d=vcCore10(n);if(d.length>=7&&!seen.has(d)){seen.add(d);out.push(d);}});
+  return out;
+}
+function vcFindDuplicate(digits10, excludeId=null){
+  const checkMap=(map,type)=>{
+    for(const [vName,list] of Object.entries(map||{})){
+      for(const c of (list||[])){
+        if(excludeId&&c.id===excludeId) continue;
+        if(vcGetNumbers(c).includes(digits10)) return {type,vendor:vName,name:c.name};
+      }
+    }
+    return null;
+  };
+  return checkMap(vendorContacts,"Contractor")||checkMap(mheVendorContacts,"MHE");
+}
 function vcWaDigits(raw){
   const cleaned=vcCleanPhone(raw), digits=cleaned.replace(/\D/g,"");
   if(!digits) return "";
@@ -1230,11 +1287,21 @@ function vcWaDigits(raw){
 function vcMakeId(){return "vc-"+Date.now()+"-"+Math.random().toString(36).slice(2,7)}
 function normalizeVendorList(list, prefix){
   if(!Array.isArray(list)) return [];
-  return list.filter(c=>c&&typeof c==="object").map((c,idx)=>({
-    id: String(c.id || `${prefix}-${idx}`),
-    name: String(c.name||"").trim(),
-    number: vcCleanPhone(c.number||"")
-  })).filter(c=>c.name&&vcDigits(c.number).length>=7);
+  const usedNums=new Set();
+  return list.filter(c=>c&&typeof c==="object").map((c,idx)=>{
+    const rawArr=Array.isArray(c.numbers)&&c.numbers.length?c.numbers:(c.number?[c.number]:[]);
+    const nums=[];
+    rawArr.forEach(n=>{
+      const d=vcCore10(n);
+      if(d.length>=7&&!usedNums.has(d)){usedNums.add(d);nums.push(d);}
+    });
+    return {
+      id: String(c.id || `${prefix}-${idx}`),
+      name: String(c.name||"").trim(),
+      number: nums[0]||"",
+      numbers: nums
+    };
+  }).filter(c=>c.name&&c.numbers.length);
 }
 function loadVendorContactsStore(){
   let saved=null;
@@ -1256,20 +1323,38 @@ function loadVendorContactsStore(){
     const seeded=JSON.parse(localStorage.getItem(VENDOR_CONTACTS_SEED_KEY)||"{}");
     if(!seeded["krithik-annim-wa"]){
       const kList=store.contractor["Krithik"]||[];
-      if(!kList.some(c=>vcDigits(c.number)==="8148757632")){
-        kList.push({id:"c-Krithik-annim-wa",name:"Annim WA",number:"8148757632"});
+      if(!kList.some(c=>vcGetNumbers(c).includes("8148757632"))){
+        kList.push({id:"c-Krithik-annim-wa",name:"Annim WA",number:"8148757632",numbers:["8148757632"]});
         store.contractor["Krithik"]=kList;
         localStorage.setItem(VENDOR_CONTACTS_KEY, JSON.stringify(store));
       }
       seeded["krithik-annim-wa"]=true;
       localStorage.setItem(VENDOR_CONTACTS_SEED_KEY, JSON.stringify(seeded));
     }
-    if(!seeded["gds-2026-12-12"]){
-      const gOld=new Set(["9047687672","7639217255","9626897882"]);
-      const gExtra=(store.contractor["GDS"]||[]).filter(c=>!gOld.has(vcDigits(c.number)));
+    if(!seeded["contacts-2026-12-13"]){
+      const gKnown=new Set(["9047687672","9944788574","7639217255","9626897882","6384844605"]);
+      const gExtra=(store.contractor["GDS"]||[]).filter(c=>{
+        const nm=String(c.name||"").toLowerCase().trim();
+        if(nm==="mini"||nm==="mini2"||nm==="gopi md"||nm==="gopi") return false;
+        return vcGetNumbers(c).some(d=>!gKnown.has(d));
+      });
       store.contractor["GDS"]=normalizeVendorList([...(defaultVendorContacts["GDS"]||[]),...gExtra],"c-GDS");
+      const addIfMissing=(vName,entry)=>{
+        const lst=store.contractor[vName]||[];
+        const num10=vcCore10(entry.number);
+        if(!lst.some(c=>vcGetNumbers(c).includes(num10))){
+          lst.push({id:`c-${vName}-${num10}`,name:entry.name,number:num10,numbers:[num10]});
+          store.contractor[vName]=lst;
+        }
+      };
+      addIfMissing("ASC",{name:"Karthick Driver",number:"6380906489"});
+      addIfMissing("ASC",{name:"Dhanraj",number:"9444410290"});
+      addIfMissing("UHS",{name:"Sameer UHS",number:"9113193038"});
+      store.contractor["ASC"]=normalizeVendorList(store.contractor["ASC"],"c-ASC");
+      store.contractor["UHS"]=normalizeVendorList(store.contractor["UHS"],"c-UHS");
       localStorage.setItem(VENDOR_CONTACTS_KEY, JSON.stringify(store));
       seeded["gds-2026-12-12"]=true;
+      seeded["contacts-2026-12-13"]=true;
       localStorage.setItem(VENDOR_CONTACTS_SEED_KEY, JSON.stringify(seeded));
     }
   }catch(e){}
@@ -1348,15 +1433,22 @@ function closeVendorContactForm(){
   $("vendorContactForm").hidden=true;
   $("vendorContactName").value="";
   $("vendorContactNumber").value="";
+  $("vendorContactNumber2").value="";
+  $("vendorContactNumber").classList.remove("vc-bad");
+  $("vendorContactNumber2").classList.remove("vc-bad");
   $("vendorContactFormMsg").textContent="";
   $("vendorContactAddBtn").hidden=false;
 }
 function openVendorContactForm(contact=null){
+  const nums=contact?vcGetNumbers(contact):[];
   activeVendorModal.editingId=contact?contact.id:null;
   $("vendorContactFormTitle").textContent=contact?"Edit Contact":"Add Contact";
   $("vendorContactSaveBtn").textContent=contact?"Update Contact":"Save Contact";
   $("vendorContactName").value=contact?contact.name:"";
-  $("vendorContactNumber").value=contact?contact.number:"";
+  $("vendorContactNumber").value=nums[0]||"";
+  $("vendorContactNumber2").value=nums[1]||"";
+  $("vendorContactNumber").classList.remove("vc-bad");
+  $("vendorContactNumber2").classList.remove("vc-bad");
   $("vendorContactFormMsg").textContent="";
   $("vendorContactForm").hidden=false;
   $("vendorContactAddBtn").hidden=true;
@@ -1380,19 +1472,28 @@ function renderVendorContactList(){
   const edSvg=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 4 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg>`;
   const delSvg=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 10v6m4-6v6"/></svg>`;
   $("contactList").innerHTML=contacts.map(c=>{
-    const telNum=vcCleanPhone(c.number), waNum=vcWaDigits(c.number);
-    const waHref=waNum?`https://wa.me/${waNum}`:"#";
+    const nums=vcGetNumbers(c);
     const editingCls=c.id===editingId?" is-editing":"";
-    return `<div class="contact-person${editingCls}">
-      <div class="contact-meta">
+    return `<div class="contact-person vc-card${editingCls}">
+      <div class="vc-card-top">
         <span class="contact-name">${vcEsc(c.name)}</span>
-        <span class="contact-number">${vcEsc(c.number)}</span>
+        <div class="contact-actions">
+          <button type="button" class="contact-act-btn ed" data-vc-edit="${vcEsc(c.id)}" aria-label="Edit ${vcEsc(c.name)}" title="Edit contact">${edSvg}</button>
+          <button type="button" class="contact-act-btn del" data-vc-del="${vcEsc(c.id)}" aria-label="Delete ${vcEsc(c.name)}" title="Delete contact">${delSvg}</button>
+        </div>
       </div>
-      <div class="contact-actions">
-        <a class="contact-act-btn wa" href="${waHref}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${vcEsc(c.name)}" title="WhatsApp chat (${vcEsc(c.number)})">${waSvg}</a>
-        <a class="contact-act-btn ph" href="tel:${vcEsc(telNum)}" aria-label="Call ${vcEsc(c.name)}" title="Call ${vcEsc(c.number)}">${phSvg}</a>
-        <button type="button" class="contact-act-btn ed" data-vc-edit="${vcEsc(c.id)}" aria-label="Edit ${vcEsc(c.name)}" title="Edit contact">${edSvg}</button>
-        <button type="button" class="contact-act-btn del" data-vc-del="${vcEsc(c.id)}" aria-label="Delete ${vcEsc(c.name)}" title="Delete contact">${delSvg}</button>
+      <div class="vc-num-list">
+        ${nums.map(numStr=>{
+          const telNum=vcCleanPhone(numStr), waNum=vcWaDigits(numStr);
+          const waHref=waNum?`https://wa.me/${waNum}`:"#";
+          return `<div class="vc-num-row">
+            <span class="contact-number">📱 ${vcEsc(numStr)}</span>
+            <div class="contact-actions">
+              <a class="contact-act-btn wa" href="${waHref}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${vcEsc(c.name)}" title="WhatsApp chat (${vcEsc(numStr)})">${waSvg}</a>
+              <a class="contact-act-btn ph" href="tel:${vcEsc(telNum)}" aria-label="Call ${vcEsc(c.name)}" title="Call ${vcEsc(numStr)}">${phSvg}</a>
+            </div>
+          </div>`;
+        }).join("")}
       </div>
     </div>`;
   }).join("");
@@ -1400,12 +1501,14 @@ function renderVendorContactList(){
 function openVendorContacts(vendor,isMhe=false){
  activeVendorModal={vendor, isMhe:!!isMhe, editingId:null};
  closeVendorContactForm();
+ $("vendorContactCodeOut").hidden=true;
  $("vendorContactFeedback").textContent="";
  renderVendorContactList();
  $("contactModal").classList.add("open");
 }
 function closeVendorModal(){
  $("contactModal").classList.remove("open");
+ $("vendorContactCodeOut").hidden=true;
  closeVendorContactForm();
 }
 $("contactClose").addEventListener("click",closeVendorModal);
@@ -1414,20 +1517,44 @@ $("contactModal").addEventListener("click",e=>{if(e.target===$("contactModal"))c
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("contactModal").classList.contains("open"))closeVendorModal()});
 $("vendorContactAddBtn").addEventListener("click",()=>openVendorContactForm());
 $("vendorContactCancelBtn").addEventListener("click",()=>{closeVendorContactForm();renderVendorContactList();});
+$("vendorContactCopyCodeBtn").addEventListener("click",async ()=>{
+ const cleanMap=obj=>{const o={};Object.keys(obj||{}).forEach(k=>{o[k]=(obj[k]||[]).map(c=>{const ns=vcGetNumbers(c);return ns.length>1?{name:c.name,numbers:ns}:{name:c.name,number:ns[0]||c.number};});});return o;};
+ const snippet=`const defaultVendorContacts = ${JSON.stringify(cleanMap(vendorContacts),null,2)};\n\nconst defaultMheVendorContacts = ${JSON.stringify(cleanMap(mheVendorContacts),null,2)};`;
+ const box=$("vendorContactCodeOut");
+ box.value=snippet; box.hidden=false;
+ try{await navigator.clipboard.writeText(snippet);$("vendorContactFeedback").textContent="✓ Contacts code copied to clipboard! Paste into defaultVendorContacts in GitHub if needed.";}
+ catch(e){$("vendorContactFeedback").textContent="Code ready below — tap inside the box to copy.";}
+});
 $("vendorContactForm").addEventListener("submit",e=>{
  e.preventDefault();
  const {vendor, isMhe, editingId}=activeVendorModal;
  if(!vendor) return;
+ const n1El=$("vendorContactNumber"), n2El=$("vendorContactNumber2"), msg=$("vendorContactFormMsg");
+ n1El.classList.remove("vc-bad"); n2El.classList.remove("vc-bad"); msg.textContent="";
  const name=$("vendorContactName").value.trim();
- const cleaned=vcCleanPhone($("vendorContactNumber").value);
- if(!name){$("vendorContactFormMsg").textContent="Please enter a contact name.";$("vendorContactName").focus();return;}
- if(vcDigits(cleaned).length<7){$("vendorContactFormMsg").textContent="Please enter a valid mobile number (at least 7 digits).";$("vendorContactNumber").focus();return;}
+ if(!name){msg.textContent="Please enter a contact name.";$("vendorContactName").focus();return;}
+ const validateNumField=(el,labelPrefix="")=>{
+  const r=vcValidatePhone10(el.value);
+  if(!r.ok){el.classList.add("vc-bad");msg.textContent=labelPrefix+r.msg;el.focus();return null;}
+  const dup=vcFindDuplicate(r.number, editingId);
+  if(dup){el.classList.add("vc-bad");msg.textContent=`${labelPrefix}Duplicate number: ${r.number} already exists under ${dup.vendor} → ${dup.name}.`;el.focus();return null;}
+  return r.number;
+ };
+ const n1=validateNumField(n1El);
+ if(!n1) return;
+ const nums=[n1];
+ if(n2El.value.trim()!==""){
+  const n2=validateNumField(n2El,"2nd Number: ");
+  if(!n2) return;
+  if(n2===n1){n2El.classList.add("vc-bad");msg.textContent="2nd number cannot be the same as 1st number.";n2El.focus();return;}
+  nums.push(n2);
+ }
  const list=getVendorList(vendor, isMhe);
  if(editingId){
   const item=list.find(c=>c.id===editingId);
-  if(item){item.name=name;item.number=cleaned;}
+  if(item){item.name=name;item.number=nums[0];item.numbers=nums;}
  }else{
-  list.push({id:vcMakeId(), name, number:cleaned});
+  list.push({id:vcMakeId(), name, number:nums[0], numbers:nums});
  }
  const saved=saveVendorContactsStore();
  updateVendorContactButtons();
@@ -1448,7 +1575,7 @@ $("contactList").addEventListener("click",e=>{
  if(del){
   const item=list.find(c=>c.id===del.dataset.vcDel);
   if(!item) return;
-  if(!confirm(`Delete ${item.name} (${item.number})?`)) return;
+  if(!confirm(`Delete ${item.name} (${vcGetNumbers(item).join(" / ")})?`)) return;
   const next=list.filter(c=>c.id!==item.id);
   if(isMhe) mheVendorContacts[vendor]=next; else vendorContacts[vendor]=next;
   if(activeVendorModal.editingId===item.id) closeVendorContactForm();
