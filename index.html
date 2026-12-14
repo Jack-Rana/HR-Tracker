@@ -701,18 +701,21 @@ main.p1-hidden,.p2-page[hidden],#quickNoteToggle[hidden]{display:none!important}
 .p2-tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1.5px solid #334155;background:#fff;box-shadow:0 6px 18px rgba(19,41,75,.07);transition:box-shadow .2s ease,border-color .2s ease}
 #p2TablesCard.is-edit-mode .p2-tbl-wrap{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12),0 8px 20px rgba(37,99,235,.08)}
 table.p2-tbl{width:100%;border-collapse:collapse;min-width:650px;font-size:13px;font-variant-numeric:tabular-nums;color:#0f172a}
-table.p2-tbl.cl-tbl{min-width:520px}
+table.p2-tbl.cl-tbl{min-width:590px}
 table.p2-tbl th,table.p2-tbl td{border:1px solid #475569;padding:6px 8px;text-align:center;vertical-align:middle}
 table.p2-tbl .p2-tbl-banner th{background:linear-gradient(180deg,#eef5ff 0%,#e2ecf9 100%);color:#13294b;font-size:14px;font-weight:900;padding:9px 10px}
 table.p2-tbl .p2-tbl-cols th{background:#f8fafc;color:#1e293b;font-size:12.5px;font-weight:800;padding:7px 8px;white-space:nowrap}
+table.p2-tbl .p2-tbl-cols th.p2-hc-col{background:#fef3c7;color:#92400e}
 table.p2-tbl td.sno{font-weight:800;width:48px;background:#fafcff}
 table.p2-tbl td.vendor,table.p2-tbl td.loc{font-weight:800;background:#fafcff;color:#13294b}
 table.p2-tbl td.veh,table.p2-tbl td.cname{font-weight:700;text-align:left;padding-left:10px}
+table.p2-tbl td.p2-hc-cell{background:#fffdf5}
 table.p2-tbl tr.total-row td{background:#eef5ff;font-weight:900;font-size:13.5px;color:#13294b;border-top:2px solid #334155}
 .p2-val{display:block;font-weight:700;min-height:20px}
 .p2-val.num{font-weight:800;font-size:13.5px}
 .p2-val.remark-view{text-align:left;font-weight:600;font-size:12.5px;color:#334155;min-width:110px}
 .p2-in{width:100%;max-width:74px;height:34px;min-height:34px!important;border:1.5px solid #93c5fd;border-radius:7px;text-align:center;font:800 13px/1 inherit;font-variant-numeric:tabular-nums;padding:2px 4px!important;outline:none;background:#eff6ff;color:#13294b;box-shadow:none!important}
+.p2-in.hc{background:#fffbeb;border-color:#f59e0b;color:#78350f}
 .p2-in.actual{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
 .p2-in.ps{background:#fff;border-color:#cbd5e1}
 .p2-in.ps.is-decimal-empty{background:#fffbeb;border:1.5px dashed #f59e0b}
@@ -1041,11 +1044,12 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
     <div class="p2-tbl-wrap">
       <table class="p2-tbl cl-tbl" aria-label="Apollo Supply chain CL FGS Operation">
         <thead>
-          <tr class="p2-tbl-banner"><th colspan="6">Apollo Supply chain -CL'S-FGS- Operation(TBR&amp;LTR)</th></tr>
+          <tr class="p2-tbl-banner"><th colspan="7">Apollo Supply chain -CL'S-FGS- Operation(TBR&amp;LTR)</th></tr>
           <tr class="p2-tbl-cols">
             <th>S.NO</th>
             <th>Location</th>
             <th>Contract Name</th>
+            <th class="p2-hc-col">Contractor HC</th>
             <th>Plan</th>
             <th>Actual</th>
             <th>Gap</th>
@@ -1056,6 +1060,7 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
           <tr class="total-row">
             <td colspan="2"></td>
             <td style="text-align:left;padding-left:10px">Total</td>
+            <td id="p2ClTotHc" style="color:#78350f">0</td>
             <td id="p2ClTotPlan">271</td>
             <td id="p2ClTotAct">308</td>
             <td id="p2ClTotGap">0</td>
@@ -4101,19 +4106,34 @@ $("directoryNumberOptions").addEventListener("click",e=>{
     ]}
   ];
   const DEFAULT_CL = [
-    { sno: "1", location: "Packing(TBR&LTR)", contracts: ["Krthik", "SRS", "GDS"], plan: 153, actual: 176 },
-    { sno: "2", location: "Loader&Unloader(TBR&LTR)", contracts: ["Krthik", "Sandhiya", "Aarambha", "UHS"], plan: 94, actual: 103 },
-    { sno: "3", location: "PDI", contracts: ["Krthik", "GDS"], plan: 24, actual: 29 }
+    { sno: "1", location: "Packing(TBR&LTR)", contracts: [{name:"Krthik",hc:""}, {name:"SRS",hc:""}, {name:"GDS",hc:""}], plan: 153, actual: 176 },
+    { sno: "2", location: "Loader&Unloader(TBR&LTR)", contracts: [{name:"Krthik",hc:""}, {name:"Sandhiya",hc:""}, {name:"Aarambha",hc:""}, {name:"UHS",hc:""}], plan: 94, actual: 103 },
+    { sno: "3", location: "PDI", contracts: [{name:"Krthik",hc:""}, {name:"GDS",hc:""}], plan: 24, actual: 29 }
   ];
 
   const byId = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
   const clone = obj => JSON.parse(JSON.stringify(obj));
 
+  function normalizeClState(cl){
+    return cl.map(grp => ({
+      sno: grp && grp.sno !== undefined ? String(grp.sno) : "",
+      location: grp && grp.location !== undefined ? String(grp.location) : "",
+      contracts: Array.isArray(grp && grp.contracts) ? grp.contracts.map(c =>
+        typeof c === "string" ? { name: c, hc: "" } : { name: String(c && c.name !== undefined ? c.name : ""), hc: c && c.hc !== undefined && c.hc !== null ? c.hc : "" }
+      ) : [],
+      plan: grp && grp.plan !== undefined && grp.plan !== null ? grp.plan : "",
+      actual: grp && grp.actual !== undefined && grp.actual !== null ? grp.actual : ""
+    }));
+  }
+
   function readP2State(){
     try {
       const raw = JSON.parse(localStorage.getItem(P2_STORAGE_KEY) || "null");
-      if (raw && Array.isArray(raw.mhe) && Array.isArray(raw.cl)) return raw;
+      if (raw && Array.isArray(raw.mhe) && Array.isArray(raw.cl)) {
+        raw.cl = normalizeClState(raw.cl);
+        return raw;
+      }
     } catch(e){}
     return { mhe: clone(DEFAULT_MHE), cl: clone(DEFAULT_CL) };
   }
@@ -4182,7 +4202,9 @@ $("directoryNumberOptions").addEventListener("click",e=>{
     let cRows = "";
     p2State.cl.forEach((grp, ci) => {
       const gap = calcGap(grp.plan, grp.actual);
-      grp.contracts.forEach((cname, ki) => {
+      grp.contracts.forEach((c, ki) => {
+        const cname = typeof c === "string" ? c : c.name;
+        const chc = typeof c === "string" ? "" : (c.hc ?? "");
         cRows += "<tr>";
         if (ki === 0) {
           if (isEditMode) {
@@ -4195,8 +4217,10 @@ $("directoryNumberOptions").addEventListener("click",e=>{
         }
         if (isEditMode) {
           cRows += `<td class="cname"><input class="p2-in txt" type="text" data-p2-cname="${ci}:${ki}" value="${esc(cname)}" aria-label="Contract Name"></td>`;
+          cRows += `<td class="p2-hc-cell"><input class="p2-in hc" type="text" inputmode="numeric" data-p2-chc="${ci}:${ki}" value="${esc(chc)}" placeholder="HC" aria-label="Contractor HC"></td>`;
         } else {
           cRows += `<td class="cname">${esc(cname)}</td>`;
+          cRows += `<td class="p2-hc-cell"><span class="p2-val num">${chc !== "" ? esc(chc) : "&mdash;"}</span></td>`;
         }
         if (ki === 0) {
           if (isEditMode) {
@@ -4227,13 +4251,15 @@ $("directoryNumberOptions").addEventListener("click",e=>{
     byId("p2MheTotAct").textContent = ma;
     byId("p2MheTotGap").textContent = mg;
 
-    let cp=0, ca=0, cg=0;
+    let chcTot=0, cp=0, ca=0, cg=0;
     p2State.cl.forEach((grp, ci) => {
+      grp.contracts.forEach(c => { chcTot += Number(typeof c === "string" ? 0 : c.hc) || 0; });
       const p=Number(grp.plan)||0, a=Number(grp.actual)||0, g=calcGap(p,a);
       cp+=p; ca+=a; cg+=g;
       const gc=document.querySelector(`[data-p2-cg="${ci}"]`);
       if(gc){ gc.textContent=g; gc.className=`p2-gap ${g===0?"zero":""}`; }
     });
+    byId("p2ClTotHc").textContent = chcTot;
     byId("p2ClTotPlan").textContent = cp;
     byId("p2ClTotAct").textContent = ca;
     byId("p2ClTotGap").textContent = cg;
@@ -4298,7 +4324,20 @@ $("directoryNumberOptions").addEventListener("click",e=>{
     if (t.dataset.p2Cloc !== undefined) { p2State.cl[Number(t.dataset.p2Cloc)].location = t.value; saveP2State(); return; }
     if (t.dataset.p2Cname !== undefined) {
       const [ci, ki] = t.dataset.p2Cname.split(":").map(Number);
-      p2State.cl[ci].contracts[ki] = t.value; saveP2State(); return;
+      const cur = p2State.cl[ci].contracts[ki];
+      if (typeof cur === "string") p2State.cl[ci].contracts[ki] = { name: t.value, hc: "" };
+      else cur.name = t.value;
+      saveP2State(); return;
+    }
+    if (t.dataset.p2Chc !== undefined) {
+      const clean = cleanDigits(t.value);
+      if (t.value !== clean) t.value = clean;
+      const [ci, ki] = t.dataset.p2Chc.split(":").map(Number);
+      const cur = p2State.cl[ci].contracts[ki];
+      const nextHc = clean === "" ? "" : Number(clean);
+      if (typeof cur === "string") p2State.cl[ci].contracts[ki] = { name: cur, hc: nextHc };
+      else cur.hc = nextHc;
+      updateP2Totals(); saveP2State(); return;
     }
     if (t.dataset.p2Cp !== undefined || t.dataset.p2Ca !== undefined) {
       const clean = cleanDigits(t.value);
