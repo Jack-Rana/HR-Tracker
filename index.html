@@ -747,6 +747,15 @@ table.p2-tbl tr.total-row td{background:#eef5ff;font-weight:900;font-size:13.5px
 .contact-copy-btn{flex:0 0 auto;background:#eaf3ff;color:#1d4ed8;border:1px solid #c5dcff;cursor:pointer;padding:10px 11px;font-size:12.5px}
 .vc-code-out{width:100%;min-height:110px;margin-top:8px;padding:8px;border:1px solid #cbd5e1;border-radius:10px;font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f8fafc;color:#0f172a;resize:vertical}
 .vc-code-out[hidden]{display:none}
+/* ---------- v4.3: Dynamic Add Phase Rows in SRS MHE ---------- */
+#srsExtraPhases:not(:empty){margin-top:6px;display:grid;gap:6px}
+#srsExtraPhases .act.act-po{margin-bottom:0;gap:6px}
+#srsExtraPhases .act.act-po .pp.pp1{width:80px}
+.srs-phase-del{width:30px;min-width:30px;height:34px;min-height:34px!important;padding:0;border-radius:9px;border:1px solid #f4c7c3;background:#fff1f0;color:#c03932;font-size:17px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;box-shadow:none!important}
+.srs-phase-del:hover{background:#ffe2e0}
+.srs-phase-add-row{display:flex;justify-content:flex-end;margin-top:8px}
+#srsAddPhaseBtn{min-height:34px!important;padding:5px 12px;font-size:12px}
+@media(max-width:380px){#srsExtraPhases .act.act-po .pp.pp1{width:70px}}
 </style>
 </head>
 <body>
@@ -1383,7 +1392,44 @@ function readCustomMheVendors(){try{const v=JSON.parse(localStorage.getItem(CUST
 function saveCustomMheVendor(gi,name){try{const map=readCustomMheVendors(),id=`mheGrpName_${gi}`,clean=String(name||"").trim();if(clean&&groups[gi]&&clean!==groups[gi].name)map[id]=clean;else delete map[id];localStorage.setItem(CUSTOM_MHE_VENDORS_KEY,JSON.stringify(map));}catch(e){}}
 function mheGroupLabel(gi,fields){const g=groups[gi];if(!g)return "";const id=`mheGrpName_${gi}`;if(fields&&typeof fields[id]==="string"&&fields[id].trim())return fields[id].trim();const el=$(id);if(el&&el.value.trim())return el.value.trim();const saved=readCustomMheVendors();if(g.editableVendor&&typeof saved[id]==="string"&&saved[id].trim())return saved[id].trim();return g.name}
 function mheGroupLabelFromRecords(records,gi,shiftList=["Shift A","Shift B","Shift C"]){let lbl=mheGroupLabel(gi);for(const sh of shiftList){const rec=records[sh];if(rec&&rec.fields&&typeof rec.fields[`mheGrpName_${gi}`]==="string"&&rec.fields[`mheGrpName_${gi}`].trim())lbl=rec.fields[`mheGrpName_${gi}`].trim();}return lbl}
-const ICONS={RT:"🏗️",FLT:"🚜",Clamp:"🗜️",Dispatch:"🚚",Putaway:"📥",Inventory:"📋",Receipt:"🧾",Unloading:"🚛",LTR:"🔁",LRT:"🔁",TBR:"🛞",Phase:"🏭","Wat-Clamp":"🗜️"};
+const SRS_EXTRA_PHASES_KEY="hrManpowerSrsExtraPhases_v1";
+function readSrsExtraPhases(){try{const a=JSON.parse(localStorage.getItem(SRS_EXTRA_PHASES_KEY)||"[]");return Array.isArray(a)?a.filter(x=>x&&Number(x.idx)>=2):[]}catch(e){return []}}
+function writeSrsExtraPhases(list){try{localStorage.setItem(SRS_EXTRA_PHASES_KEY,JSON.stringify(list));}catch(e){}}
+function syncSrsExtraPhasesFromDom(){
+  const rows=[...document.querySelectorAll("#srsExtraPhases .act[data-srs-extra-idx]")].map(r=>{
+    const sel=r.querySelector("select");
+    return {idx:Number(r.dataset.srsExtraIdx), phase:sel?sel.value:"Phase I"};
+  }).filter(x=>Number.isFinite(x.idx)&&x.idx>=2);
+  writeSrsExtraPhases(rows);
+}
+function srsExtraPhaseRowHtml(idx,defPhase){
+  return `<div class="act act-po" data-srs-extra-idx="${idx}"><div class="an">${ic("Phase")}<select id="m1_0_a${idx}_n" aria-label="Phase" data-default="${vcEsc(defPhase)}">${PHASES.map(p=>`<option${p===defPhase?" selected":""}>${p}</option>`).join("")}</select></div><div class="pp pp1">${inp(`m1_0_a${idx}_p`,"Present")}</div><button type="button" class="srs-phase-del" data-srs-del="${idx}" aria-label="Remove phase" title="Remove phase">×</button></div>`;
+}
+function nextUnusedSrsPhase(){
+  const used=new Set([...document.querySelectorAll('#m1_0_a0_n,#srsExtraPhases select')].map(s=>s.value));
+  return PHASES.find(p=>!used.has(p))||PHASES[0];
+}
+function appendSrsExtraPhase(defPhase=null, customIdx=null, skipPersist=false){
+  const wrap=$("srsExtraPhases"); if(!wrap) return;
+  const usedIdx=new Set([...wrap.querySelectorAll(".act[data-srs-extra-idx]")].map(r=>Number(r.dataset.srsExtraIdx)));
+  let idx=Number(customIdx);
+  if(!Number.isFinite(idx)||idx<2){idx=2;while(usedIdx.has(idx))idx++;}
+  if(usedIdx.has(idx)) return;
+  const chosen=PHASES.includes(defPhase)?defPhase:nextUnusedSrsPhase();
+  wrap.insertAdjacentHTML("beforeend",srsExtraPhaseRowHtml(idx,chosen));
+  if(!skipPersist){syncSrsExtraPhasesFromDom();refresh();draftSave();}
+}
+function ensureSrsExtraPhasesFromFields(fields){
+  if(!fields||typeof fields!=="object") return;
+  const extraNums=[];
+  Object.keys(fields).forEach(k=>{const m=k.match(/^m1_0_a(\d+)_n$/);if(m&&Number(m[1])>=2)extraNums.push(Number(m[1]));});
+  extraNums.sort((a,b)=>a-b).forEach(n=>{
+    const sel=$(`m1_0_a${n}_n`);
+    if(!sel) appendSrsExtraPhase(fields[`m1_0_a${n}_n`]||null, n, true);
+  });
+  if(extraNums.length) syncSrsExtraPhasesFromDom();
+}
+const ICONS={RT:"🏗️",FLT:"🚜",Clamp:"🗜️",Dispatch:"🚚",Putaway:"📥",Inventory:"📋",Receipt:"🧾",Unloading:"🚛",LTR:"🔁",LRT:"🔁",TBR:"🛞",Phase:"🏭","Phase I":"🏭","Phase II":"🏭","Wat-Clamp":"🗜️"};
 const ic=n=>`<span class="ic">${ICONS[n]||"▫️"}</span>`;
 function num(v){if(v===""||v==null)return 0;const n=Number(v);return Number.isFinite(n)&&n>0?n:0}
 function val(id){const el=$(id);return el?el.value.trim():""}
@@ -1410,8 +1456,10 @@ function build(){
    const nm=isObj&&a.phase?`${ic("Phase")}<select id="${b}_a${ai}_n" aria-label="Phase" data-default="${vcEsc(a.defaultPhase||"")}">${PHASES.map(p=>`<option${p===a.defaultPhase?" selected":""}>${p}</option>`).join("")}</select>`:`${ic(label)}<span>${label}</span>`;
    const inputs=presOnly?inp(`${b}_a${ai}_p`,"Present"):`${inp(`${b}_a${ai}_p`,"Present")}${inp(`${b}_a${ai}_l`,"Plan")}`;
    return `<div class="act${presOnly?" act-po":""}"><div class="an">${nm}</div><div class="pp${presOnly?" pp1":""}">${inputs}</div></div>`}).join("");
-  return `<div class="vehicle"><div class="nm">${ic(v.name)}<input class="vehicle-name-input" id="${b}_name" type="text" value="${v.name}" aria-label="${dispVendor} vehicle name"></div><div class="pp lbl"><span>Present</span><span>Plan</span></div><div class="pp">${inp(b+"_p","Present")}${inp(b+"_l","Plan")}</div>${acts?`<div class="activity-list"><div class="activity-title">Activity breakdown</div>${acts}</div>`:""}</div>`;
+  const extraSrsHtml=b==="m1_0"?`<div id="srsExtraPhases"></div><div class="srs-phase-add-row"><button type="button" id="srsAddPhaseBtn" class="chip-btn" onclick="appendSrsExtraPhase()">＋ Add Phase</button></div>`:"";
+  return `<div class="vehicle"><div class="nm">${ic(v.name)}<input class="vehicle-name-input" id="${b}_name" type="text" value="${v.name}" aria-label="${dispVendor} vehicle name"></div><div class="pp lbl"><span>Present</span><span>Plan</span></div><div class="pp">${inp(b+"_p","Present")}${inp(b+"_l","Plan")}</div>${acts?`<div class="activity-list"><div class="activity-title">Activity breakdown</div>${acts}${extraSrsHtml}</div>`:""}</div>`;
  }).join("")}</div><div class="mhe-vendor-total" id="mheGroupTot_${gi}"><span class="mvt-lbl" id="mheGrpLbl_${gi}">📊 ${vcEsc(dispVendor)} Total</span><div class="mvt-nums"><span class="mvt-pill pres">Present: <b id="mheGrpPres_${gi}">0</b></span><span class="mvt-pill plan">Plan: <b id="mheGrpPlan_${gi}">0</b></span></div></div></div>`}).join("");
+ readSrsExtraPhases().forEach(x=>appendSrsExtraPhase(x.phase,x.idx,true));
 }
 
 let activeVendorModal={vendor:null, isMhe:false, editingId:null};
@@ -1657,6 +1705,12 @@ function makeReport(){
     const ap=val(`${b}_a${ai}_p`), al=val(`${b}_a${ai}_l`);
     if(ap!=="")aLines.push(`    ${actLabel(b,ai,a)} : ${ap}${al!==""?" / "+al+" Plan":""}`);
    });
+   if(b==="m1_0"){
+    document.querySelectorAll("#srsExtraPhases .act").forEach(row=>{
+     const sel=row.querySelector("select"), inpEl=row.querySelector('input[type="number"]');
+     if(sel&&inpEl&&inpEl.value.trim()!=="")aLines.push(`    ${sel.value} : ${inpEl.value.trim()}`);
+    });
+   }
    if(p!==""||aLines.length){
     if(p!==""){
      if(pl!=="")hasMhePlan=true;
@@ -1813,7 +1867,12 @@ setupOrdinalDate("reportDate","reportDatePicker");
 setupOrdinalDate("combinedDate","combinedDatePicker");
 
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="mheGrpName_1")saveCustomMheVendor(1,e.target.value);if(e.target.matches("input,select"))refresh()});
-document.addEventListener("change",e=>{if(e.target&&e.target.id==="mheGrpName_1")saveCustomMheVendor(1,e.target.value);if(e.target.matches("input,select"))refresh()});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="mheGrpName_1")saveCustomMheVendor(1,e.target.value);if(e.target&&e.target.closest&&e.target.closest("#srsExtraPhases"))syncSrsExtraPhasesFromDom();if(e.target.matches("input,select"))refresh()});
+$("mheGroups").addEventListener("click",e=>{
+ const del=e.target.closest("[data-srs-del]");if(!del)return;
+ const row=del.closest(".act[data-srs-extra-idx]");
+ if(row){row.remove();syncSrsExtraPhasesFromDom();refresh();draftSave();}
+});
 $("refreshSubmissionsBtn").onclick=refreshSavedShift;
 const quickDrawer=$("quickNoteDrawer"),quickToggle=$("quickNoteToggle");
 function setQuickDrawer(open){
@@ -3300,6 +3359,7 @@ function draftQueue(e){
 function draftClear(){clearTimeout(draftTimer);draftTimer=null;try{localStorage.removeItem(DRAFT_KEY)}catch(e){}}
 function draftRead(){try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null");return d&&d.fields?d:null}catch(e){return null}}
 function draftApply(d){
+ ensureSrsExtraPhasesFromFields(d.fields);
  Object.keys(d.fields).forEach(id=>{const el=$(id);if(el)el.value=d.fields[id]});
  if(d.date){$("reportDate").value=displayDate(d.date);$("reportDatePicker").value=d.date;$("combinedDate").value=displayDate(d.date);$("combinedDatePicker").value=d.date}
  if(d.shift)$("shift").value=d.shift;
