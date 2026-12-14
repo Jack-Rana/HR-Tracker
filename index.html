@@ -679,8 +679,9 @@ main{width:100%;max-width:880px;padding:12px 12px 92px}
 }
 /* ---------- v4.0: Page 2 HR, Workforce & Shift Operations ---------- */
 main.p1-hidden,.p2-page[hidden],#quickNoteToggle[hidden]{display:none!important}
-.ops-footer-nav{display:flex;justify-content:flex-end;margin:16px 0 4px}
+.ops-footer-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin:16px 0 4px}
 .ops-nav-btn{position:static;height:44px;max-width:100%;padding:0 16px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:linear-gradient(135deg,#17365d 0%,#1d4ed8 100%);color:#fff;font:800 13px/1.1 inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 20px rgba(23,54,93,.24),0 3px 0 #0f2442,inset 0 1px 0 rgba(255,255,255,.30);transition:transform .12s ease,box-shadow .12s ease}
+.ops-nav-btn.teal{background:linear-gradient(135deg,#0f766e 0%,#16845b 100%);box-shadow:0 8px 20px rgba(15,118,110,.22),0 3px 0 #064e3b,inset 0 1px 0 rgba(255,255,255,.30)}
 .ops-nav-btn:hover{filter:brightness(1.05)}
 .ops-nav-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0f2442}
 .p2-page{width:100%;max-width:980px;margin:0 auto;padding:14px 12px 48px}
@@ -756,6 +757,53 @@ table.p2-tbl tr.total-row td{background:#eef5ff;font-weight:900;font-size:13.5px
 .srs-phase-add-row{display:flex;justify-content:flex-end;margin-top:8px}
 #srsAddPhaseBtn{min-height:34px!important;padding:5px 12px;font-size:12px}
 @media(max-width:380px){#srsExtraPhases .act.act-po .pp.pp1{width:70px}}
+/* ---------- v4.4: Page 3 Daily & Monthly 366-Day Local Archive ---------- */
+.p3-page[hidden],#p3AddDayForm[hidden]{display:none!important}
+.p3-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 16px;margin-bottom:15px;border-radius:20px;background:linear-gradient(135deg,#0f4f5c 0%,#0f766e 55%,#1d4ed8 100%);color:#fff;box-shadow:0 14px 28px rgba(15,79,92,.24),0 5px 0 #083344,inset 0 1px 0 rgba(255,255,255,.28)}
+.p3-cap-pill{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.30);font-size:11.5px;font-weight:800;white-space:nowrap}
+.p3-top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.p3-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.p3-tabs{display:inline-flex;gap:4px;padding:3px;border-radius:11px;background:#e2ecf8;border:1px solid #cbd5e1}
+.p3-tab{border:0;border-radius:8px;padding:7px 12px;min-height:34px!important;font:800 12px/1.2 inherit;background:transparent;color:#42536b;cursor:pointer;box-shadow:none!important}
+.p3-tab.on{background:#fff;color:#13294b;box-shadow:0 2px 7px rgba(19,41,75,.12)!important}
+.p3-month-pick{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:11px;background:#fff;border:1px solid #cbd5e1;font-weight:800;font-size:13px;color:#13294b}
+.p3-month-pick input{border:0!important;padding:0!important;min-height:28px!important;width:auto!important;background:transparent!important;box-shadow:none!important;font:inherit;color:#1d4ed8}
+.p3-actions{display:flex;flex-wrap:wrap;gap:7px}
+.p3-btn{border:0;border-radius:10px;padding:9px 12px;min-height:38px!important;font:800 12px/1.1 inherit;cursor:pointer;background:linear-gradient(180deg,#1aa16e,#16845b);color:#fff;box-shadow:0 3px 0 #0f5c3f}
+.p3-btn.sec{background:#eaf0f8;color:#17365d;border:1px solid #cbd5e1;box-shadow:none}
+.p3-btn.del{background:#fff1f0;color:#b91c1c;border:1px solid #fca5a5;box-shadow:none;padding:6px 10px;min-height:32px!important}
+.p3-kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.p3-kpi{background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.96);border-radius:14px;padding:9px 11px;box-shadow:0 4px 12px rgba(19,41,75,.05)}
+.p3-kpi-lbl{font-size:10.5px;font-weight:800;color:#5d708a;text-transform:uppercase}
+.p3-kpi-val{font-size:20px;font-weight:900;color:#13294b;font-variant-numeric:tabular-nums;margin-top:2px}
+.p3-kpi-sub{font-size:11px;font-weight:700;color:#526780}
+.p3-tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1.5px solid #2F5597;background:#fff;box-shadow:0 6px 18px rgba(19,41,75,.07)}
+table.p3-xl{width:100%;border-collapse:collapse;min-width:660px;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.p3-xl th,table.p3-xl td{border:1px solid #cbd5e1;padding:7px 8px;text-align:center;vertical-align:middle;white-space:nowrap}
+table.p3-xl thead th{background:#2F5597;color:#fff;font-weight:800;border-color:#234276}
+table.p3-xl tbody tr:nth-child(even){background:#f8fbff}
+table.p3-xl tr.month-tot td{background:#D9E2F3;color:#13294b;font-weight:900;border-top:2px solid #2F5597}
+table.p3-xl td.blue-cell{background:#eff6ff;color:#1e3a8a;font-weight:700}
+table.p3-xl td.bold-cell{font-weight:900;color:#13294b}
+table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
+.p3-diff-pos{color:#15803d;font-weight:900}.p3-diff-neg{color:#b91c1c;font-weight:900}.p3-diff-zero{color:#475569;font-weight:800}
+.p3-sb-badges{display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.p3-chip{padding:2px 6px;border-radius:999px;font-size:10.5px;font-weight:800;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
+.p3-chip.s8{background:#e0f2fe;color:#0369a1;border-color:#bae6fd}
+.p3-chip.s12{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.p3-chip.ok{background:#dcfce7;color:#15803d;border-color:#86efac}
+.p3-day-detail{margin-top:11px;padding:12px;border-radius:14px;background:#f8fafc;border:1px solid #cbd5e1}
+.p3-detail-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.p3-dd-box{background:#fff;border:1px solid #dce6f2;border-radius:10px;padding:7px 9px}
+.p3-dd-box strong{display:block;font-size:11.5px;color:#17365d}
+.p3-dd-box span{font-size:12px;font-weight:700;color:#334155;font-variant-numeric:tabular-nums}
+.p3-add-form{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;margin-bottom:13px;padding:11px;border-radius:14px;background:#f0f7ff;border:1px solid #bfdbfe}
+.p3-add-form label{display:block;font-size:11px;font-weight:800;color:#1e3a8a;margin-bottom:3px}
+.p3-add-form input{height:38px!important;min-height:38px!important;border:1px solid #93c5fd;border-radius:8px!important;padding:4px 8px!important;background:#fff!important;box-shadow:none!important}
+@media(max-width:640px){
+  .p3-kpi-row,.p3-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p3-add-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -937,6 +985,7 @@ table.p2-tbl tr.total-row td{background:#eef5ff;font-weight:900;font-size:13.5px
   </div>
 </footer>
 <div class="ops-footer-nav">
+  <button type="button" id="openPage3Btn" class="ops-nav-btn teal" aria-label="Open 366-Day Daily and Monthly Log">📅 Daily &amp; Monthly Log (366 Days) →</button>
   <button type="button" id="openPage2Btn" class="ops-nav-btn" aria-label="Open HR, Workforce and Shift Operations page">HR, Workforce &amp; Shift Operations →</button>
 </div>
 </main>
@@ -1016,6 +1065,94 @@ table.p2-tbl tr.total-row td{background:#eef5ff;font-weight:900;font-size:13.5px
     </div>
 
     <div class="p2-toast" id="p2Feedback" aria-live="polite"></div>
+  </section>
+</section>
+
+<section id="page3Archive" class="p2-page p3-page" hidden aria-label="Daily and Monthly 366-Day Archive">
+  <div class="p3-topbar">
+    <div>
+      <div class="p2-topbar-title">📆 Daily &amp; Monthly Manpower Archive</div>
+      <div class="p2-topbar-sub">366-Day Local Storage · Day-by-Day &amp; Week-Wise (Shift A+B+C &amp; 12 Hrs)</div>
+    </div>
+    <div class="p3-top-right">
+      <span class="p3-cap-pill" id="p3CapBadge">💾 Local: 0 / 366 Days</span>
+      <button type="button" class="p2-back-btn" id="p3BackBtn">← Back to Page 1</button>
+    </div>
+  </div>
+
+  <section class="card">
+    <div class="p3-controls">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+        <div class="p3-tabs" role="tablist">
+          <button type="button" class="p3-tab on" data-p3-tab="monthly">📅 Week-Wise (Monthly)</button>
+          <button type="button" class="p3-tab" data-p3-tab="daily">📋 Day-by-Day (Daily)</button>
+        </div>
+        <label class="p3-month-pick">Month: <input id="p3MonthPicker" type="month"></label>
+      </div>
+      <div class="p3-actions">
+        <button type="button" class="p3-btn sec" id="p3AddDayToggle">＋ Enter / Edit Day</button>
+        <button type="button" class="p3-btn" id="p3ExportXlsxBtn">⬇ Export Daily + Monthly Excel (.xlsx)</button>
+      </div>
+    </div>
+
+    <form id="p3AddDayForm" class="p3-add-form" hidden>
+      <div><label for="p3InDate">Date</label><input id="p3InDate" type="date"></div>
+      <div><label for="p3InClP">CL Plan</label><input id="p3InClP" type="text" inputmode="numeric" placeholder="0"></div>
+      <div><label for="p3InClA">CL Present (8h+12h)</label><input id="p3InClA" type="text" inputmode="numeric" placeholder="0"></div>
+      <div><label for="p3InCl12">12-Hr CL Present</label><input id="p3InCl12" type="text" inputmode="numeric" placeholder="0"></div>
+      <div><label for="p3InMheP">MHE Plan / Present</label><div style="display:flex;gap:4px"><input id="p3InMheP" type="text" inputmode="numeric" placeholder="Plan"><input id="p3InMheA" type="text" inputmode="numeric" placeholder="Pres"></div></div>
+      <button type="submit" class="p3-btn" style="grid-column:1/-1">✓ Save Day to 366-Day Local Archive</button>
+    </form>
+
+    <div class="p3-kpi-row" id="p3Kpis"></div>
+
+    <div id="p3MonthlyWrap">
+      <div class="p3-tbl-wrap">
+        <table class="p3-xl" aria-label="Monthly Week-Wise Summary">
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Dates</th>
+              <th>Days</th>
+              <th>CL Plan</th>
+              <th>CL Present</th>
+              <th>8h / 12h CL</th>
+              <th>MHE Plan</th>
+              <th>MHE Present</th>
+              <th>Total Plan</th>
+              <th>Total Present</th>
+              <th>Diff</th>
+            </tr>
+          </thead>
+          <tbody id="p3MonthlyBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="p3DailyWrap" hidden>
+      <div class="p3-tbl-wrap">
+        <table class="p3-xl" aria-label="Daily Day-by-Day Table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>CL Plan</th>
+              <th>CL Present</th>
+              <th>MHE Plan</th>
+              <th>MHE Present</th>
+              <th>Total Plan</th>
+              <th>Total Present</th>
+              <th>Diff</th>
+              <th>Shift A+B+C &amp; 12 Hrs</th>
+            </tr>
+          </thead>
+          <tbody id="p3DailyBody"></tbody>
+        </table>
+      </div>
+      <div class="p3-day-detail" id="p3DayDetail"></div>
+    </div>
+
+    <div class="p2-toast" id="p3Feedback" aria-live="polite"></div>
+    <p class="note" style="margin-top:8px">Local storage holds up to <b>366 days</b> on this device (~200 KB). Use <b>Backup data</b> on Page 1 to move all 366 days between Android and Windows anytime.</p>
   </section>
 </section>
 
@@ -1932,6 +2069,61 @@ function writeSubmissions(data){
   localStorage.setItem(SUBMISSION_KEY, JSON.stringify(trimmed));
   return trimmed;
 }
+const DAILY_LEDGER_KEY = "hrManpowerDailyLedger_v1";
+function readDailyLedger(){
+  try{const o=JSON.parse(localStorage.getItem(DAILY_LEDGER_KEY)||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}
+}
+function writeDailyLedger(map){
+  const dates=Object.keys(map||{}).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().reverse().slice(0,366);
+  const out={};
+  dates.forEach(d=>{if(map[d]&&typeof map[d]==="object") out[d]=map[d];});
+  localStorage.setItem(DAILY_LEDGER_KEY, JSON.stringify(out));
+  return out;
+}
+function ledgerShiftMetricsFromRecord(rec){
+  if(!rec||!rec.fields) return null;
+  const f=rec.fields;
+  let cl8P=0,cl8A=0,cl12P=0,cl12A=0;
+  for(let i=0;i<6;i++){
+    const pv=Number(f["c"+i]||0), lv=f["cp"+i]!==""&&f["cp"+i]!=null?Number(f["cp"+i]):pv;
+    if(i<3){cl8A+=pv;cl8P+=lv;}else{cl12A+=pv;cl12P+=lv;}
+  }
+  const manualCl=f.contractorPlanTotal!==""&&f.contractorPlanTotal!=null?Number(f.contractorPlanTotal):null;
+  const clA=cl8A+cl12A, clP=manualCl!==null?manualCl:(cl8P+cl12P);
+  const mheIds=["m0_0","m0_1","m0_2","m1_0","m2_0","m2_1","m2_2","m2_3","m3_0"];
+  let mheA=0,mhePAuto=0;
+  mheIds.forEach(id=>{
+    const pv=Number(f[id+"_p"]||0), lv=f[id+"_l"]!==""&&f[id+"_l"]!=null?Number(f[id+"_l"]):pv;
+    mheA+=pv; mhePAuto+=lv;
+  });
+  const manualMhe=f.mhePlanTotal!==""&&f.mhePlanTotal!=null?Number(f.mhePlanTotal):null;
+  const mheP=manualMhe!==null?manualMhe:mhePAuto;
+  return {clP,clA,mheP,mheA,cl8P,cl8A,cl12P,cl12A};
+}
+function ledgerUpsertDateFromSubmissions(date, all){
+  if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+  const names=["Shift A","Shift B","Shift C"], shifts={};
+  let any=false,clPlan=0,clPres=0,mhePlan=0,mhePres=0,c8P=0,c8A=0,c12P=0,c12A=0;
+  names.forEach(sh=>{
+    const m=ledgerShiftMetricsFromRecord(all[shiftKey(date,sh)]);
+    if(!m) return;
+    any=true;
+    const code=sh.slice(-1);
+    shifts[code]={clP:m.clP,clA:m.clA,mheP:m.mheP,mheA:m.mheA,cl8P:m.cl8P,cl8A:m.cl8A,cl12P:m.cl12P,cl12A:m.cl12A};
+    clPlan+=m.clP;clPres+=m.clA;mhePlan+=m.mheP;mhePres+=m.mheA;
+    c8P+=m.cl8P;c8A+=m.cl8A;c12P+=m.cl12P;c12A+=m.cl12A;
+  });
+  if(!any) return;
+  const ledger=readDailyLedger();
+  ledger[date]={date,clPlan,clPres,mhePlan,mhePres,cl8:{plan:c8P,pres:c8A},cl12:{plan:c12P,pres:c12A},shifts,source:"auto",updatedAt:new Date().toISOString()};
+  writeDailyLedger(ledger);
+  if(typeof window.__refreshDailyLedgerUi==="function") window.__refreshDailyLedgerUi();
+}
+function syncAllSubmissionsToLedger(){
+  const all=readSubmissions();
+  const dates=[...new Set(Object.keys(all).map(k=>(all[k]&&all[k].date)||k.split("|")[0]).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)))];
+  dates.forEach(d=>ledgerUpsertDateFromSubmissions(d,all));
+}
 function shiftKey(date, shift){ return date + "|" + shift; }
 function getSubmission(date, shift){
   return readSubmissions()[shiftKey(date, shift)] || null;
@@ -2154,6 +2346,7 @@ function submitCurrentShift(){
   all[key] = {date, shift, fields:data.fields, submittedAt:new Date().toISOString()};
   try {
     writeSubmissions(all);
+    ledgerUpsertDateFromSubmissions(date, all);
     $("combinedDate").value = displayDate(date);
     $("combinedDatePicker").value = date;
     draftSave();
@@ -2688,6 +2881,77 @@ function buildCombinedXlsxBlob(date, records){
     ["xl/worksheets/sheet1.xml", makeReportSheet(date,records)],
     ["xl/worksheets/sheet2.xml", makeStatusSheet(date,records)]
   ]);
+}
+function buildLedgerWorkbookBlob(ledgerMap, monthYm){
+  const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const ym=/^\d{4}-\d{2}$/.test(String(monthYm||""))?monthYm:localIso().slice(0,7);
+  const [y,m]=ym.split("-").map(Number), lastDay=new Date(y,m,0).getDate();
+  const allRows=Object.values(ledgerMap||{}).filter(r=>r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)).sort((a,b)=>b.date.localeCompare(a.date));
+  const diffSt=d=>d>0?8:(d<0?18:6);
+
+  // Sheet 1: Daily (B2:I...)
+  const dRows=[], dMerges=[];
+  const dPush=(v,s=[],h=20)=>dRows.push(xlsxRow(dRows.length+1,v,s,h));
+  dPush(Array(9).fill(""),[],10);
+  const dT=Array(9).fill(-1); for(let c=1;c<=8;c++) dT[c]=1;
+  dPush(["","Daily Manpower","","","","","","",""],dT,26);
+  dMerges.push("B2:I2");
+  const dN=Array(9).fill(-1); dN[1]=20;
+  dPush(["","Submitted shifts & manual entries (366-day local archive)","","","","","","",""],dN,19);
+  dMerges.push("B3:I3");
+  const dH=[-1,7,7,7,7,7,7,7,7];
+  dPush(["","Date","CL Plan","CL Present","MHE Plan","MHE Present","Total Plan","Total Present","Diff"],dH,22);
+  allRows.forEach((r,idx)=>{
+    const tP=(Number(r.clPlan)||0)+(Number(r.mhePlan)||0), tA=(Number(r.clPres)||0)+(Number(r.mhePres)||0), df=tA-tP;
+    const base=idx%2===1?17:15;
+    dPush(["",displayDate(r.date),Number(r.clPlan)||0,Number(r.clPres)||0,Number(r.mhePlan)||0,Number(r.mhePres)||0,tP,tA,df],[-1,3,base,base,base,base,14,14,diffSt(df)],20);
+  });
+  const dCols=[3,16,12,13,12,13,13,14,11].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("");
+  const dSheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:I${dRows.length}"/><sheetViews><sheetView tabSelected="1" workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${dCols}</cols><sheetData>${dRows.join("")}</sheetData>${dMerges.length?`<mergeCells count="${dMerges.length}">${dMerges.map(x=>`<mergeCell ref="${x}"/>`).join("")}</mergeCells>`:""}<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+
+  // Sheet 2: Monthly Week 1-5 (B2:K...)
+  const mRows=[], mMerges=[];
+  const mPush=(v,s=[],h=20)=>mRows.push(xlsxRow(mRows.length+1,v,s,h));
+  mPush(Array(11).fill(""),[],10);
+  const mT=Array(11).fill(-1); for(let c=1;c<=10;c++) mT[c]=1;
+  mPush(["",`Monthly Manpower (${MON[m-1]} ${y})`,"","","","","","","","",""],mT,26);
+  mMerges.push("B2:K2");
+  mPush(["","Month",`${MON[m-1]} ${y}`,"","","","","","","",""],[-1,7,3,-1,-1,-1,-1,-1,-1,-1,-1],20);
+  mPush(Array(11).fill(""),[],8);
+  mPush(["","Week","Dates","Days","CL Plan","CL Present","MHE Plan","MHE Present","Total Plan","Total Present","Diff"],[-1,7,7,7,7,7,7,7,7,7,7],22);
+  const inMonth=allRows.filter(r=>r.date.startsWith(ym+"-"));
+  const wDefs=[[1,1,Math.min(7,lastDay)],[2,8,Math.min(14,lastDay)],[3,15,Math.min(21,lastDay)],[4,22,Math.min(28,lastDay)],[5,29,lastDay]];
+  let md=0,mcp=0,mca=0,mmp=0,mma=0;
+  wDefs.forEach(([wn,d1,d2],idx)=>{
+    if(d1>lastDay) return;
+    const sub=inMonth.filter(r=>{const dy=Number(r.date.slice(8,10));return dy>=d1&&dy<=d2;});
+    const days=sub.length, clP=sub.reduce((s,r)=>s+(Number(r.clPlan)||0),0), clA=sub.reduce((s,r)=>s+(Number(r.clPres)||0),0), mhP=sub.reduce((s,r)=>s+(Number(r.mhePlan)||0),0), mhA=sub.reduce((s,r)=>s+(Number(r.mhePres)||0),0);
+    const tP=clP+mhP, tA=clA+mhA, df=tA-tP, base=idx%2===1?17:15;
+    md+=days;mcp+=clP;mca+=clA;mmp+=mhP;mma+=mhA;
+    mPush(["",`Week ${wn}`,`${String(d1).padStart(2,"0")} ${MON[m-1]} - ${String(d2).padStart(2,"0")} ${MON[m-1]}`,days,clP,clA,mhP,mhA,tP,tA,df],[-1,3,base,base,base,base,base,base,14,14,diffSt(df)],20);
+  });
+  const mtP=mcp+mmp, mtA=mca+mma, mDf=mtA-mtP;
+  mPush(["","Month",`${MON[m-1]} ${y}`,md,mcp,mca,mmp,mma,mtP,mtA,mDf],[-1,3,3,14,14,14,14,14,14,14,diffSt(mDf)],22);
+  const mCols=[3,11,18,9,12,13,12,13,13,14,11].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("");
+  const mSheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:K${mRows.length}"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><cols>${mCols}</cols><sheetData>${mRows.join("")}</sheetData>${mMerges.length?`<mergeCells count="${mMerges.length}">${mMerges.map(x=>`<mergeCell ref="${x}"/>`).join("")}</mergeCells>`:""}<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+
+  // Sheet 3: Shift A+B+C & 12-Hr CL Breakdown
+  const sRows=[];
+  const sPush=(v,s=[],h=20)=>sRows.push(xlsxRow(sRows.length+1,v,s,h));
+  sPush(["Date","Shift A (CL+MHE)","Shift B (CL+MHE)","Shift C (CL+MHE)","8-Hr CL Plan","8-Hr CL Pres","12-Hr CL Plan","12-Hr CL Pres","Total Pres"],[7,7,7,7,7,7,7,7,7],22);
+  allRows.forEach((r,idx)=>{
+    const sh=r.shifts||{}, c8=r.cl8||{}, c12=r.cl12||{}, base=idx%2===1?17:15;
+    const fSh=x=>x?(Number(x.clA||0)+Number(x.mheA||0)):"—";
+    sPush([displayDate(r.date),fSh(sh.A),fSh(sh.B),fSh(sh.C),Number(c8.plan||0),Number(c8.pres||0),Number(c12.plan||0),Number(c12.pres||0),(Number(r.clPres)||0)+(Number(r.mhePres)||0)],[3,base,base,base,base,base,base,base,14],20);
+  });
+  const sCols=[16,17,17,17,13,13,14,14,13].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("");
+  const sSheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:I${sRows.length}"/><cols>${sCols}</cols><sheetData>${sRows.join("")}</sheetData></worksheet>`;
+
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+  const rr=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  const wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView xWindow="0" yWindow="0" windowWidth="24000" windowHeight="14000"/></bookViews><sheets><sheet name="Daily" sheetId="1" r:id="rId1"/><sheet name="Monthly" sheetId="2" r:id="rId2"/><sheet name="Shift &amp; 12h" sheetId="3" r:id="rId3"/></sheets></workbook>`;
+  const wr=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/><Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  return buildXlsxZip([["[Content_Types].xml",ct],["_rels/.rels",rr],["xl/workbook.xml",wb],["xl/_rels/workbook.xml.rels",wr],["xl/styles.xml",makeXlsxStyles()],["xl/worksheets/sheet1.xml",dSheet],["xl/worksheets/sheet2.xml",mSheet],["xl/worksheets/sheet3.xml",sSheet]]);
 }
 function createPdfCanvas(PW=595.28, PH=841.89){
   const pdfClean=s=>String(s??"")
@@ -3528,14 +3792,14 @@ function copyPlanFromPrevious(){
  refresh();draftQueue();
  fb.textContent=`Plan copied from ${ps} (${displayDate(pd)}). Now enter the Present counts.`;
 }
-const BACKUP_KEYS={submissions:"hrManpowerShiftSubmissions_v1",directory:"hrManpowerPhoneDirectory_v1",recent:"hrManpowerPhoneDirectoryRecent_v1",vendorContacts:VENDOR_CONTACTS_KEY,savedPlan:SAVED_PLAN_KEY};
+const BACKUP_KEYS={submissions:"hrManpowerShiftSubmissions_v1",directory:"hrManpowerPhoneDirectory_v1",recent:"hrManpowerPhoneDirectoryRecent_v1",vendorContacts:VENDOR_CONTACTS_KEY,savedPlan:SAVED_PLAN_KEY,dailyLedger:DAILY_LEDGER_KEY};
 function backupExport(){
  const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
- const payload={app:"hr-manpower-tracker",version:2,exportedAt:new Date().toISOString(),submissions:read(BACKUP_KEYS.submissions)||{},directory:read(BACKUP_KEYS.directory)||[],recent:read(BACKUP_KEYS.recent)||[],vendorContacts:read(BACKUP_KEYS.vendorContacts)||{contractor:vendorContacts,mhe:mheVendorContacts},savedPlan:read(BACKUP_KEYS.savedPlan)||null};
+ const payload={app:"hr-manpower-tracker",version:3,exportedAt:new Date().toISOString(),submissions:read(BACKUP_KEYS.submissions)||{},directory:read(BACKUP_KEYS.directory)||[],recent:read(BACKUP_KEYS.recent)||[],vendorContacts:read(BACKUP_KEYS.vendorContacts)||{contractor:vendorContacts,mhe:mheVendorContacts},savedPlan:read(BACKUP_KEYS.savedPlan)||null,dailyLedger:read(BACKUP_KEYS.dailyLedger)||{}};
  const blob=new Blob([JSON.stringify(payload,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`HR_Manpower_Backup_${localIso()}.json`;
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
- $("backupFeedback").textContent=`Backup saved: ${Object.keys(payload.submissions).length} shift record(s) and ${payload.directory.length} contact(s).`;
+ $("backupFeedback").textContent=`Backup saved: ${Object.keys(payload.submissions).length} shift record(s), ${Object.keys(payload.dailyLedger).length} archive day(s), and ${payload.directory.length} contact(s).`;
 }
 function backupImport(file){
  const fb=$("backupFeedback"),reader=new FileReader();
@@ -3562,7 +3826,12 @@ function backupImport(file){
     localStorage.setItem(BACKUP_KEYS.savedPlan,JSON.stringify(o.savedPlan));
     applySavedPlan(o.savedPlan); updateSavedPlanUI(); refresh();
    }
+   if(o.dailyLedger&&typeof o.dailyLedger==="object"&&!Array.isArray(o.dailyLedger)){
+    writeDailyLedger(Object.assign({},readDailyLedger(),o.dailyLedger));
+    if(typeof window.__refreshDailyLedgerUi==="function") window.__refreshDailyLedgerUi();
+   }
    writeSubmissions(readSubmissions());
+   syncAllSubmissionsToLedger();
    if(typeof directoryRead==="function"){directoryContacts=directoryRead();renderDirectory();}
    showSubmissionStatus();
    fb.textContent=`Backup restored: ${n} shift record(s) and ${m} contact(s). Only the latest 3 reporting dates are kept.`;
@@ -4065,21 +4334,163 @@ $("directoryNumberOptions").addEventListener("click",e=>{
 
   function switchToPage(pageNum){
     const p1Main = document.querySelector("main");
-    const openBtn = byId("openPage2Btn");
+    const p3Root = byId("page3Archive");
     const qToggle = byId("quickNoteToggle");
     const qDrawer = byId("quickNoteDrawer");
-    const isP2 = pageNum === 2;
-    if (p1Main) p1Main.classList.toggle("p1-hidden", isP2);
-    if (openBtn) openBtn.hidden = isP2;
-    if (qToggle) qToggle.hidden = isP2;
-    if (isP2 && qDrawer) qDrawer.classList.remove("open");
-    p2Root.hidden = !isP2;
+    if (p1Main) p1Main.classList.toggle("p1-hidden", pageNum !== 1);
+    if (qToggle) qToggle.hidden = (pageNum !== 1);
+    if (pageNum !== 1 && qDrawer) qDrawer.classList.remove("open");
+    if (p2Root) p2Root.hidden = (pageNum !== 2);
+    if (p3Root) p3Root.hidden = (pageNum !== 3);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  window.__switchAppPage = switchToPage;
 
   byId("openPage2Btn").addEventListener("click", () => switchToPage(2));
   byId("p2BackBtn").addEventListener("click", () => switchToPage(1));
   renderP2Tables();
+})();
+</script>
+<script>
+(function(){
+  const byId = id => document.getElementById(id);
+  const p3Root = byId("page3Archive");
+  if (!p3Root) return;
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const fmtShort = iso => { const [y,m,d]=iso.split("-"); return `${d}-${MON[Number(m)-1]}-${y.slice(2)}`; };
+  const fmtDiff = d => d>0 ? `+${d}` : String(d);
+  const diffCls = d => d>0 ? "p3-diff-pos" : d<0 ? "p3-diff-neg" : "p3-diff-zero";
+  const cleanDigits = s => String(s||"").replace(/[^\d]/g,"");
+
+  syncAllSubmissionsToLedger();
+  const picker = byId("p3MonthPicker");
+  picker.value = localIso().slice(0,7);
+  byId("p3InDate").value = localIso();
+  let selectedDate = "";
+
+  function renderP3(){
+    const ledger = readDailyLedger();
+    const allDates = Object.keys(ledger).sort().reverse();
+    const ym = picker.value || localIso().slice(0,7);
+    const [y,m] = ym.split("-").map(Number), lastDay = new Date(y,m,0).getDate();
+    const inMonth = allDates.filter(d=>d.startsWith(ym+"-")).map(d=>ledger[d]);
+    if (!selectedDate || !ledger[selectedDate]) selectedDate = inMonth[0]?.date || allDates[0] || "";
+
+    const wDefs = [[1,1,Math.min(7,lastDay)],[2,8,Math.min(14,lastDay)],[3,15,Math.min(21,lastDay)],[4,22,Math.min(28,lastDay)],[5,29,lastDay]];
+    let md=0,mcp=0,mca=0,mmp=0,mma=0,m8a=0,m12a=0, wHtml="";
+    wDefs.forEach(([wn,d1,d2])=>{
+      if(d1>lastDay) return;
+      const rows=inMonth.filter(r=>{const dy=Number(r.date.slice(8,10));return dy>=d1&&dy<=d2;});
+      const days=rows.length, clP=rows.reduce((s,r)=>s+(Number(r.clPlan)||0),0), clA=rows.reduce((s,r)=>s+(Number(r.clPres)||0),0);
+      const mhP=rows.reduce((s,r)=>s+(Number(r.mhePlan)||0),0), mhA=rows.reduce((s,r)=>s+(Number(r.mhePres)||0),0);
+      const c8A=rows.reduce((s,r)=>s+(Number(r.cl8?.pres)||0),0), c12A=rows.reduce((s,r)=>s+(Number(r.cl12?.pres)||0),0);
+      const tP=clP+mhP, tA=clA+mhA, df=tA-tP;
+      md+=days;mcp+=clP;mca+=clA;mmp+=mhP;mma+=mhA;m8a+=c8A;m12a+=c12A;
+      wHtml+=`<tr><td><b>Week ${wn}</b></td><td>${String(d1).padStart(2,"0")} ${MON[m-1]} - ${String(d2).padStart(2,"0")} ${MON[m-1]}</td><td>${days}</td><td>${clP}</td><td>${clA}</td><td><span class="p3-chip s8">8h:${c8A}</span> <span class="p3-chip s12">12h:${c12A}</span></td><td>${mhP}</td><td>${mhA}</td><td class="bold-cell">${tP}</td><td class="bold-cell">${tA}</td><td class="${diffCls(df)}">${fmtDiff(df)}</td></tr>`;
+    });
+    const mtP=mcp+mmp, mtA=mca+mma, mDf=mtA-mtP;
+    wHtml+=`<tr class="month-tot"><td>Month</td><td>${MON[m-1]} ${y}</td><td>${md}</td><td>${mcp}</td><td>${mca}</td><td>8h:${m8a} · 12h:${m12a}</td><td>${mmp}</td><td>${mma}</td><td>${mtP}</td><td>${mtA}</td><td class="${diffCls(mDf)}">${fmtDiff(mDf)}</td></tr>`;
+    byId("p3MonthlyBody").innerHTML=wHtml;
+
+    byId("p3Kpis").innerHTML=`
+      <div class="p3-kpi"><div class="p3-kpi-lbl">Days (${MON[m-1]} ${y})</div><div class="p3-kpi-val">${md}</div><div class="p3-kpi-sub">${allDates.length} / 366 days saved</div></div>
+      <div class="p3-kpi"><div class="p3-kpi-lbl">Month Present</div><div class="p3-kpi-val">${mtA}</div><div class="p3-kpi-sub">Plan ${mtP} (<span class="${diffCls(mDf)}">${fmtDiff(mDf)}</span>)</div></div>
+      <div class="p3-kpi"><div class="p3-kpi-lbl">CL (8h + 12h)</div><div class="p3-kpi-val">${mca}</div><div class="p3-kpi-sub">8h: ${m8a} · 12h: ${m12a}</div></div>
+      <div class="p3-kpi"><div class="p3-kpi-lbl">MHE Present</div><div class="p3-kpi-val">${mma}</div><div class="p3-kpi-sub">Plan ${mmp}</div></div>
+    `;
+
+    byId("p3DailyBody").innerHTML=inMonth.map(r=>{
+      const tP=(Number(r.clPlan)||0)+(Number(r.mhePlan)||0), tA=(Number(r.clPres)||0)+(Number(r.mhePres)||0), df=tA-tP;
+      const sh=r.shifts||{}, fSh=(k,v)=>v?`${k}:${Number(v.clA||0)+Number(v.mheA||0)}`:`${k}:—`;
+      return `<tr class="${r.date===selectedDate?"is-picked":""}" style="cursor:pointer" data-p3-date="${r.date}">
+        <td class="blue-cell">${fmtShort(r.date)}</td>
+        <td class="blue-cell">${Number(r.clPlan)||0}</td>
+        <td class="blue-cell">${Number(r.clPres)||0}</td>
+        <td class="blue-cell">${Number(r.mhePlan)||0}</td>
+        <td class="blue-cell">${Number(r.mhePres)||0}</td>
+        <td class="bold-cell">${tP}</td>
+        <td class="bold-cell">${tA}</td>
+        <td class="${diffCls(df)}">${fmtDiff(df)}</td>
+        <td><div class="p3-sb-badges"><span class="p3-chip ok">${fSh("A",sh.A)}</span><span class="p3-chip ok">${fSh("B",sh.B)}</span><span class="p3-chip ok">${fSh("C",sh.C)}</span><span class="p3-chip s12">12h:${Number(r.cl12?.pres)||0}/${Number(r.cl12?.plan)||0}</span></div></td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="9">No entries recorded for ${MON[m-1]} ${y} yet. Submit shifts on Page 1 or tap <b>＋ Enter / Edit Day</b>.</td></tr>`;
+
+    const sel = (inMonth.find(r=>r.date===selectedDate)) || ledger[selectedDate] || inMonth[0];
+    byId("p3DayDetail").innerHTML = sel ? `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <strong>📅 Breakdown for ${fmtShort(sel.date)} (${sel.source==="manual"?"Manual entry":"Submitted shifts"})</strong>
+        <button type="button" class="p3-btn del" data-p3-del="${sel.date}">🗑 Delete Day</button>
+      </div>
+      <div class="p3-detail-grid">
+        <div class="p3-dd-box"><strong>Shift A</strong><span>CL ${sel.shifts?.A?.clA??"—"}/${sel.shifts?.A?.clP??"—"} · MHE ${sel.shifts?.A?.mheA??"—"}/${sel.shifts?.A?.mheP??"—"}</span></div>
+        <div class="p3-dd-box"><strong>Shift B</strong><span>CL ${sel.shifts?.B?.clA??"—"}/${sel.shifts?.B?.clP??"—"} · MHE ${sel.shifts?.B?.mheA??"—"}/${sel.shifts?.B?.mheP??"—"}</span></div>
+        <div class="p3-dd-box"><strong>Shift C</strong><span>CL ${sel.shifts?.C?.clA??"—"}/${sel.shifts?.C?.clP??"—"} · MHE ${sel.shifts?.C?.mheA??"—"}/${sel.shifts?.C?.mheP??"—"}</span></div>
+        <div class="p3-dd-box"><strong>8-Hr vs 12-Hr CL</strong><span>8h: ${sel.cl8?.pres??0}/${sel.cl8?.plan??0} · 12h: ${sel.cl12?.pres??0}/${sel.cl12?.plan??0}</span></div>
+      </div>` : "Tap any day row above (or submit a shift on Page 1) to view Shift A/B/C and 12-Hr totals.";
+
+    const bytes=JSON.stringify(ledger).length;
+    byId("p3CapBadge").textContent=`💾 Local: ${allDates.length} / 366 Days · ~${Math.max(1,Math.round(bytes/1024))} KB`;
+  }
+
+  window.__refreshDailyLedgerUi = renderP3;
+  p3Root.addEventListener("input", e => {
+    e.stopPropagation();
+    if(e.target.matches("#p3InClP,#p3InClA,#p3InCl12,#p3InMheP,#p3InMheA")){
+      const c=cleanDigits(e.target.value); if(e.target.value!==c) e.target.value=c;
+    }
+  });
+  p3Root.addEventListener("change", e => e.stopPropagation());
+
+  document.querySelectorAll("[data-p3-tab]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-p3-tab]").forEach(b => b.classList.toggle("on", b===btn));
+    const isM = btn.dataset.p3Tab==="monthly";
+    byId("p3MonthlyWrap").hidden = !isM;
+    byId("p3DailyWrap").hidden = isM;
+  }));
+  picker.addEventListener("change", renderP3);
+  byId("p3AddDayToggle").addEventListener("click", () => { byId("p3AddDayForm").hidden = !byId("p3AddDayForm").hidden; });
+  byId("p3AddDayForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const d=byId("p3InDate").value; if(!d){byId("p3Feedback").textContent="Pick a valid date.";return;}
+    const clPlan=Number(byId("p3InClP").value||0), clPres=Number(byId("p3InClA").value||0), cl12Pres=Number(byId("p3InCl12").value||0), mhePlan=Number(byId("p3InMheP").value||0), mhePres=Number(byId("p3InMheA").value||0);
+    const ledger=readDailyLedger();
+    ledger[d]={date:d,clPlan,clPres,mhePlan,mhePres,cl8:{plan:Math.max(0,clPlan-cl12Pres),pres:Math.max(0,clPres-cl12Pres)},cl12:{plan:cl12Pres,pres:cl12Pres},shifts:ledger[d]?.shifts||{},source:"manual",updatedAt:new Date().toISOString()};
+    writeDailyLedger(ledger);
+    selectedDate=d;
+    picker.value=d.slice(0,7);
+    byId("p3AddDayForm").hidden=true;
+    renderP3();
+    byId("p3Feedback").textContent=`✓ Saved ${fmtShort(d)} to 366-day local archive.`;
+  });
+  byId("p3DailyBody").addEventListener("click", e => {
+    const tr=e.target.closest("[data-p3-date]"); if(!tr) return;
+    selectedDate=tr.dataset.p3Date; renderP3();
+  });
+  byId("p3DayDetail").addEventListener("click", e => {
+    const btn=e.target.closest("[data-p3-del]"); if(!btn) return;
+    const d=btn.dataset.p3Del;
+    if(!confirm(`Delete archived day ${fmtShort(d)} from the 366-day ledger? (Submitted Page 1 records are unchanged.)`)) return;
+    const ledger=readDailyLedger(); delete ledger[d]; writeDailyLedger(ledger);
+    selectedDate=""; renderP3();
+    byId("p3Feedback").textContent=`Deleted ${fmtShort(d)} from local archive.`;
+  });
+  byId("p3ExportXlsxBtn").addEventListener("click", () => {
+    const ledger=readDailyLedger();
+    if(!Object.keys(ledger).length){byId("p3Feedback").textContent="No archived days yet. Submit a shift on Page 1 or enter a day first.";return;}
+    const ym=picker.value||localIso().slice(0,7);
+    triggerBlobDownload(buildLedgerWorkbookBlob(ledger,ym),`Daily_Monthly_Manpower_${ym}.xlsx`);
+    byId("p3Feedback").textContent=`✓ Downloaded Daily_Monthly_Manpower_${ym}.xlsx (3 sheets: Daily, Monthly, Shift & 12h).`;
+  });
+
+  byId("openPage3Btn").addEventListener("click", () => {
+    syncAllSubmissionsToLedger();
+    renderP3();
+    if(typeof window.__switchAppPage==="function") window.__switchAppPage(3);
+  });
+  byId("p3BackBtn").addEventListener("click", () => {
+    if(typeof window.__switchAppPage==="function") window.__switchAppPage(1);
+  });
+  renderP3();
 })();
 </script>
 </body>
