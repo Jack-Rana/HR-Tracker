@@ -1824,8 +1824,9 @@ function makeReport(){
   clEnteredPlan+=effPl;
   rows.push(`${n.padEnd(8)}: ${v}${pl!==""?" / "+num(pl)+" Plan":""}`);
  });
- const shiftLabel=(shiftName==="Shift C"&&has12hCl&&!has8hCl)?"Shift C (7:00 pm to 7:00 am)":shiftName;
- const L=[`*📅 ${fmtDate()}  |  ${shiftLabel}*`];
+ const shiftCode=shiftName.replace(/^Shift\s+/i,"");
+ const shiftLabel=(shiftName==="Shift C"&&has12hCl&&!has8hCl)?`${shiftCode}-shift-HC status Report (7:00 pm to 7:00 am)`:`${shiftCode}-shift-HC status Report`;
+ const L=[`${fmtDate()}  | ${shiftLabel}`];
  const rawClTotPlan=val("contractorPlanTotal");
  if(rows.length||rawClTotPlan!==""){
   L.push("","*👷 CONTRACTOR HC*");
