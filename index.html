@@ -1832,7 +1832,7 @@ function makeReport(){
  });
  const shiftCode=shiftName.replace(/^Shift\s+/i,"");
  const shiftLabel=isOnly12hShift?`${shiftCode}-shift-HC status Report (7:00 pm to 7:00 am)`:`${shiftCode}-shift-HC status Report`;
- const L=[`${fmtDate()}  | ${shiftLabel}`];
+ const L=[`*📅 ${fmtDate()}  | ${shiftLabel}*`];
  const rawClTotPlan=isOnly12hShift?"":val("contractorPlanTotal");
  if(rows.length||rawClTotPlan!==""){
   L.push("","*👷 CONTRACTOR HC*");
