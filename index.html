@@ -1814,24 +1814,30 @@ const CL_12H_NAMES=new Set(["SA","ASC","UHS"]);
 function makeReport(){
  const shiftName=$("shift").value;
  let clEnteredPlan=0,hasClPlan=false,has8hCl=false,has12hCl=false;
- const rows=[];
+ const clEntered=[];
  contractors.forEach((n,i)=>{
   const v=val("c"+i), pl=val("cp"+i);
   if(v==="")return;
   if(CL_12H_NAMES.has(n))has12hCl=true;else has8hCl=true;
-  if(pl!=="")hasClPlan=true;
-  const effPl=pl===""?num(v):num(pl);
-  clEnteredPlan+=effPl;
-  rows.push(`${n.padEnd(8)}: ${v}${pl!==""?" / "+num(pl)+" Plan":""}`);
+  clEntered.push({n,v,pl});
+ });
+ const isOnly12hShift=(shiftName==="Shift C"&&has12hCl&&!has8hCl);
+ const rows=clEntered.map(({n,v,pl})=>{
+  if(!isOnly12hShift){
+   if(pl!=="")hasClPlan=true;
+   clEnteredPlan+=(pl===""?num(v):num(pl));
+   return `${n.padEnd(8)}: ${v}${pl!==""?" / "+num(pl)+" Plan":""}`;
+  }
+  return `${n.padEnd(8)}: ${v}`;
  });
  const shiftCode=shiftName.replace(/^Shift\s+/i,"");
- const shiftLabel=(shiftName==="Shift C"&&has12hCl&&!has8hCl)?`${shiftCode}-shift-HC status Report (7:00 pm to 7:00 am)`:`${shiftCode}-shift-HC status Report`;
+ const shiftLabel=isOnly12hShift?`${shiftCode}-shift-HC status Report (7:00 pm to 7:00 am)`:`${shiftCode}-shift-HC status Report`;
  const L=[`${fmtDate()}  | ${shiftLabel}`];
- const rawClTotPlan=val("contractorPlanTotal");
+ const rawClTotPlan=isOnly12hShift?"":val("contractorPlanTotal");
  if(rows.length||rawClTotPlan!==""){
   L.push("","*👷 CONTRACTOR HC*");
   if(rows.length)L.push("```",...rows,"```");
-  if(hasClPlan||rawClTotPlan!==""){
+  if(!isOnly12hShift&&(hasClPlan||rawClTotPlan!=="")){
    const clPlanOut=rawClTotPlan!==""?num(rawClTotPlan):clEnteredPlan;
    L.push(`*TOTAL PLAN : ${clPlanOut}*`);
   }
@@ -1846,7 +1852,7 @@ function makeReport(){
    const aLines=[];
    v.activities.forEach((a,ai)=>{
     const ap=val(`${b}_a${ai}_p`), al=val(`${b}_a${ai}_l`);
-    if(ap!=="")aLines.push(`    ${actLabel(b,ai,a)} : ${ap}${al!==""?" / "+al+" Plan":""}`);
+    if(ap!=="")aLines.push(`    ${actLabel(b,ai,a)} : ${ap}${!isOnly12hShift&&al!==""?" / "+al+" Plan":""}`);
    });
    if(b==="m1_0"){
     document.querySelectorAll("#srsExtraPhases .act").forEach(row=>{
@@ -1856,10 +1862,10 @@ function makeReport(){
    }
    if(p!==""||aLines.length){
     if(p!==""){
-     if(pl!=="")hasMhePlan=true;
+     if(!isOnly12hShift&&pl!=="")hasMhePlan=true;
      const effMPl=pl===""?num(p):num(pl);
      mheEnteredPlan+=effMPl;
-     vLines.push(`  ${vehicleLabel(gi,vi)} : ${p}${pl!==""?" / "+num(pl)+" Plan":""}`);
+     vLines.push(`  ${vehicleLabel(gi,vi)} : ${p}${!isOnly12hShift&&pl!==""?" / "+num(pl)+" Plan":""}`);
     }else{
      vLines.push(`  ${vehicleLabel(gi,vi)} :`);
     }
@@ -1868,10 +1874,10 @@ function makeReport(){
   });
   if(vLines.length)mheBlocks.push(`*${mheGroupLabel(gi)}* -`,...vLines,"");
  });
- const rawMheTotPlan=val("mhePlanTotal");
+ const rawMheTotPlan=isOnly12hShift?"":val("mhePlanTotal");
  if(mheBlocks.length||rawMheTotPlan!==""){
   L.push("","*🚜 MHE HC*",...mheBlocks);
-  if(hasMhePlan||rawMheTotPlan!==""){
+  if(!isOnly12hShift&&(hasMhePlan||rawMheTotPlan!=="")){
    const mhePlanOut=rawMheTotPlan!==""?num(rawMheTotPlan):mheEnteredPlan;
    L.push(`*MHE Plan : ${mhePlanOut}*`);
   }
