@@ -299,16 +299,41 @@ input,select,textarea,button{font-family:inherit}
 .contractor-hours{font-size:12px;font-weight:600;color:var(--muted);line-height:1.2}
 
 
-/* Shift remarks and compact floating quick-note drawer */
-.remark-box,#quickRemark{width:100%;min-height:58px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px 12px;background:#fff;color:var(--text);font:inherit;font-size:13px;line-height:1.45;box-sizing:border-box}
-.quick-note-toggle{position:fixed;right:16px;bottom:22px;z-index:1200;width:50px;height:50px;border:0;border-radius:50%;background:#17365d;color:#fff;box-shadow:0 5px 18px rgba(15,35,65,.25);font-size:22px;cursor:pointer}
-.quick-note-drawer{position:fixed;z-index:1199;right:14px;bottom:82px;width:min(320px,calc(100vw - 28px));padding:13px;border:1px solid #dbe4ef;border-radius:14px;background:#fff;box-shadow:0 12px 35px rgba(15,35,65,.20);transform:translateX(calc(120% + 24px));opacity:0;visibility:hidden;transition:transform .22s ease,opacity .18s ease,visibility .18s}
-.quick-note-drawer.open{transform:translateX(0);opacity:1;visibility:visible}
-.quick-note-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:#17365d}
-.quick-note-sub{font-size:11px;color:var(--muted);margin-top:2px}
-.quick-note-close{border:0;border-radius:8px;background:#edf2f8;color:#17365d;width:32px;height:32px;font-size:22px;cursor:pointer}
-#quickRemark{min-height:130px}
-@media(max-width:600px){.quick-note-toggle{right:13px;bottom:16px}.quick-note-drawer{right:12px;bottom:76px}}
+/* Shift remarks & Liquid-Glass Floating Calculator (replaces Quick Note) */
+:root{--calc-glass:.50;--calc-key-glass:.58}
+.remark-box{width:100%;min-height:58px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px 12px;background:#fff;color:var(--text);font:inherit;font-size:13px;line-height:1.45;box-sizing:border-box}
+.calc-fab{position:fixed;right:16px;bottom:20px;z-index:1200;width:52px;height:52px;min-height:52px;padding:0;margin:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:linear-gradient(145deg,rgba(29,78,216,.90),rgba(15,107,120,.92));color:#fff;border:1.5px solid rgba(255,255,255,.70);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 24px rgba(23,54,93,.28),0 4px 0 #0f2442,inset 0 1.5px 0 rgba(255,255,255,.45);transition:transform .12s ease,box-shadow .12s ease}
+.calc-fab:active{transform:translateY(2px);box-shadow:0 4px 12px rgba(23,54,93,.24),0 1px 0 #0f2442}
+.calc-fab svg{width:24px;height:24px;display:block}
+.calc-drawer{position:fixed;z-index:1201;right:14px;bottom:80px;width:min(326px,calc(100vw - 24px));max-height:calc(100vh - 96px);overflow-y:auto;padding:12px 12px 13px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,calc(var(--calc-glass) + .06)) 0%,rgba(226,240,255,var(--calc-glass)) 52%,rgba(224,250,242,calc(var(--calc-glass) - .06)) 100%);-webkit-backdrop-filter:saturate(190%) blur(22px);backdrop-filter:saturate(190%) blur(22px);border:1.5px solid rgba(255,255,255,.86);box-shadow:0 24px 52px rgba(19,41,75,.24),0 6px 0 rgba(164,190,224,.52),inset 0 1.5px 0 rgba(255,255,255,.96);transform:translateY(14px) scale(.96);opacity:0;visibility:hidden;pointer-events:none;transition:transform .20s ease,opacity .18s ease,visibility .18s}
+.calc-drawer.open{transform:translateY(0) scale(1);opacity:1;visibility:visible;pointer-events:auto}
+.calc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px}
+.calc-top-left{display:flex;align-items:center;gap:6px}
+.calc-drawer .calc-mini-btn{height:30px;min-height:30px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.52);color:#17365d;font:800 11.5px/1 inherit;display:inline-flex;align-items:center;gap:4px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 5px rgba(19,41,75,.07)}
+.calc-drawer .calc-mini-btn.on{background:#17365d;color:#fff;border-color:#17365d}
+.calc-drawer .calc-close-btn{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.55);color:#17365d;font-size:19px;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:none}
+.calc-screen{padding:10px 12px;margin-bottom:10px;border-radius:16px;background:rgba(255,255,255,calc(var(--calc-glass) - .06));border:1px solid rgba(255,255,255,.82);box-shadow:inset 0 2px 6px rgba(19,41,75,.07),inset 0 1px 0 rgba(255,255,255,.95);text-align:right;min-height:84px;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;overflow:hidden}
+.calc-expr{font:700 26px/1.15 ui-monospace,SFMono-Regular,Consolas,system-ui,sans-serif;color:#13294b;word-break:break-all;letter-spacing:-.01em;min-height:31px}
+.calc-expr.small{font-size:20px}
+.calc-live-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px}
+.calc-drawer .calc-copy-chip{min-height:0;border:1px solid rgba(37,99,235,.28);background:rgba(255,255,255,.68);color:#1d4ed8;border-radius:999px;padding:3px 9px;font:800 10.5px/1.2 inherit;cursor:pointer;box-shadow:none}
+.calc-preview{font:800 16px/1.2 ui-monospace,SFMono-Regular,Consolas,system-ui,sans-serif;color:#0f6b78;margin-left:auto;font-variant-numeric:tabular-nums}
+.calc-preview.err{color:#b91c1c;font-size:13px}
+.calc-hist{margin-bottom:9px;padding:8px;border-radius:14px;max-height:142px;overflow-y:auto;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9)}
+.calc-hist[hidden]{display:none}
+.calc-hist-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#475569;margin-bottom:5px}
+.calc-drawer .calc-hist-clr{min-height:0;padding:2px 6px;border:0;background:transparent;color:#b91c1c;font:800 11px/1 inherit;cursor:pointer;box-shadow:none}
+.calc-drawer .calc-hist-item{min-height:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;width:100%;padding:5px 7px;border:0;border-radius:9px;background:transparent;text-align:right;cursor:pointer;font:700 12px/1.3 ui-monospace,monospace;color:#334155;box-shadow:none}
+.calc-drawer .calc-hist-item:hover{background:rgba(37,99,235,.10)}
+.calc-hist-res{color:#0f6b78;font-weight:900}
+.calc-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.calc-drawer .ckey{height:52px;min-height:52px;padding:0;margin:0;border-radius:999px;border:1px solid rgba(255,255,255,.86);background:linear-gradient(160deg,rgba(255,255,255,calc(var(--calc-key-glass) + .12)) 0%,rgba(241,247,255,var(--calc-key-glass)) 100%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#13294b;font:700 20px/1 system-ui,-apple-system,sans-serif;display:grid;place-items:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 10px rgba(19,41,75,.08),0 2px 0 rgba(194,210,232,.62),inset 0 1.5px 0 rgba(255,255,255,.96);transition:transform .08s ease,box-shadow .08s ease}
+.calc-drawer .ckey:active{transform:translateY(2px) scale(.97);box-shadow:0 1px 4px rgba(19,41,75,.10)}
+.calc-drawer .ckey.ac{background:linear-gradient(160deg,rgba(219,234,254,.84),rgba(191,219,254,.72));color:#1e3a8a;border-color:rgba(147,197,253,.88);font-weight:800;font-size:17px}
+.calc-drawer .ckey.op{background:linear-gradient(160deg,rgba(224,242,254,.82),rgba(207,232,252,.68));color:#0f5870;border-color:rgba(165,216,248,.85);font-size:21px;font-weight:800}
+.calc-drawer .ckey.eq{background:linear-gradient(160deg,rgba(37,99,235,.88),rgba(15,107,120,.92));color:#fff;border-color:rgba(255,255,255,.65);font-size:24px;font-weight:800;box-shadow:0 5px 14px rgba(29,78,216,.28),0 2px 0 #17365d,inset 0 1.5px 0 rgba(255,255,255,.45)}
+.calc-drawer .ckey.bk svg{width:22px;height:22px;display:block}
+@media(max-width:600px){.calc-fab{right:12px;bottom:16px;width:50px;height:50px;min-height:50px}.calc-drawer{right:10px;bottom:74px;width:min(320px,calc(100vw - 20px));padding:10px 10px 11px;border-radius:22px}.calc-drawer .ckey{height:48px;min-height:48px}.calc-screen{min-height:76px;padding:8px 10px}}
 
 
 /* Integrated phone directory */
@@ -437,8 +462,8 @@ body{background:linear-gradient(180deg,#f8fafe 0%,#f0f5fc 100%) fixed}
 .card{position:relative;background:rgba(255,255,255,.6);-webkit-backdrop-filter:saturate(170%) blur(20px);backdrop-filter:saturate(170%) blur(20px);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 32px rgba(23,54,93,.09),0 1px 0 rgba(255,255,255,.9) inset}
 .contractor,.group{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.75)}
 .vehicle,.shift-status-row{background:rgba(255,255,255,.5);border-color:rgba(206,219,236,.85)}
-input:not([type="checkbox"]):not([type="radio"]),select,textarea,.vehicle-name-input,.ordinal-date-control input[type="text"],.remark-box,#quickRemark{background:rgba(255,255,255,.8)}
-.quick-note-drawer{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+input:not([type="checkbox"]):not([type="radio"]),select,textarea,.vehicle-name-input,.ordinal-date-control input[type="text"],.remark-box{background:rgba(255,255,255,.8)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.calc-drawer{background:rgba(255,255,255,.92)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card{background:rgba(255,255,255,.92)}}
 @media(prefers-reduced-motion:reduce){.bg-orbs i{animation:none}}
 input.is-short{border-color:#ef9a94!important;background:rgba(254,226,226,.88)!important;color:#991b1b}
@@ -509,7 +534,7 @@ main{perspective:1200px}
 .sec-head h2{margin:0;font-size:15.5px;color:#13294b}
 .contractor,.vehicle,.ov-card,.ov-box,.shift-status-row{background:linear-gradient(180deg,#ffffff 0%,#f5f9ff 100%);border:1px solid #dde6f3;border-radius:15px;box-shadow:0 6px 14px rgba(23,54,93,.06),0 3px 0 #d5e0ef,inset 0 1px 0 #fff}
 .group{background:linear-gradient(180deg,rgba(248,251,255,.92),rgba(238,245,253,.88));border:1px solid #d7e3f3;border-radius:16px;box-shadow:0 6px 16px rgba(23,54,93,.06),0 3px 0 #cfdcef}
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea,.vehicle-name-input,.ordinal-date-control input[type="text"],.remark-box,#quickRemark{border-color:#cbd7e8;box-shadow:inset 0 2px 4px rgba(15,35,65,.06)}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea,.vehicle-name-input,.ordinal-date-control input[type="text"],.remark-box{border-color:#cbd7e8;box-shadow:inset 0 2px 4px rgba(15,35,65,.06)}
 button.green,button.secondary,#choosePdfBtn,#chooseVisualizerBtn{box-shadow:0 4px 0 rgba(15,35,65,.22),0 7px 14px rgba(15,35,65,.12);transition:transform .1s ease,box-shadow .1s ease}
 button.green{background:linear-gradient(180deg,#1aa16e 0%,#16845b 100%);box-shadow:0 4px 0 #0f5c3f,0 8px 16px rgba(22,132,91,.24)}
 button.secondary{background:linear-gradient(180deg,#ffffff 0%,#ebf2fb 100%);border:1px solid #d2dfef;box-shadow:0 4px 0 #c6d4e7}
@@ -599,7 +624,6 @@ button.green:active,button.secondary:active{transform:translateY(2px);box-shadow
 .final-png-btn svg{width:14px;height:14px;flex:none}
 /* ---------- v3.3: Android-First (Primary) + Windows (Secondary) Responsive Alignment ---------- */
 main{width:100%;max-width:880px;padding:12px 12px 92px}
-.quick-note-toggle{padding:0;display:grid;place-items:center}
 .contractor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:stretch}
 .contractor-head{align-items:flex-start}
 .contractor-head label{margin:0}
@@ -678,7 +702,7 @@ main{width:100%;max-width:880px;padding:12px 12px 92px}
   #mheGroups .act.act-po .pp.pp1 > input{height:44px;min-height:44px;font-size:16px}
 }
 /* ---------- v4.0: Page 2 HR, Workforce & Shift Operations ---------- */
-main.p1-hidden,.p2-page[hidden],#quickNoteToggle[hidden]{display:none!important}
+main.p1-hidden,.p2-page[hidden],#calcToggle[hidden],#calcDrawer[hidden]{display:none!important}
 .ops-footer-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin:16px 0 4px}
 .ops-nav-btn{position:static;height:44px;max-width:100%;padding:0 16px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:linear-gradient(135deg,#17365d 0%,#1d4ed8 100%);color:#fff;font:800 13px/1.1 inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 20px rgba(23,54,93,.24),0 3px 0 #0f2442,inset 0 1px 0 rgba(255,255,255,.30);transition:transform .12s ease,box-shadow .12s ease}
 .ops-nav-btn.teal{background:linear-gradient(135deg,#0f766e 0%,#16845b 100%);box-shadow:0 8px 20px rgba(15,118,110,.22),0 3px 0 #064e3b,inset 0 1px 0 rgba(255,255,255,.30)}
@@ -1274,13 +1298,53 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
   </section>
 </div>
 
-<button type="button" id="quickNoteToggle" class="quick-note-toggle" aria-controls="quickNoteDrawer" aria-expanded="false" title="Open quick note">🗒️</button>
-<aside id="quickNoteDrawer" class="quick-note-drawer" aria-hidden="true">
-  <div class="quick-note-head">
-    <div><strong>Quick Note</strong><div class="quick-note-sub">Saved with this shift in Excel</div></div>
-    <button type="button" id="quickNoteClose" class="quick-note-close" aria-label="Close quick note">×</button>
+<input type="hidden" id="quickRemark" value="">
+<button type="button" id="calcToggle" class="calc-fab" aria-controls="calcDrawer" aria-expanded="false" title="Open Calculator" aria-label="Open Calculator">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="12" y2="19"/><line x1="16" y1="19" x2="16.01" y2="19"/></svg>
+</button>
+<aside id="calcDrawer" class="calc-drawer" aria-hidden="true" aria-label="Floating Calculator">
+  <div class="calc-top">
+    <div class="calc-top-left">
+      <button type="button" class="calc-mini-btn" id="calcHistBtn" title="Calculation History">&#8634; History</button>
+      <button type="button" class="calc-mini-btn" id="calcGlassToggle" title="Switch 50% / 70% Glass">Glass: 50%</button>
+    </div>
+    <button type="button" class="calc-close-btn" id="calcCloseBtn" aria-label="Close calculator">&times;</button>
   </div>
-  <textarea id="quickRemark" rows="6" placeholder="Write a quick note..."></textarea>
+  <div class="calc-hist" id="calcHist" hidden>
+    <div class="calc-hist-head"><span>Recent Calculations</span><button type="button" class="calc-hist-clr" id="calcHistClr">Clear</button></div>
+    <div id="calcHistList"></div>
+  </div>
+  <div class="calc-screen">
+    <div class="calc-expr" id="calcExpr">0</div>
+    <div class="calc-live-row">
+      <button type="button" class="calc-copy-chip" id="calcCopyBtn">Copy</button>
+      <div class="calc-preview" id="calcPreview"></div>
+    </div>
+  </div>
+  <div class="calc-pad" id="calcPad">
+    <button type="button" class="ckey ac" data-ck="ac">AC</button>
+    <button type="button" class="ckey op" data-ck="paren">( )</button>
+    <button type="button" class="ckey op" data-ck="%">%</button>
+    <button type="button" class="ckey op" data-ck="/">÷</button>
+    <button type="button" class="ckey" data-ck="7">7</button>
+    <button type="button" class="ckey" data-ck="8">8</button>
+    <button type="button" class="ckey" data-ck="9">9</button>
+    <button type="button" class="ckey op" data-ck="*">&times;</button>
+    <button type="button" class="ckey" data-ck="4">4</button>
+    <button type="button" class="ckey" data-ck="5">5</button>
+    <button type="button" class="ckey" data-ck="6">6</button>
+    <button type="button" class="ckey op" data-ck="-">&minus;</button>
+    <button type="button" class="ckey" data-ck="1">1</button>
+    <button type="button" class="ckey" data-ck="2">2</button>
+    <button type="button" class="ckey" data-ck="3">3</button>
+    <button type="button" class="ckey op" data-ck="+">+</button>
+    <button type="button" class="ckey" data-ck="0">0</button>
+    <button type="button" class="ckey" data-ck=".">.</button>
+    <button type="button" class="ckey bk" data-ck="back" aria-label="Backspace">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+    </button>
+    <button type="button" class="ckey eq" data-ck="=">=</button>
+  </div>
 </aside>
 
 <div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
@@ -2123,17 +2187,253 @@ $("mheGroups").addEventListener("click",e=>{
  if(row){row.remove();syncSrsExtraPhasesFromDom();refresh();draftSave();}
 });
 $("refreshSubmissionsBtn").onclick=refreshSavedShift;
-const quickDrawer=$("quickNoteDrawer"),quickToggle=$("quickNoteToggle");
-function setQuickDrawer(open){
-  quickDrawer.classList.toggle("open",open);
-  quickDrawer.setAttribute("aria-hidden",String(!open));
-  quickToggle.setAttribute("aria-expanded",String(open));
-}
-quickToggle.onclick=()=>setQuickDrawer(!quickDrawer.classList.contains("open"));
-$("quickNoteClose").onclick=()=>setQuickDrawer(false);
-document.addEventListener("click",e=>{
-  if(quickDrawer.classList.contains("open")&&!quickDrawer.contains(e.target)&&!quickToggle.contains(e.target))setQuickDrawer(false);
-});
+(function(){
+  const CALC_PREF_KEY="hrManpowerCalcPrefs_v1";
+  const drawer=$("calcDrawer"),toggle=$("calcToggle"),exprEl=$("calcExpr"),prevEl=$("calcPreview");
+  const histBox=$("calcHist"),histBtn=$("calcHistBtn"),histListEl=$("calcHistList"),glassBtn=$("calcGlassToggle"),copyBtn=$("calcCopyBtn");
+  if(!drawer||!toggle)return;
+  let expr="",justEvaluated=false,historyList=[],glassPct=50;
+
+  function loadCalcPrefs(){
+    try{
+      const saved=JSON.parse(localStorage.getItem(CALC_PREF_KEY)||"null");
+      if(saved&&Array.isArray(saved.hist))historyList=saved.hist.slice(0,20);
+      if(saved&&saved.glassPct===70)glassPct=70;
+    }catch(_){}
+    applyGlass(glassPct===70?70:50,false);
+  }
+  function saveCalcPrefs(){
+    try{localStorage.setItem(CALC_PREF_KEY,JSON.stringify({glassPct,hist:historyList.slice(0,20)}));}catch(_){}
+  }
+  function applyGlass(pct,persist){
+    glassPct=(pct===70)?70:50;
+    document.documentElement.style.setProperty("--calc-glass",glassPct===70?"0.70":"0.50");
+    document.documentElement.style.setProperty("--calc-key-glass",glassPct===70?"0.74":"0.58");
+    if(glassBtn)glassBtn.textContent="Glass: "+glassPct+"%";
+    if(persist)saveCalcPrefs();
+  }
+  function fmtExpr(s){return String(s||"").replace(/\*/g,"\u00D7").replace(/\//g,"\u00F7").replace(/-/g,"\u2212");}
+  function cleanFloat(n){
+    if(!Number.isFinite(n))return NaN;
+    const r=Number(n.toPrecision(12));
+    return Object.is(r,-0)?0:r;
+  }
+  function fmtNum(n){
+    if(!Number.isFinite(n))return "Error";
+    const v=cleanFloat(n);
+    if(Math.abs(v)>=1e12||(v!==0&&Math.abs(v)<1e-8))return v.toString();
+    return Number.isInteger(v)?v.toLocaleString("en-IN"):String(v);
+  }
+  function evalCalcExpr(raw){
+    const s=String(raw||"").replace(/\s+/g,"");
+    if(!s)return{ok:false,empty:true};
+    const tokens=[];
+    let i=0;
+    while(i<s.length){
+      const ch=s[i];
+      if(/[0-9.]/.test(ch)){
+        let j=i,dots=0;
+        while(j<s.length&&/[0-9.]/.test(s[j])){if(s[j]===".")dots++;j++;}
+        if(dots>1)return{ok:false,err:"Format error"};
+        const numStr=s.slice(i,j);
+        if(numStr===".")return{ok:false,err:"Format error"};
+        tokens.push({t:"num",v:Number(numStr)});
+        i=j;
+        if(i<s.length&&s[i]==="%"){tokens.push({t:"pct"});i++;}
+      }else if("+-*/()".includes(ch)){
+        tokens.push({t:"op",v:ch});i++;
+        if(ch===")"&&i<s.length&&s[i]==="%"){tokens.push({t:"pct"});i++;}
+      }else if(ch==="%"){tokens.push({t:"pct"});i++;}
+      else return{ok:false,err:"Format error"};
+    }
+    const expanded=[];
+    for(let k=0;k<tokens.length;k++){
+      const cur=tokens[k];
+      if(expanded.length>0){
+        const prev=expanded[expanded.length-1];
+        const prevEnds=(prev.t==="num"||prev.t==="pct"||(prev.t==="op"&&prev.v===")"));
+        const curStarts=(cur.t==="num"||(cur.t==="op"&&cur.v==="("));
+        if(prevEnds&&curStarts)expanded.push({t:"op",v:"*"});
+      }
+      expanded.push(cur);
+    }
+    let pos=0;
+    const peek=()=>expanded[pos]||null;
+    const eat=()=>expanded[pos++];
+    function parseAddSub(){
+      let left=parseMulDiv();
+      while(peek()&&peek().t==="op"&&(peek().v==="+"||peek().v==="-")){
+        const op=eat().v,right=parseMulDiv();
+        const rhsVal=right.isPct?(left.val*right.val/100):right.val;
+        left={val:cleanFloat(op==="+"?left.val+rhsVal:left.val-rhsVal),isPct:false};
+      }
+      return left;
+    }
+    function parseMulDiv(){
+      let left=parseUnary();
+      while(peek()&&peek().t==="op"&&(peek().v==="*"||peek().v==="/")){
+        const op=eat().v,right=parseUnary();
+        const lVal=left.isPct?(left.val/100):left.val;
+        const rVal=right.isPct?(right.val/100):right.val;
+        if(op==="/"&&rVal===0)throw new Error("Can't divide by 0");
+        left={val:cleanFloat(op==="*"?lVal*rVal:lVal/rVal),isPct:false};
+      }
+      return left;
+    }
+    function parseUnary(){
+      if(peek()&&peek().t==="op"&&(peek().v==="+"||peek().v==="-")){
+        const op=eat().v,inner=parseUnary();
+        return{val:cleanFloat(op==="-"?-inner.val:inner.val),isPct:inner.isPct};
+      }
+      return parsePrimary();
+    }
+    function parsePrimary(){
+      const tk=peek();
+      if(!tk)throw new Error("Incomplete");
+      let res;
+      if(tk.t==="num"){eat();res={val:tk.v,isPct:false};}
+      else if(tk.t==="op"&&tk.v==="("){
+        eat();const inner=parseAddSub();
+        if(!peek()||peek().t!=="op"||peek().v!==")")throw new Error("Unclosed (");
+        eat();res={val:inner.isPct?cleanFloat(inner.val/100):inner.val,isPct:false};
+      }else throw new Error("Syntax");
+      while(peek()&&peek().t==="pct"){
+        eat();res=res.isPct?{val:cleanFloat(res.val/100),isPct:true}:{val:res.val,isPct:true};
+      }
+      return res;
+    }
+    try{
+      const out=parseAddSub();
+      if(pos!==expanded.length)return{ok:false,err:"Syntax"};
+      const finalVal=out.isPct?cleanFloat(out.val/100):out.val;
+      if(!Number.isFinite(finalVal))return{ok:false,err:"Error"};
+      return{ok:true,val:finalVal};
+    }catch(e){return{ok:false,err:e.message};}
+  }
+  function renderDisplay(){
+    const shown=expr?fmtExpr(expr):"0";
+    exprEl.textContent=shown;
+    exprEl.classList.toggle("small",shown.length>13);
+    prevEl.classList.remove("err");
+    if(!expr){prevEl.textContent="";return;}
+    const res=evalCalcExpr(expr);
+    if(res.ok){
+      const plain=String(cleanFloat(res.val));
+      prevEl.textContent=(plain===expr)?"":("= "+fmtNum(res.val));
+    }else prevEl.textContent="";
+  }
+  function renderHistory(){
+    histListEl.innerHTML=historyList.length
+      ?historyList.map((h,i)=>`<button type="button" class="calc-hist-item" data-hi="${i}"><span>${fmtExpr(h.e)} =</span><span class="calc-hist-res">${fmtNum(h.r)}</span></button>`).join("")
+      :'<div style="font-size:11.5px;color:#64748b;text-align:center;padding:6px">No calculations yet</div>';
+  }
+  function handleKey(k){
+    if(k==="ac"){expr="";justEvaluated=false;renderDisplay();return;}
+    if(k==="back"){
+      if(justEvaluated){expr="";justEvaluated=false;}else expr=expr.slice(0,-1);
+      renderDisplay();return;
+    }
+    if(k==="="){
+      if(!expr)return;
+      const opens=(expr.match(/\(/g)||[]).length,closes=(expr.match(/\)/g)||[]).length;
+      const candidate=expr+")".repeat(Math.max(0,opens-closes));
+      const res=evalCalcExpr(candidate);
+      if(!res.ok){
+        prevEl.classList.add("err");
+        prevEl.textContent=res.err==="Can't divide by 0"?"Can't divide by 0":"Format error";
+        return;
+      }
+      historyList.unshift({e:candidate,r:res.val});
+      if(historyList.length>20)historyList.pop();
+      saveCalcPrefs();renderHistory();
+      expr=String(cleanFloat(res.val));justEvaluated=true;renderDisplay();return;
+    }
+    if(k==="paren"){
+      if(justEvaluated){expr="(";justEvaluated=false;renderDisplay();return;}
+      const opens=(expr.match(/\(/g)||[]).length,closes=(expr.match(/\)/g)||[]).length,last=expr.slice(-1);
+      expr+=(opens>closes&&/[0-9)%]$/.test(last))?")":"(";
+      renderDisplay();return;
+    }
+    if(k==="("||k===")"){
+      if(justEvaluated){expr=(k==="("?"(":"");justEvaluated=false;}else expr+=k;
+      renderDisplay();return;
+    }
+    if("+-*/".includes(k)){
+      justEvaluated=false;
+      if(!expr){if(k==="-")expr="-";renderDisplay();return;}
+      const last=expr.slice(-1);
+      if(last==="("){if(k==="-")expr+="-";renderDisplay();return;}
+      if("+-*/".includes(last)){
+        if(k==="-"&&"*/".includes(last)){expr+="-";renderDisplay();return;}
+        expr=expr.replace(/[+\-*/]+$/,"")+k;renderDisplay();return;
+      }
+      expr+=k;renderDisplay();return;
+    }
+    if(k==="%"){
+      justEvaluated=false;
+      const last=expr.slice(-1);
+      if(!expr||"+-*/(%".includes(last))return;
+      expr+="%";renderDisplay();return;
+    }
+    if(k==="."){
+      if(justEvaluated){expr="0.";justEvaluated=false;renderDisplay();return;}
+      const lastNum=expr.split(/[+\-*/()%]/).pop();
+      if(lastNum.includes("."))return;
+      const last=expr.slice(-1);
+      expr+=(!expr||"+-*/(".includes(last))?"0.":".";
+      renderDisplay();return;
+    }
+    if(/^[0-9]$/.test(k)){
+      if(justEvaluated){expr=k;justEvaluated=false;}else expr+=k;
+      renderDisplay();
+    }
+  }
+  function setCalcDrawer(open){
+    drawer.classList.toggle("open",!!open);
+    drawer.setAttribute("aria-hidden",String(!open));
+    toggle.setAttribute("aria-expanded",String(!!open));
+  }
+  window._closeFloatingCalc=()=>setCalcDrawer(false);
+  toggle.onclick=()=>setCalcDrawer(!drawer.classList.contains("open"));
+  $("calcCloseBtn").onclick=()=>setCalcDrawer(false);
+  $("calcPad").onclick=e=>{const b=e.target.closest("[data-ck]");if(b)handleKey(b.dataset.ck);};
+  histBtn.onclick=()=>{histBox.hidden=!histBox.hidden;histBtn.classList.toggle("on",!histBox.hidden);renderHistory();};
+  $("calcHistClr").onclick=()=>{historyList=[];saveCalcPrefs();renderHistory();};
+  histListEl.onclick=e=>{
+    const row=e.target.closest("[data-hi]");if(!row)return;
+    const item=historyList[Number(row.dataset.hi)];
+    if(!item)return;
+    expr=String(cleanFloat(item.r));justEvaluated=false;renderDisplay();
+  };
+  glassBtn.onclick=()=>applyGlass(glassPct===50?70:50,true);
+  copyBtn.onclick=()=>{
+    const res=evalCalcExpr(expr);
+    const valToCopy=res.ok?String(cleanFloat(res.val)):expr;
+    if(!valToCopy)return;
+    const flashCopied=()=>{copyBtn.textContent="Copied!";setTimeout(()=>{copyBtn.textContent="Copy";},1200);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(valToCopy).then(flashCopied).catch(()=>{
+        try{const ta=document.createElement("textarea");ta.value=valToCopy;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);flashCopied();}catch(_){}
+      });
+    }else{
+      try{const ta=document.createElement("textarea");ta.value=valToCopy;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);flashCopied();}catch(_){}
+    }
+  };
+  document.addEventListener("click",e=>{
+    if(drawer.classList.contains("open")&&!drawer.contains(e.target)&&!toggle.contains(e.target))setCalcDrawer(false);
+  });
+  document.addEventListener("keydown",e=>{
+    if(!drawer.classList.contains("open"))return;
+    if(e.key==="Escape"){e.preventDefault();setCalcDrawer(false);return;}
+    const ae=document.activeElement,tag=(ae&&ae.tagName||"").toLowerCase();
+    if(tag==="input"||tag==="textarea"||tag==="select"||(ae&&ae.isContentEditable))return;
+    if(/^[0-9.]$/.test(e.key)||"+-*/()%".includes(e.key)){e.preventDefault();handleKey(e.key);}
+    else if(e.key==="Enter"||e.key==="="){e.preventDefault();handleKey("=");}
+    else if(e.key==="Backspace"){e.preventDefault();handleKey("back");}
+    else if(e.key==="Delete"){e.preventDefault();handleKey("ac");}
+  });
+  loadCalcPrefs();renderDisplay();renderHistory();
+})();
 
 try { writeSubmissions(readSubmissions()); } catch(e) { console.warn("Saved shift cleanup could not run:",e); }
 $("sendBtn").onclick=()=>{window.open("https://wa.me/?text="+encodeURIComponent($("output").value),"_blank");$("feedback").textContent="Opening WhatsApp. Choose the contact or group to send."};
@@ -4548,11 +4848,8 @@ $("directoryNumberOptions").addEventListener("click",e=>{
   function switchToPage(pageNum){
     const p1Main = document.querySelector("main");
     const p3Root = byId("page3Archive");
-    const qToggle = byId("quickNoteToggle");
-    const qDrawer = byId("quickNoteDrawer");
+    if (typeof window._closeFloatingCalc === "function") window._closeFloatingCalc();
     if (p1Main) p1Main.classList.toggle("p1-hidden", pageNum !== 1);
-    if (qToggle) qToggle.hidden = (pageNum !== 1);
-    if (pageNum !== 1 && qDrawer) qDrawer.classList.remove("open");
     if (p2Root) p2Root.hidden = (pageNum !== 2);
     if (p3Root) p3Root.hidden = (pageNum !== 3);
     window.scrollTo({ top: 0, behavior: "smooth" });
