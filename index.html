@@ -807,6 +807,27 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
   .p3-kpi-row,.p3-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .p3-add-form{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* ---------- v4.6: Step 4 MHE Equipment-Wise Summary Card ---------- */
+.mhe-sum-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(min-width:640px){.mhe-sum-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+@media(max-width:360px){.mhe-sum-grid{grid-template-columns:1fr}}
+.mhe-sum-tile{position:relative;border-radius:16px;padding:11px 11px 10px;background:linear-gradient(160deg,rgba(255,255,255,.94) 0%,rgba(238,248,252,.78) 100%);border:1.5px solid rgba(186,230,253,.9);box-shadow:0 7px 16px rgba(15,107,120,.08),0 3px 0 #c6dee3,inset 0 1.5px 0 #fff;display:flex;flex-direction:column;gap:5px;min-width:0}
+.mhe-sum-tile.is-zero{opacity:.72;background:linear-gradient(160deg,#fff,#f8fafc);border-color:#e2e8f0;box-shadow:0 4px 10px rgba(19,41,75,.04),0 2px 0 #dbe4f0}
+.mst-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.mst-name{font-size:14px;font-weight:800;color:#13294b;display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mst-pill{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;flex:none}
+.mst-pill.ok{background:#dcfce7;color:#15803d}
+.mst-pill.short{background:#fee2e2;color:#b91c1c}
+.mst-pill.extra{background:#e0f2fe;color:#0369a1}
+.mst-pill.none{background:#f1f5f9;color:#64748b}
+.mst-num-row{display:flex;align-items:baseline;gap:6px}
+.mst-big{font-size:26px;font-weight:900;color:#0f6b78;line-height:1.05;font-variant-numeric:tabular-nums}
+.mst-plan{font-size:12.5px;font-weight:700;color:#475569;font-variant-numeric:tabular-nums}
+.mst-sub{font-size:11px;font-weight:700;color:#526780;line-height:1.3;border-top:1px dashed #d7e3f0;padding-top:5px;overflow-wrap:anywhere}
+.mhe-sum-totbar{margin-top:11px;padding:10px 13px;border-radius:14px;background:linear-gradient(135deg,#0f6b78 0%,#17365d 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-shadow:0 6px 14px rgba(15,107,120,.22),0 3px 0 #09243b}
+.mhe-sum-tot-lbl{font-size:13px;font-weight:800}
+.mhe-sum-tot-vals{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.mst-chip{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32)}
 </style>
 </head>
 <body>
@@ -873,14 +894,24 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
 <p class="note">Overall MHE Actual is calculated from vehicle-level Present entries only. Activity entries are a breakdown and are not added again.</p>
 </section>
 
+<section class="card" id="mheSummaryCard">
+<div class="sec-head"><div class="sec-title-wrap"><span class="sec-step" style="background:linear-gradient(145deg,#0f6b78,#0a4f59)">4</span><h2>📊 MHE Summary – Equipment Wise</h2></div></div>
+<p class="hint">Combined equipment totals across all MHE vendors (Watrana + Fonty + SRS + Gear).</p>
+<div class="mhe-sum-grid" id="mheSummaryGrid"></div>
+<div class="mhe-sum-totbar">
+  <span class="mhe-sum-tot-lbl">⚙️ Overall MHE Total</span>
+  <div class="mhe-sum-tot-vals" id="mheSummaryTotalBar"></div>
+</div>
+</section>
+
 <section class="card" id="shiftRemarksCard">
-<div class="sec-head"><div class="sec-title-wrap"><span class="sec-step">4</span><h2>📝 Shift Remark</h2></div></div>
+<div class="sec-head"><div class="sec-title-wrap"><span class="sec-step">5</span><h2>📝 Shift Remark</h2></div></div>
 <p class="hint">Add a short note for this shift. It will be saved with the shift submission and included in Excel.</p>
 <textarea id="shiftRemark" class="remark-box" rows="2" placeholder="Enter shift remark..."></textarea>
 </section>
 
 <section class="card" id="submissionPanel">
-<div class="sec-head"><div class="sec-title-wrap"><span class="sec-step" style="background:linear-gradient(145deg,#7c3aed,#5b21b6)">5</span><h2>📚 Shift Submission & Combined Report</h2></div></div>
+<div class="sec-head"><div class="sec-title-wrap"><span class="sec-step" style="background:linear-gradient(145deg,#7c3aed,#5b21b6)">6</span><h2>📚 Shift Submission & Combined Report</h2></div></div>
 <p class="hint">Submit each shift once for its reporting date. Shift C uses its shift-start date. Only the latest 3 reporting dates are retained on this device.</p>
 <div class="actions">
   <button class="green" id="submitShiftBtn" type="button">✓ Submit This Shift</button>
@@ -933,7 +964,7 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
 </div>
 
 <section class="card">
-<div class="sec-head"><div class="sec-title-wrap"><span class="sec-step">6</span><h2>📝 WhatsApp Report Preview</h2></div></div>
+<div class="sec-head"><div class="sec-title-wrap"><span class="sec-step">7</span><h2>📝 WhatsApp Report Preview</h2></div></div>
 <p class="hint">Tap Send to WhatsApp, then pick the contact or group. Nothing else is added.</p>
 <textarea id="output" readonly></textarea>
 <div class="actions">
@@ -949,7 +980,7 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
 </section>
 
 <section class="card" id="overviewSection">
-<div class="sec-head"><div class="sec-title-wrap"><span class="sec-step" style="background:linear-gradient(145deg,#16845b,#0e5e40)">7</span><h2>📊 Present vs Plan – Overview</h2></div></div>
+<div class="sec-head"><div class="sec-title-wrap"><span class="sec-step" style="background:linear-gradient(145deg,#16845b,#0e5e40)">8</span><h2>📊 Present vs Plan – Overview</h2></div></div>
 <p class="hint">Combined CL + MHE summary at a glance. Blank Plan = Present counts as Plan.</p>
 <div class="legend"><span><i style="background:#10b981"></i>On Target (≥90%)</span><span><i style="background:#f59e0b"></i>Watch (75–89%)</span><span><i style="background:#f43f5e"></i>Short (&lt;75%)</span><span><i style="background:#0ea5e9"></i>Extra (&gt;100%)</span><span><i style="background:#172b4d;width:3px"></i>90%</span></div>
 <div id="chart"></div>
@@ -1976,12 +2007,49 @@ function updateMheVendorTotals(){
   if(lbl)lbl.textContent=`📊 ${mheGroupLabel(gi)} Total`;
  });
 }
+function renderMheSummary(){
+ const grid=$("mheSummaryGrid"), totBar=$("mheSummaryTotalBar");
+ if(!grid||!totBar)return;
+ const buckets=new Map();
+ MHE_DISPLAY_ORDER.forEach(gi=>{
+  const g=groups[gi], vName=mheGroupLabel(gi);
+  g.vehicles.forEach((v,vi)=>{
+   const b=`m${gi}_${vi}`, pr=val(b+"_p"), lr=val(b+"_l");
+   const pres=num(pr), effPlan=lr===""?pres:num(lr), hasAny=(pr!==""||lr!=="");
+   const rawType=vehicleLabel(gi,vi);
+   const key=/^wat[\s-]*clamp$/i.test(rawType)?"Clamp":rawType;
+   if(!buckets.has(key))buckets.set(key,{type:key,pres:0,plan:0,parts:[]});
+   const rec=buckets.get(key);
+   rec.pres+=pres; rec.plan+=effPlan;
+   if(hasAny){
+    const lbl=rawType!==key?`${vName} ${rawType}`:vName;
+    rec.parts.push(`${lbl}: ${pres}${lr!==""?"/"+num(lr):""}`);
+   }
+  });
+ });
+ grid.innerHTML=[...buckets.values()].map(b=>{
+  const diff=b.pres-b.plan;
+  let pillCls="none", pillTxt="0 / Empty";
+  if(b.pres>0||b.plan>0){
+   if(diff===0){pillCls="ok";pillTxt="On Plan";}
+   else if(diff>0){pillCls="extra";pillTxt=`+${diff} Extra`;}
+   else{pillCls="short";pillTxt=`${diff} Short`;}
+  }
+  return `<div class="mhe-sum-tile${b.pres===0&&b.plan===0?" is-zero":""}">
+   <div class="mst-top"><span class="mst-name">${ICONS[b.type]||"▫️"} ${vcEsc(b.type)}</span><span class="mst-pill ${pillCls}">${pillTxt}</span></div>
+   <div class="mst-num-row"><span class="mst-big">${b.pres}</span><span class="mst-plan">/ ${b.plan} Plan</span></div>
+   <div class="mst-sub">${b.parts.length?vcEsc(b.parts.join(" · ")):"No count entered"}</div>
+  </div>`;
+ }).join("");
+ totBar.innerHTML=`<span class="mst-chip">Present: ${allVehicleActual()}</span><span class="mst-chip">Plan: ${mhePlanEff()}</span>`;
+}
 function refresh(){
  $("contractorTotal").value=totalContractors();
  $("contractorPlanTotal").placeholder="Auto: "+totalContractorPlan();
  $("mhePlanTotal").placeholder="Auto: "+totalMhePlan();
  $("mheActualTotal").value=allVehicleActual();
  updateMheVendorTotals();
+ renderMheSummary();
  $("output").value=makeReport();
  renderChart();
  markShortages();
