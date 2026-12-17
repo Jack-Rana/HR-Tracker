@@ -941,6 +941,9 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
 #mheGroups .act.act-po .pp.pp1 > input::placeholder{font-size:10px;font-weight:700;letter-spacing:-.01em;opacity:.78}
 #mheGroups .srs-phase-del{height:30px;min-height:30px!important;width:28px;min-width:28px;padding:0!important}
 #mheGroups .mhe-vendor-total{margin-top:6px;padding:5px 9px;border-radius:11px}
+.mhe-slot-row[hidden]{display:none!important}
+.mhe-slot-row{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:2px 0 5px;padding:3px 6px;border-radius:8px;background:rgba(239,246,255,.94);border:1px solid #bfdbfe;font-size:10px;font-weight:800;color:#1e40af}
+#mheGroups .mhe-slot-select{height:25px!important;min-height:25px!important;width:auto!important;max-width:118px;padding:1px 6px!important;font-size:11px!important;font-weight:800;border-radius:7px!important;border:1px solid #93c5fd;background:#fff;color:#17365d}
 @media(max-width:600px){
   #mheGroups .vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   #mheGroups .vgrid .vehicle{padding:6px 7px}
@@ -1839,7 +1842,8 @@ function ensureSrsExtraPhasesFromFields(fields){
   });
   if(extraNums.length) syncSrsExtraPhasesFromDom();
 }
-const ICONS={RT:"🏗️",FLT:"🚜",Clamp:"🗜️",Dispatch:"🚚",Putaway:"📥",Inventory:"📋",Receipt:"🧾",Unloading:"🚛",LTR:"🔁",LRT:"🔁",TBR:"🛞",Phase:"🏭","Phase I":"🏭","Phase II":"🏭","Wat-Clamp":"🗜️"};
+const FORKLIFT_SVG=`<svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:-3px;display:inline-block" aria-hidden="true"><path d="M3 16V10a2 2 0 0 1 2-2h5l2 3v5H3Z" fill="#f59e0b" stroke="#17365d" stroke-width="1.5" stroke-linejoin="round"/><rect x="5" y="10" width="4" height="3.2" rx=".6" fill="#bae6fd"/><path d="M15 4v13M15 15h6" fill="none" stroke="#17365d" stroke-width="1.8" stroke-linecap="round"/><circle cx="5.5" cy="17.5" r="2.2" fill="#1e293b"/><circle cx="11.5" cy="17.5" r="2.2" fill="#1e293b"/></svg>`;
+const ICONS={RT:"🏗️",FLT:"🚜",Clamp:"🗜️",Dispatch:"🚚",Putaway:"📥",Inventory:"📋",Receipt:"🧾",Unloading:"🚛",LTR:FORKLIFT_SVG,LRT:FORKLIFT_SVG,TBR:"🛞",Phase:"🏭","Phase I":"🏭","Phase II":"🏭","Wat-Clamp":"🗜️"};
 const ic=n=>`<span class="ic">${ICONS[n]||"▫️"}</span>`;
 function num(v){if(v===""||v==null)return 0;const n=Number(v);return Number.isFinite(n)&&n>0?n:0}
 function val(id){const el=$(id);return el?el.value.trim():""}
@@ -1868,7 +1872,7 @@ function build(){
    return `<div class="act${presOnly?" act-po":""}"><div class="an">${nm}</div><div class="pp${presOnly?" pp1":""}">${inputs}</div></div>`}).join("");
   const extraSrsHtml=b==="m1_0"?`<div id="srsExtraPhases"></div><div class="srs-phase-add-row"><button type="button" id="srsAddPhaseBtn" class="chip-btn" onclick="appendSrsExtraPhase()">＋ Add Phase</button></div>`:"";
   const spanCls=(g.vehicles.length===1||(g.vehicles.length%2===1&&vi===g.vehicles.length-1))?" mhe-full-span":"";
-  return `<div class="vehicle${spanCls}"><div class="nm">${ic(v.name)}<input class="vehicle-name-input" id="${b}_name" type="text" value="${v.name}" aria-label="${dispVendor} vehicle name"></div><div class="pp lbl"><span>Present</span><span>Plan</span></div><div class="pp">${inp(b+"_p","Present")}${inp(b+"_l","Plan")}</div>${acts?`<div class="activity-list"><div class="activity-title">Activity breakdown</div>${acts}${extraSrsHtml}</div>`:""}</div>`;
+  return `<div class="vehicle${spanCls}"><div class="nm">${ic(v.name)}<input class="vehicle-name-input" id="${b}_name" type="text" value="${v.name}" aria-label="${dispVendor} vehicle name"></div><div class="mhe-slot-row" id="${b}_slotWrap" hidden><span>Sum in:</span><select id="${b}_slot" class="mhe-slot-select" aria-label="${dispVendor} ${v.name} summary group"><option value="RT">RT</option><option value="FLT">FLT</option><option value="Clamp">Clamp</option><option value="__SELF__">Separate</option></select></div><div class="pp lbl"><span>Present</span><span>Plan</span></div><div class="pp">${inp(b+"_p","Present")}${inp(b+"_l","Plan")}</div>${acts?`<div class="activity-list"><div class="activity-title">Activity breakdown</div>${acts}${extraSrsHtml}</div>`:""}</div>`;
  }).join("")}</div><div class="mhe-vendor-total" id="mheGroupTot_${gi}"><span class="mvt-lbl" id="mheGrpLbl_${gi}">📊 ${vcEsc(dispVendor)} Total</span><div class="mvt-nums"><span class="mvt-pill pres">Present: <b id="mheGrpPres_${gi}">0</b></span><span class="mvt-pill plan">Plan: <b id="mheGrpPlan_${gi}">0</b></span></div></div></div>`}).join("");
  readSrsExtraPhases().forEach(x=>appendSrsExtraPhase(x.phase,x.idx,true));
 }
@@ -2245,17 +2249,35 @@ function updateMheVendorTotals(){
   if(lbl)lbl.textContent=`📊 ${mheGroupLabel(gi)} Total`;
  });
 }
+const BUILTIN_MHE_SLOTS={rt:"RT",ltr:"RT",lrt:"RT",tbr:"RT",flt:"FLT",clamp:"Clamp","wat-clamp":"Clamp","wat clamp":"Clamp"};
+function resolveMheBucket(gi,vi,rawType){
+ const norm=String(rawType||"").trim().toLowerCase().replace(/\s+/g," ");
+ const builtIn=BUILTIN_MHE_SLOTS[norm]||(/^wat[\s-]*clamp$/.test(norm)?"Clamp":null);
+ const b=`m${gi}_${vi}`, wrap=$(b+"_slotWrap"), sel=$(b+"_slot");
+ if(builtIn){
+  if(wrap)wrap.hidden=true;
+  return builtIn;
+ }
+ if(wrap)wrap.hidden=false;
+ if(sel){
+  const selfOpt=sel.querySelector('option[value="__SELF__"]');
+  if(selfOpt)selfOpt.textContent="New: "+rawType;
+  return sel.value==="__SELF__"?rawType:sel.value;
+ }
+ return rawType;
+}
 function renderMheSummary(){
  const grid=$("mheSummaryGrid"), totBar=$("mheSummaryTotalBar");
  if(!grid||!totBar)return;
  const buckets=new Map();
+ ["RT","FLT","Clamp"].forEach(k=>buckets.set(k,{type:k,pres:0,plan:0,parts:[]}));
  MHE_DISPLAY_ORDER.forEach(gi=>{
   const g=groups[gi], vName=mheGroupLabel(gi);
   g.vehicles.forEach((v,vi)=>{
    const b=`m${gi}_${vi}`, pr=val(b+"_p"), lr=val(b+"_l");
    const pres=num(pr), effPlan=lr===""?pres:num(lr), hasAny=(pr!==""||lr!=="");
    const rawType=vehicleLabel(gi,vi);
-   const key=/^wat[\s-]*clamp$/i.test(rawType)?"Clamp":rawType;
+   const key=resolveMheBucket(gi,vi,rawType);
    if(!buckets.has(key))buckets.set(key,{type:key,pres:0,plan:0,parts:[]});
    const rec=buckets.get(key);
    rec.pres+=pres; rec.plan+=effPlan;
@@ -2776,7 +2798,7 @@ $("clearBtn").onclick=()=>{
     e.value="";
   });
   if(saved) applySavedPlan(saved);
-  document.querySelectorAll('select[id^="m"]').forEach(s=>{s.value=s.dataset.default||s.options[0].value;});
+  document.querySelectorAll('select[id^="m"]:not([id$="_slot"])').forEach(s=>{s.value=s.dataset.default||s.options[0].value;});
   document.querySelectorAll("#shiftRemark,#quickRemark").forEach(e=>e.value="");
   draftClear();refresh();
   $("feedback").textContent=saved
