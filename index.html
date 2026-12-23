@@ -3651,25 +3651,34 @@ function buildLedgerWorkbookBlob(ledgerMap, monthYm){
   const allRows=Object.values(ledgerMap||{}).filter(r=>r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)).sort((a,b)=>b.date.localeCompare(a.date));
   const diffSt=d=>d>0?8:(d<0?18:6);
 
-  // Sheet 1: Daily (B2:I...)
+  // Sheet 1: Daily (B2:O...)
   const dRows=[], dMerges=[];
   const dPush=(v,s=[],h=20)=>dRows.push(xlsxRow(dRows.length+1,v,s,h));
-  dPush(Array(9).fill(""),[],10);
-  const dT=Array(9).fill(-1); for(let c=1;c<=8;c++) dT[c]=1;
-  dPush(["","Daily Manpower","","","","","","",""],dT,26);
-  dMerges.push("B2:I2");
-  const dN=Array(9).fill(-1); dN[1]=20;
-  dPush(["","Submitted shifts & manual entries (366-day local archive)","","","","","","",""],dN,19);
-  dMerges.push("B3:I3");
-  const dH=[-1,7,7,7,7,7,7,7,7];
-  dPush(["","Date","CL Plan","CL Present","MHE Plan","MHE Present","Total Plan","Total Present","Diff"],dH,22);
+  dPush(Array(15).fill(""),[],10);
+  const dT=Array(15).fill(-1); for(let c=1;c<=14;c++) dT[c]=1;
+  dPush(["","Daily Manpower",...Array(13).fill("")],dT,26);
+  dMerges.push("B2:O2");
+  const dN=Array(15).fill(-1); for(let c=1;c<=14;c++) dN[c]=20;
+  dPush(["","Submitted shifts & manual entries (366-day local archive)",...Array(13).fill("")],dN,19);
+  dMerges.push("B3:O3");
+  const dH=[-1,7,7,7,7,7,7,7,7,7,7,7,7,7,7];
+  dPush(["","Date","A","B","C","CL Plan","CL Present","A","B","C","MHE Plan","MHE Present","Total Plan","Total Present","Diff"],dH,22);
   allRows.forEach((r,idx)=>{
-    const tP=(Number(r.clPlan)||0)+(Number(r.mhePlan)||0), tA=(Number(r.clPres)||0)+(Number(r.mhePres)||0), df=tA-tP;
+    const sh=r.shifts||{};
+    const clA_sh=sh.A?Number(sh.A.clA||0):"";
+    const clB_sh=sh.B?Number(sh.B.clA||0):"";
+    const clC_sh=sh.C?Number(sh.C.clA||0):"";
+    const mhA_sh=sh.A?Number(sh.A.mheA||0):"";
+    const mhB_sh=sh.B?Number(sh.B.mheA||0):"";
+    const mhC_sh=sh.C?Number(sh.C.mheA||0):"";
+    const clP=Number(r.clPlan)||0, clA=Number(r.clPres)||0;
+    const mhP=Number(r.mhePlan)||0, mhA=Number(r.mhePres)||0;
+    const tP=clP+mhP, tA=clA+mhA, df=tA-tP;
     const base=idx%2===1?17:15;
-    dPush(["",displayDate(r.date),Number(r.clPlan)||0,Number(r.clPres)||0,Number(r.mhePlan)||0,Number(r.mhePres)||0,tP,tA,df],[-1,3,base,base,base,base,14,14,diffSt(df)],20);
+    dPush(["",displayDate(r.date),clA_sh,clB_sh,clC_sh,clP,clA,mhA_sh,mhB_sh,mhC_sh,mhP,mhA,tP,tA,df],[-1,3,base,base,base,base,base,base,base,base,base,base,14,14,diffSt(df)],20);
   });
-  const dCols=[3,16,12,13,12,13,13,14,11].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("");
-  const dSheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:I${dRows.length}"/><sheetViews><sheetView tabSelected="1" workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${dCols}</cols><sheetData>${dRows.join("")}</sheetData>${dMerges.length?`<mergeCells count="${dMerges.length}">${dMerges.map(x=>`<mergeCell ref="${x}"/>`).join("")}</mergeCells>`:""}<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+  const dCols=[3,15,7,7,7,11,12,7,7,7,11,12.5,11.5,13,9].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("");
+  const dSheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:O${dRows.length}"/><sheetViews><sheetView tabSelected="1" workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${dCols}</cols><sheetData>${dRows.join("")}</sheetData>${dMerges.length?`<mergeCells count="${dMerges.length}">${dMerges.map(x=>`<mergeCell ref="${x}"/>`).join("")}</mergeCells>`:""}<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
 
   // Sheet 2: Monthly Week 1-5 (B2:K...)
   const mRows=[], mMerges=[];
