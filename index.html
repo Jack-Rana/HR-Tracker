@@ -517,31 +517,58 @@ input.is-short{border-color:#ef9a94!important;background:rgba(254,226,226,.88)!i
 .chip-btn[hidden],.chip-badge[hidden]{display:none}
 .chip-badge{border:1px solid #f1d38a;background:#fff8e6;color:#8a5a00;border-radius:999px;padding:5px 11px;font-family:inherit;font-weight:700;font-size:12px;line-height:1.2}
 /* Visualizer Report Modal */
-.vis-box{width:min(100%,840px);max-height:min(92vh,860px);background:rgba(255,255,255,var(--vis-alpha,.74));-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border:1px solid rgba(255,255,255,.88);border-radius:20px;padding:16px;box-shadow:0 20px 60px rgba(12,30,55,.26);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.vis-box{width:min(100%,880px);max-height:min(92vh,880px);background:rgba(255,255,255,var(--vis-alpha,.80));-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border:1px solid rgba(255,255,255,.90);border-radius:20px;padding:15px;box-shadow:0 20px 60px rgba(12,30,55,.26);display:flex;flex-direction:column;overflow:hidden;position:relative}
 .vis-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 10px;border-bottom:1px solid rgba(203,213,225,.7)}
 .vis-tabs{display:flex;gap:4px;flex-wrap:wrap}
-.vis-tab{border:1px solid #cbd5e1;background:rgba(255,255,255,.7);color:#17365D;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.vis-tab{border:1px solid #cbd5e1;background:rgba(255,255,255,.78);color:#17365D;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
 .vis-tab.on{background:#17365D;border-color:#17365D;color:#fff}
-.vis-alpha-wrap{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#42536b;background:rgba(255,255,255,.65);padding:5px 10px;border-radius:10px;border:1px solid rgba(203,213,225,.8)}
-.vis-alpha-wrap input{width:78px;padding:0;border:0;background:transparent;box-shadow:none}
-.vis-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding:12px 2px 4px;display:grid;gap:14px}
-.vis-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:#42536b;background:rgba(255,255,255,.55);padding:8px 11px;border-radius:12px;border:1px solid rgba(203,213,225,.65)}
+.vis-alpha-wrap{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#42536b;background:rgba(255,255,255,.68);padding:5px 10px;border-radius:10px;border:1px solid rgba(203,213,225,.8)}
+.vis-alpha-wrap input{width:72px;padding:0;border:0;background:transparent;box-shadow:none}
+.vis-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding:10px 2px 4px;display:grid;gap:12px}
+.vis-verdict{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:11px 13px;border-radius:15px;background:linear-gradient(135deg,#ecfdf5 0%,#e0f2fe 100%);border:1.5px solid #9bd7b6}
+.vis-verdict.warn{background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);border-color:#fbbf24}
+.vis-verdict.bad{background:linear-gradient(135deg,#fff1f2 0%,#fee2e2 100%);border-color:#fca5a5}
+.vis-verdict.none{background:linear-gradient(135deg,#f8fafc 0%,#e2e8f0 100%);border-color:#cbd5e1}
+.vis-vtag{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;background:#16a34a;color:#fff;margin-bottom:4px}
+.vis-verdict.warn .vis-vtag{background:#d97706}
+.vis-verdict.bad .vis-vtag{background:#dc2626}
+.vis-verdict.none .vis-vtag{background:#64748b}
+.vis-vhead{font-size:14.5px;font-weight:900;color:#13294b;line-height:1.25}
+.vis-vchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.vis-vchip{font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.88);border:1px solid #cbd5e1;color:#1e293b}
+.vis-vchip.short{color:#b91c1c;border-color:#fca5a5;background:#fff5f5}
+.vis-vchip.extra{color:#0369a1;border-color:#bae6fd;background:#f0f9ff}
+.vis-vpct{text-align:right}
+.vis-vpct-num{font-size:26px;font-weight:900;color:#17365d;line-height:1}
+.vis-vpct-lbl{font-size:11px;font-weight:800;color:#475569}
+.vis-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:#42536b;background:rgba(255,255,255,.60);padding:7px 10px;border-radius:11px;border:1px solid rgba(203,213,225,.65)}
 .vis-legend span{display:inline-flex;align-items:center;gap:5px}
 .vis-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-.vis-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.vis-card{background:rgba(255,255,255,var(--vis-tile-alpha,.62));border:1px solid rgba(255,255,255,.85);border-radius:15px;padding:12px;display:flex;align-items:center;gap:11px;box-shadow:0 6px 18px rgba(23,54,93,.06)}
-.vis-meta{min-width:0;display:grid;gap:3px}
-.vis-sub{font-size:11px;font-weight:700;color:#64748b}
-.vis-title{font-size:13.5px;font-weight:800;color:#17365D;line-height:1.2}
+.vis-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.vis-card{background:rgba(255,255,255,var(--vis-tile-alpha,.68));border:1px solid rgba(255,255,255,.88);border-radius:15px;padding:10px 11px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(23,54,93,.06)}
+.vis-meta{min-width:0;display:grid;gap:2px}
+.vis-sub{font-size:10.5px;font-weight:700;color:#64748b}
+.vis-title{font-size:13px;font-weight:800;color:#17365D;line-height:1.2}
 .vis-nums{font-size:12px;color:#334155;display:flex;flex-wrap:wrap;gap:6px}
 .vis-pill{font-size:11.5px;font-weight:800}
-.vis-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12.5px;font-weight:800;color:#17365D;text-transform:uppercase;letter-spacing:.03em}
-.vis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.vis-grid.mhe{grid-template-columns:repeat(5,minmax(0,1fr))}
-.vis-tile{background:rgba(255,255,255,var(--vis-tile-alpha,.58));border:1px solid rgba(255,255,255,.82);border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
-.vis-tname{font-size:12.5px;font-weight:800;color:#172b4d;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vis-tnum{font-size:11.5px;color:#475569;font-variant-numeric:tabular-nums}
-@media(max-width:680px){.vis-hero{grid-template-columns:1fr}.vis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vis-grid.mhe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vis-sh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vis-sh-card{background:rgba(255,255,255,var(--vis-tile-alpha,.74));border:1px solid rgba(203,213,225,.9);border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vis-cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vis-grp-box{background:rgba(255,255,255,var(--vis-tile-alpha,.66));border:1px solid rgba(255,255,255,.9);border-radius:15px;padding:10px 11px}
+.vis-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:12px;font-weight:800;color:#17365D;text-transform:uppercase;letter-spacing:.03em}
+.vis-bar-row{margin-bottom:8px}.vis-bar-row:last-child{margin-bottom:0}
+.vis-bar-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:12px;margin-bottom:3px}
+.vis-bar-name{font-weight:800;color:#13294b}
+.vis-bar-val{font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.vis-bar-tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:900;margin-left:3px}
+.vis-track{position:relative;height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+.vis-fill{height:100%;border-radius:999px}
+.vis-mk{position:absolute;top:0;bottom:0;width:2px;background:#1e293b;opacity:.75}
+.vis-eq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+.vis-eq-tile{background:rgba(248,250,252,.9);border:1px solid #cbd5e1;border-radius:11px;padding:6px 8px;text-align:center}
+.vis-eq-tile b{display:block;font-size:11.5px;color:#17365d}
+.vis-eq-tile span{font-size:13.5px;font-weight:900;color:#0f6b78;font-variant-numeric:tabular-nums}
+@media(max-width:680px){.vis-verdict,.vis-hero,.vis-sh-grid,.vis-cols2{grid-template-columns:1fr}.vis-vpct{text-align:left;display:flex;align-items:baseline;gap:8px}}
 /* Simple CL + MHE Overview */
 .ov-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}
 .ov-card{background:rgba(255,255,255,.68);border:1px solid rgba(219,229,241,.95);border-radius:14px;padding:10px 11px;display:flex;align-items:center;gap:10px;min-width:0}
@@ -869,12 +896,21 @@ table.p2-tbl tr.total-row td{background:#eef5ff;font-weight:900;font-size:13.5px
 .p3-kpi-val{font-size:20px;font-weight:900;color:#13294b;font-variant-numeric:tabular-nums;margin-top:2px}
 .p3-kpi-sub{font-size:11px;font-weight:700;color:#526780}
 .p3-tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1.5px solid #2F5597;background:#fff;box-shadow:0 6px 18px rgba(19,41,75,.07)}
-table.p3-xl{width:100%;border-collapse:collapse;min-width:660px;font-size:12.5px;font-variant-numeric:tabular-nums}
-table.p3-xl th,table.p3-xl td{border:1px solid #cbd5e1;padding:7px 8px;text-align:center;vertical-align:middle;white-space:nowrap}
-table.p3-xl thead th{background:#2F5597;color:#fff;font-weight:800;border-color:#234276}
+table.p3-xl{width:100%;border-collapse:collapse;min-width:860px;font-size:12px;font-variant-numeric:tabular-nums}
+table.p3-xl th,table.p3-xl td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center;vertical-align:middle;white-space:nowrap}
+table.p3-xl thead th{background:#1F4E78;color:#fff;font-weight:800;border-color:#4A6B94}
+table.p3-xl thead th.p3-top-title{background:#17365D;color:#fff;font-size:14px;border-color:#17365D}
+table.p3-xl thead th.p3-top-cl{background:#FFF8DB;color:#17365D;border-color:#cbd5e1}
+table.p3-xl thead th.p3-top-mhe{background:#F4F8FB;color:#17365D;border-color:#cbd5e1}
+table.p3-xl thead th.p3-days-hdr{background:#F1F5F9;color:#17365D;border-color:#cbd5e1}
 table.p3-xl tbody tr:nth-child(even){background:#f8fbff}
-table.p3-xl tr.month-tot td{background:#D9E2F3;color:#13294b;font-weight:900;border-top:2px solid #2F5597}
-table.p3-xl td.blue-cell{background:#eff6ff;color:#1e3a8a;font-weight:700}
+table.p3-xl tr.month-tot td{background:#D9E2F3!important;color:#13294b!important;font-weight:900;border-top:2px solid #17365D}
+table.p3-xl td.blue-cell{background:#D9EAF7;color:#17365D;font-weight:800}
+table.p3-xl td.p3-sun{background:#FEE2E2!important;color:#B91C1C;font-weight:800}
+table.p3-xl td.p3-tot-green{background:#E2F0D9;color:#17365D;font-weight:800}
+table.p3-xl td.p3-diff-pos{background:#E2F0D9;color:#166534;font-weight:900}
+table.p3-xl td.p3-diff-neg{background:#FEE2E2;color:#B91C1C;font-weight:900}
+table.p3-xl td.p3-diff-zero{background:#E2F0D9;color:#17365D;font-weight:800}
 table.p3-xl td.bold-cell{font-weight:900;color:#13294b}
 table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
 .p3-diff-pos{color:#15803d;font-weight:900}.p3-diff-neg{color:#b91c1c;font-weight:900}.p3-diff-zero{color:#475569;font-weight:800}
@@ -1257,14 +1293,14 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
     <div class="p3-controls">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
         <div class="p3-tabs" role="tablist">
-          <button type="button" class="p3-tab on" data-p3-tab="monthly">📅 Week-Wise (Monthly)</button>
-          <button type="button" class="p3-tab" data-p3-tab="daily">📋 Day-by-Day (Daily)</button>
+          <button type="button" class="p3-tab on" data-p3-tab="monthly">📅 Last 7 Days (Day-Wise)</button>
+          <button type="button" class="p3-tab" data-p3-tab="daily">📋 Full Month Daily (1–31)</button>
         </div>
         <label class="p3-month-pick">Month: <input id="p3MonthPicker" type="month"></label>
       </div>
       <div class="p3-actions">
         <button type="button" class="p3-btn sec" id="p3AddDayToggle">＋ Enter / Edit Day</button>
-        <button type="button" class="p3-btn" id="p3ExportXlsxBtn">⬇ Export Daily + Monthly Excel (.xlsx)</button>
+        <button type="button" class="p3-btn" id="p3ExportXlsxBtn">⬇ Export Daily + Last 7 Days (.xlsx)</button>
       </div>
     </div>
 
@@ -1281,20 +1317,15 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
 
     <div id="p3MonthlyWrap">
       <div class="p3-tbl-wrap">
-        <table class="p3-xl" aria-label="Monthly Week-Wise Summary">
+        <table class="p3-xl" aria-label="Last 7 Days Day-Wise Report">
           <thead>
+            <tr><th class="p3-days-hdr"></th><th colspan="14" class="p3-top-title">Last 7 Days Manpower (Day-Wise)</th></tr>
+            <tr><th class="p3-days-hdr"></th><th colspan="6" class="p3-top-cl">CL report</th><th colspan="7" class="p3-top-mhe">MHE report</th><th class="p3-days-hdr"></th></tr>
             <tr>
-              <th>Week</th>
-              <th>Dates</th>
-              <th>Days</th>
-              <th>CL Plan</th>
-              <th>CL Present</th>
-              <th>8h / 12h CL</th>
-              <th>MHE Plan</th>
-              <th>MHE Present</th>
-              <th>Total Plan</th>
-              <th>Total Present</th>
-              <th>Diff</th>
+              <th class="p3-days-hdr">Days</th>
+              <th>Date</th><th>A</th><th>B</th><th>C</th><th>CL Plan</th><th>CL Present</th>
+              <th>A</th><th>B</th><th>C</th><th>MHE Plan</th><th>MHE Present</th>
+              <th>Total Plan</th><th>Total Present</th><th>Diff</th>
             </tr>
           </thead>
           <tbody id="p3MonthlyBody"></tbody>
@@ -1304,25 +1335,22 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
 
     <div id="p3DailyWrap" hidden>
       <div class="p3-tbl-wrap">
-        <table class="p3-xl" aria-label="Daily Day-by-Day Table">
+        <table class="p3-xl" aria-label="Full Month Daily Manpower Table">
           <thead>
+            <tr><th class="p3-days-hdr"></th><th colspan="14" class="p3-top-title">Daily Manpower</th></tr>
+            <tr><th class="p3-days-hdr"></th><th colspan="6" class="p3-top-cl">CL report</th><th colspan="7" class="p3-top-mhe">MHE report</th><th class="p3-days-hdr"></th></tr>
             <tr>
-              <th>Date</th>
-              <th>CL Plan</th>
-              <th>CL Present</th>
-              <th>MHE Plan</th>
-              <th>MHE Present</th>
-              <th>Total Plan</th>
-              <th>Total Present</th>
-              <th>Diff</th>
-              <th>Shift A+B+C &amp; 12 Hrs</th>
+              <th class="p3-days-hdr">Days</th>
+              <th>Date</th><th>A</th><th>B</th><th>C</th><th>CL Plan</th><th>CL Present</th>
+              <th>A</th><th>B</th><th>C</th><th>MHE Plan</th><th>MHE Present</th>
+              <th>Total Plan</th><th>Total Present</th><th>Diff</th>
             </tr>
           </thead>
           <tbody id="p3DailyBody"></tbody>
         </table>
       </div>
-      <div class="p3-day-detail" id="p3DayDetail"></div>
     </div>
+    <div class="p3-day-detail" id="p3DayDetail"></div>
 
     <div class="p2-toast" id="p3Feedback" aria-live="polite"></div>
     <p class="note" style="margin-top:8px">Local storage holds up to <b>366 days</b> on this device (~200 KB). Use <b>Backup data</b> on Page 1 to move all 366 days between Android and Windows anytime.</p>
@@ -1553,8 +1581,8 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
   <div class="vis-box" id="visBox">
     <div class="contact-modal-head" style="margin-bottom:4px">
       <div>
-        <h3 id="visModalTitle">🍩 Manpower Visualizer Report</h3>
-        <p class="modal-hint" id="visSub">Round Donut &amp; Transparency View</p>
+        <h3 id="visModalTitle">📊 Manpower Visualizer Report</h3>
+        <p class="modal-hint" id="visSub">At-a-Glance Status, Shift &amp; Variance View</p>
       </div>
       <button type="button" id="visCloseX" class="contact-modal-x" aria-label="Close visualizer">×</button>
     </div>
@@ -1565,27 +1593,37 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
         <button type="button" class="vis-tab" data-vshift="Shift B">Shift B</button>
         <button type="button" class="vis-tab" data-vshift="Shift C">Shift C</button>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <label class="vis-alpha-wrap">Transparency <input id="visAlphaRange" type="range" min="35" max="92" value="74"><span id="visAlphaVal">74%</span></label>
-        <button type="button" id="visSavePdfBtn" class="green" style="padding:7px 12px;font-size:12px;border-radius:10px">⬇ Save Visualizer PDF</button>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <label class="vis-alpha-wrap">Glass <input id="visAlphaRange" type="range" min="35" max="94" value="80"><span id="visAlphaVal">80%</span></label>
+        <button type="button" id="visSavePngBtn" class="green" style="padding:7px 11px;font-size:12px;border-radius:10px">🖼 PNG Image</button>
+        <button type="button" id="visSavePdfBtn" style="background:#0F6B78;color:#fff;padding:7px 11px;font-size:12px;border-radius:10px">⬇ Save PDF</button>
       </div>
     </div>
     <div class="vis-scroll" id="visScroll">
+      <div class="vis-verdict" id="visVerdict"></div>
       <div class="vis-legend">
         <span><i class="vis-dot" style="background:#10b981"></i>On Target (≥90%)</span>
         <span><i class="vis-dot" style="background:#f59e0b"></i>Watch (75–89%)</span>
         <span><i class="vis-dot" style="background:#f43f5e"></i>Shortage (&lt;75%)</span>
         <span><i class="vis-dot" style="background:#0ea5e9"></i>Extra (&gt;100%)</span>
-        <span><b>|</b> 90% Target Tick</span>
+        <span><b>|</b> Plan Target</span>
       </div>
       <div class="vis-hero" id="visHero"></div>
       <div>
-        <div class="vis-sec-head"><span>👷 Contractor Manpower (CL)</span><span id="visClSummary"></span></div>
-        <div class="vis-grid" id="visClGrid"></div>
+        <div class="vis-sec-head"><span>1. Shift-Wise Attendance (A / B / C)</span><span style="color:#64748b">CL + MHE</span></div>
+        <div class="vis-sh-grid" id="visShiftGrid"></div>
       </div>
-      <div>
-        <div class="vis-sec-head"><span>🚜 MHE Equipment</span><span id="visMheSummary"></span></div>
-        <div class="vis-grid mhe" id="visMheGrid"></div>
+      <div class="vis-cols2">
+        <div class="vis-grp-box">
+          <div class="vis-sec-head"><span>2. Contractors (CL)</span><span id="visClSummary"></span></div>
+          <div id="visClGrid"></div>
+        </div>
+        <div class="vis-grp-box">
+          <div class="vis-sec-head"><span>3. MHE Vendors</span><span id="visMheSummary"></span></div>
+          <div id="visMheGrid"></div>
+          <div class="vis-sec-head" style="margin-top:10px"><span>Equipment Type Summary</span><span>RT / FLT / Clamp</span></div>
+          <div class="vis-eq-grid" id="visEqGrid"></div>
+        </div>
       </div>
     </div>
     <div class="contact-footer" style="margin-top:10px;align-items:center;justify-content:space-between">
@@ -3162,6 +3200,10 @@ function xlsxColName(idx){
 }
 function xlsxCell(r1, c0, value, style=-1){
   const ref=xlsxColName(c0)+r1, xf=style+1;
+  if(value && typeof value==="object" && value.f){
+    const cv=(typeof value.v==="number" && Number.isFinite(value.v))?`<v>${value.v}</v>`:(value.v!==undefined && value.v!==""?`<v>${escXml(value.v)}</v>`:"");
+    return `<c r="${ref}" s="${xf}"><f>${escXml(value.f)}</f>${cv}</c>`;
+  }
   if(value===null || value===undefined || value==="") return xf>0?`<c r="${ref}" s="${xf}"/>`:`<c r="${ref}"/>`;
   if(typeof value==="number" && Number.isFinite(value))
     return `<c r="${ref}" s="${xf}"><v>${value}</v></c>`;
@@ -3644,67 +3686,102 @@ function buildCombinedXlsxBlob(date, records){
     ["xl/worksheets/sheet2.xml", makeStatusSheet(date,records)]
   ]);
 }
+function p3BuildRangeRows(ledgerMap, datesIso){
+  const WDAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  return datesIso.map(iso=>{
+    const [yy,mm,dd]=iso.split("-").map(Number);
+    const wd=WDAYS[new Date(yy,mm-1,dd).getDay()];
+    const r=(ledgerMap&&ledgerMap[iso])||null;
+    const sh=(r&&r.shifts)||{};
+    const hasSh=!!(sh.A||sh.B||sh.C);
+    const clA=sh.A?Number(sh.A.clA||0):"";
+    const clB=sh.B?Number(sh.B.clA||0):"";
+    const clC=sh.C?Number(sh.C.clA||0):"";
+    const mhA=sh.A?Number(sh.A.mheA||0):"";
+    const mhB=sh.B?Number(sh.B.mheA||0):"";
+    const mhC=sh.C?Number(sh.C.mheA||0):"";
+    const clPres=hasSh?(Number(clA||0)+Number(clB||0)+Number(clC||0)):(r?Number(r.clPres||0):0);
+    const mhPres=hasSh?(Number(mhA||0)+Number(mhB||0)+Number(mhC||0)):(r?Number(r.mhePres||0):0);
+    const hasRec=!!r;
+    const clPlan=hasRec&&r.clPlan!=null&&r.clPlan!==""?Number(r.clPlan):null;
+    const mhPlan=hasRec&&r.mhePlan!=null&&r.mhePlan!==""?Number(r.mhePlan):null;
+    const hasPlan=clPlan!==null||mhPlan!==null;
+    const totPlan=(hasPlan||clPres>0||mhPres>0)?(Number(clPlan||0)+Number(mhPlan||0)):null;
+    const totPres=(hasPlan||clPres>0||mhPres>0)?(clPres+mhPres):null;
+    const diff=totPlan!==null?(totPres===0&&hasPlan?0:(totPres-totPlan)):null;
+    return {iso,wd,label:displayDate(iso),hasRec,hasSh,clA,clB,clC,clPlan,clPres,mhA,mhB,mhC,mhPlan,mhPres,hasPlan,totPlan,totPres,diff};
+  });
+}
+function p3AnchorDatesForMonth(ledgerMap, ym){
+  const [y,m]=ym.split("-").map(Number), lastDay=new Date(y,m,0).getDate();
+  const monthDays=Array.from({length:lastDay},(_,i)=>`${ym}-${String(i+1).padStart(2,"0")}`);
+  const today=localIso(), todayYm=today.slice(0,7);
+  const recordedInMonth=Object.keys(ledgerMap||{}).filter(d=>d.startsWith(ym+"-")).sort();
+  const latestRec=recordedInMonth.length?recordedInMonth[recordedInMonth.length-1]:"";
+  let anchorIso=`${ym}-${String(lastDay).padStart(2,"0")}`;
+  if(ym===todayYm) anchorIso=(latestRec&&latestRec>today)?latestRec:today;
+  else if(latestRec) anchorIso=latestRec;
+  const [ay,am,ad]=anchorIso.split("-").map(Number);
+  const last7Days=Array.from({length:7},(_,i)=>localIso(new Date(ay,am-1,ad-(6-i))));
+  return {monthDays,last7Days,anchorIso};
+}
+function makeLedgerDailyStyleSheet(titleText, items, totLabel){
+  const rows=[], merges=[];
+  const push=(v,s=[],h=20)=>rows.push(xlsxRow(rows.length+1,v,s,h));
+  const diffSt=d=>d>0?8:(d<0?18:6);
+  const tRow=Array(15).fill(-1); for(let c=1;c<=14;c++) tRow[c]=1;
+  push(["",titleText,...Array(13).fill("")],tRow,26);
+  merges.push("B1:O1");
+  const sRow=[-1,6,6,6,6,6,6,12,12,12,12,12,12,12,15];
+  push(["","CL report","","","","","","MHE report","","","","","","",""],sRow,20);
+  merges.push("B2:G2"); merges.push("H2:N2");
+  push(["Days","Date","A","B","C","CL Plan","CL Present","A","B","C","MHE Plan","MHE Present","Total Plan","Total Present","Diff"],[12,7,7,7,7,7,7,7,7,7,7,7,7,7,7],22);
+
+  const firstDataRow=rows.length+1;
+  items.forEach((it,idx)=>{
+    const rn=rows.length+1, base=idx%2===1?17:15;
+    const clPresCell=it.hasSh||!it.hasRec?{f:`SUM(C${rn}:E${rn})`,v:it.clPres}:it.clPres;
+    const mhPresCell=it.hasSh||!it.hasRec?{f:`SUM(H${rn}:J${rn})`,v:it.mhPres}:it.mhPres;
+    const hasNum=it.totPlan!==null;
+    const tpCell=hasNum?{f:`F${rn}+K${rn}`,v:it.totPlan}:"";
+    const taCell=hasNum?{f:`G${rn}+L${rn}`,v:it.totPres}:"";
+    const dfCell=hasNum?{f:`IF(N${rn}=0,0,-(M${rn}-N${rn}))`,v:it.diff}:"";
+    const dfStyle=hasNum?(it.totPres===0&&it.hasPlan?14:diffSt(it.diff)):14;
+    push(
+      [it.wd,it.label,it.clA,it.clB,it.clC,it.clPlan===null?"":it.clPlan,clPresCell,it.mhA,it.mhB,it.mhC,it.mhPlan===null?"":it.mhPlan,mhPresCell,tpCell,taCell,dfCell],
+      [it.wd==="Sun"?18:15,3,base,base,base,base,base,base,base,base,base,base,14,14,dfStyle],
+      20
+    );
+  });
+  const lastDataRow=rows.length;
+  const sClA=items.reduce((t,x)=>t+(x.clA!==""?Number(x.clA):0),0);
+  const sClB=items.reduce((t,x)=>t+(x.clB!==""?Number(x.clB):0),0);
+  const sClC=items.reduce((t,x)=>t+(x.clC!==""?Number(x.clC):0),0);
+  const sClP=items.reduce((t,x)=>t+(x.clPlan!==null?x.clPlan:0),0);
+  const sClT=items.reduce((t,x)=>t+x.clPres,0);
+  const sMhA=items.reduce((t,x)=>t+(x.mhA!==""?Number(x.mhA):0),0);
+  const sMhB=items.reduce((t,x)=>t+(x.mhB!==""?Number(x.mhB):0),0);
+  const sMhC=items.reduce((t,x)=>t+(x.mhC!==""?Number(x.mhC):0),0);
+  const sMhP=items.reduce((t,x)=>t+(x.mhPlan!==null?x.mhPlan:0),0);
+  const sMhT=items.reduce((t,x)=>t+x.mhPres,0);
+  const gTp=sClP+sMhP, gTa=sClT+sMhT, gDf=gTa-gTp;
+  const sumFormula=(col,val)=>({f:`SUM(${col}${firstDataRow}:${col}${lastDataRow})`,v:val});
+  push(
+    ["Total",totLabel,sumFormula("C",sClA),sumFormula("D",sClB),sumFormula("E",sClC),sumFormula("F",sClP),sumFormula("G",sClT),sumFormula("H",sMhA),sumFormula("I",sMhB),sumFormula("J",sMhC),sumFormula("K",sMhP),sumFormula("L",sMhT),sumFormula("M",gTp),sumFormula("N",gTa),{f:`N${lastDataRow+1}-M${lastDataRow+1}`,v:gDf}],
+    [12,3,14,14,14,14,14,14,14,14,14,14,14,14,diffSt(gDf)],
+    22
+  );
+  const cols=[6.5,14.5,6.5,6.5,6.5,9.5,11,6.5,6.5,6.5,9.5,11.5,11,12.5,8.5].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("");
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:O${rows.length}"/><sheetViews><sheetView tabSelected="1" workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols}</cols><sheetData>${rows.join("")}</sheetData>${merges.length?`<mergeCells count="${merges.length}">${merges.map(x=>`<mergeCell ref="${x}"/>`).join("")}</mergeCells>`:""}<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+}
 function buildLedgerWorkbookBlob(ledgerMap, monthYm){
   const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const ym=/^\d{4}-\d{2}$/.test(String(monthYm||""))?monthYm:localIso().slice(0,7);
-  const [y,m]=ym.split("-").map(Number), lastDay=new Date(y,m,0).getDate();
+  const [y,m]=ym.split("-").map(Number);
+  const {monthDays,last7Days}=p3AnchorDatesForMonth(ledgerMap,ym);
+  const dSheet=makeLedgerDailyStyleSheet("Daily Manpower",p3BuildRangeRows(ledgerMap,monthDays),`${MON[m-1]} ${y}`);
+  const wSheet=makeLedgerDailyStyleSheet("Last 7 Days Manpower (Day-Wise)",p3BuildRangeRows(ledgerMap,last7Days),"Last 7 Days");
   const allRows=Object.values(ledgerMap||{}).filter(r=>r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)).sort((a,b)=>b.date.localeCompare(a.date));
-  const diffSt=d=>d>0?8:(d<0?18:6);
-
-  // Sheet 1: Daily (B2:O...)
-  const dRows=[], dMerges=[];
-  const dPush=(v,s=[],h=20)=>dRows.push(xlsxRow(dRows.length+1,v,s,h));
-  dPush(Array(15).fill(""),[],10);
-  const dT=Array(15).fill(-1); for(let c=1;c<=14;c++) dT[c]=1;
-  dPush(["","Daily Manpower",...Array(13).fill("")],dT,26);
-  dMerges.push("B2:O2");
-  const dN=Array(15).fill(-1); for(let c=1;c<=14;c++) dN[c]=20;
-  dPush(["","Submitted shifts & manual entries (366-day local archive)",...Array(13).fill("")],dN,19);
-  dMerges.push("B3:O3");
-  const dH=[-1,7,7,7,7,7,7,7,7,7,7,7,7,7,7];
-  dPush(["","Date","A","B","C","CL Plan","CL Present","A","B","C","MHE Plan","MHE Present","Total Plan","Total Present","Diff"],dH,22);
-  allRows.forEach((r,idx)=>{
-    const sh=r.shifts||{};
-    const clA_sh=sh.A?Number(sh.A.clA||0):"";
-    const clB_sh=sh.B?Number(sh.B.clA||0):"";
-    const clC_sh=sh.C?Number(sh.C.clA||0):"";
-    const mhA_sh=sh.A?Number(sh.A.mheA||0):"";
-    const mhB_sh=sh.B?Number(sh.B.mheA||0):"";
-    const mhC_sh=sh.C?Number(sh.C.mheA||0):"";
-    const clP=Number(r.clPlan)||0, clA=Number(r.clPres)||0;
-    const mhP=Number(r.mhePlan)||0, mhA=Number(r.mhePres)||0;
-    const tP=clP+mhP, tA=clA+mhA, df=tA-tP;
-    const base=idx%2===1?17:15;
-    dPush(["",displayDate(r.date),clA_sh,clB_sh,clC_sh,clP,clA,mhA_sh,mhB_sh,mhC_sh,mhP,mhA,tP,tA,df],[-1,3,base,base,base,base,base,base,base,base,base,base,14,14,diffSt(df)],20);
-  });
-  const dCols=[3,15,7,7,7,11,12,7,7,7,11,12.5,11.5,13,9].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("");
-  const dSheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:O${dRows.length}"/><sheetViews><sheetView tabSelected="1" workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${dCols}</cols><sheetData>${dRows.join("")}</sheetData>${dMerges.length?`<mergeCells count="${dMerges.length}">${dMerges.map(x=>`<mergeCell ref="${x}"/>`).join("")}</mergeCells>`:""}<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
-
-  // Sheet 2: Monthly Week 1-5 (B2:K...)
-  const mRows=[], mMerges=[];
-  const mPush=(v,s=[],h=20)=>mRows.push(xlsxRow(mRows.length+1,v,s,h));
-  mPush(Array(11).fill(""),[],10);
-  const mT=Array(11).fill(-1); for(let c=1;c<=10;c++) mT[c]=1;
-  mPush(["",`Monthly Manpower (${MON[m-1]} ${y})`,"","","","","","","","",""],mT,26);
-  mMerges.push("B2:K2");
-  mPush(["","Month",`${MON[m-1]} ${y}`,"","","","","","","",""],[-1,7,3,-1,-1,-1,-1,-1,-1,-1,-1],20);
-  mPush(Array(11).fill(""),[],8);
-  mPush(["","Week","Dates","Days","CL Plan","CL Present","MHE Plan","MHE Present","Total Plan","Total Present","Diff"],[-1,7,7,7,7,7,7,7,7,7,7],22);
-  const inMonth=allRows.filter(r=>r.date.startsWith(ym+"-"));
-  const wDefs=[[1,1,Math.min(7,lastDay)],[2,8,Math.min(14,lastDay)],[3,15,Math.min(21,lastDay)],[4,22,Math.min(28,lastDay)],[5,29,lastDay]];
-  let md=0,mcp=0,mca=0,mmp=0,mma=0;
-  wDefs.forEach(([wn,d1,d2],idx)=>{
-    if(d1>lastDay) return;
-    const sub=inMonth.filter(r=>{const dy=Number(r.date.slice(8,10));return dy>=d1&&dy<=d2;});
-    const days=sub.length, clP=sub.reduce((s,r)=>s+(Number(r.clPlan)||0),0), clA=sub.reduce((s,r)=>s+(Number(r.clPres)||0),0), mhP=sub.reduce((s,r)=>s+(Number(r.mhePlan)||0),0), mhA=sub.reduce((s,r)=>s+(Number(r.mhePres)||0),0);
-    const tP=clP+mhP, tA=clA+mhA, df=tA-tP, base=idx%2===1?17:15;
-    md+=days;mcp+=clP;mca+=clA;mmp+=mhP;mma+=mhA;
-    mPush(["",`Week ${wn}`,`${String(d1).padStart(2,"0")} ${MON[m-1]} - ${String(d2).padStart(2,"0")} ${MON[m-1]}`,days,clP,clA,mhP,mhA,tP,tA,df],[-1,3,base,base,base,base,base,base,14,14,diffSt(df)],20);
-  });
-  const mtP=mcp+mmp, mtA=mca+mma, mDf=mtA-mtP;
-  mPush(["","Month",`${MON[m-1]} ${y}`,md,mcp,mca,mmp,mma,mtP,mtA,mDf],[-1,3,3,14,14,14,14,14,14,14,diffSt(mDf)],22);
-  const mCols=[3,11,18,9,12,13,12,13,13,14,11].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("");
-  const mSheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:K${mRows.length}"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><cols>${mCols}</cols><sheetData>${mRows.join("")}</sheetData>${mMerges.length?`<mergeCells count="${mMerges.length}">${mMerges.map(x=>`<mergeCell ref="${x}"/>`).join("")}</mergeCells>`:""}<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
 
   // Sheet 3: Shift A+B+C & 12-Hr CL Breakdown
   const sRows=[];
@@ -3720,9 +3797,9 @@ function buildLedgerWorkbookBlob(ledgerMap, monthYm){
 
   const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
   const rr=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
-  const wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView xWindow="0" yWindow="0" windowWidth="24000" windowHeight="14000"/></bookViews><sheets><sheet name="Daily" sheetId="1" r:id="rId1"/><sheet name="Monthly" sheetId="2" r:id="rId2"/><sheet name="Shift &amp; 12h" sheetId="3" r:id="rId3"/></sheets></workbook>`;
+  const wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView xWindow="0" yWindow="0" windowWidth="24000" windowHeight="14000"/></bookViews><sheets><sheet name="Daily" sheetId="1" r:id="rId1"/><sheet name="Last 7 Days" sheetId="2" r:id="rId2"/><sheet name="Shift &amp; 12h" sheetId="3" r:id="rId3"/></sheets></workbook>`;
   const wr=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/><Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
-  return buildXlsxZip([["[Content_Types].xml",ct],["_rels/.rels",rr],["xl/workbook.xml",wb],["xl/_rels/workbook.xml.rels",wr],["xl/styles.xml",makeXlsxStyles()],["xl/worksheets/sheet1.xml",dSheet],["xl/worksheets/sheet2.xml",mSheet],["xl/worksheets/sheet3.xml",sSheet]]);
+  return buildXlsxZip([["[Content_Types].xml",ct],["_rels/.rels",rr],["xl/workbook.xml",wb],["xl/_rels/workbook.xml.rels",wr],["xl/styles.xml",makeXlsxStyles()],["xl/worksheets/sheet1.xml",dSheet],["xl/worksheets/sheet2.xml",wSheet],["xl/worksheets/sheet3.xml",sSheet]]);
 }
 function createPdfCanvas(PW=595.28, PH=841.89){
   const pdfClean=s=>String(s??"")
@@ -4111,8 +4188,20 @@ function getVisualizerMetrics(records, shiftFilter="ALL"){
     const mlp=mm!==null?mm:allMheIds.reduce((t,id)=>t+(f[id+"_l"]!==""&&f[id+"_l"]!=null?Number(f[id+"_l"]):Number(f[id+"_p"]||0)),0);
     return {shift:sh,submitted:true,present:cp+mp,plan:clp+mlp};
   });
+  const eqDef=[["RT","m0_0"],["RT","m2_0"],["RT","m2_2"],["RT","m2_3"],["RT","m1_0"],["RT","m4_0"],["FLT","m0_1"],["FLT","m2_1"],["Clamp","m0_2"],["Clamp","m3_0"]];
+  const eqBuckets=new Map([["RT",{name:"RT",present:0,plan:0}],["FLT",{name:"FLT",present:0,plan:0}],["Clamp",{name:"Clamp",present:0,plan:0}]]);
+  eqDef.forEach(([defSlot,id])=>{
+    activeShifts.forEach(sh=>{
+      const rec=records[sh], f=rec?rec.fields:{}; if(!rec) return;
+      const p=Number(f[id+"_p"]||0), pl=f[id+"_l"]!==""&&f[id+"_l"]!=null?Number(f[id+"_l"]):p;
+      const nm=(f[id+"_name"]||"").trim().toLowerCase().replace(/\s+/g," ");
+      const bKey=BUILTIN_MHE_SLOTS[nm]||(f[id+"_slot"]&&f[id+"_slot"]!=="__SELF__"?f[id+"_slot"]:(f[id+"_name"]||defSlot));
+      if(!eqBuckets.has(bKey)) eqBuckets.set(bKey,{name:bKey,present:0,plan:0});
+      const recB=eqBuckets.get(bKey); recB.present+=p; recB.plan+=pl;
+    });
+  });
   return {
-    clItems, mheItems, perShift,
+    clItems, mheItems, perShift, mheEqItems:[...eqBuckets.values()],
     cl:{present:clPresent,plan:clPlan},
     mhe:{present:mhePresent,plan:mhePlan},
     grand:{present:clPresent+mhePresent,plan:clPlan+mhePlan}
@@ -4292,30 +4381,143 @@ function generateCombinedPdf(showMsg=true){
   return ctx;
 }
 let activeVisCtx=null, activeVisShift="ALL";
+function visClearInsights(records, metrics){
+  const gP=metrics.grand.present, gL=metrics.grand.plan, diff=gP-gL, pct=gL>0?Math.round(gP/gL*100):0;
+  const missingShifts=metrics.perShift.filter(s=>!s.submitted).map(s=>s.shift);
+  const allVendors=[...metrics.clItems,...metrics.mheItems].filter(x=>x.plan>0||x.present>0);
+  const shorts=allVendors.filter(x=>x.present<x.plan).sort((a,b)=>(a.present-a.plan)-(b.present-b.plan));
+  const extras=allVendors.filter(x=>x.present>x.plan).sort((a,b)=>(b.present-b.plan)-(a.present-a.plan));
+  let cls="none", tag="⏳ WAITING FOR SHIFTS", headline="No shift manpower submitted yet for this date";
+  if(gP>0||gL>0){
+    if(diff>=0){cls="";tag="✓ ON TARGET / SURPLUS";headline=`Overall Manpower: ${gP} Present vs ${gL} Plan (${diff>0?"+"+diff+" Extra":"Exact Match"})`;}
+    else if(pct>=80){cls="warn";tag="⚠ MINOR SHORTFALL";headline=`Overall Manpower: ${gP} Present vs ${gL} Plan (${-diff} Short)`;}
+    else{cls="bad";tag="🚨 ACTION NEEDED: SHORTAGE";headline=`Overall Manpower: ${gP} Present vs ${gL} Plan (${-diff} Short)`;}
+  }
+  return {pct,diff,cls,tag,headline,missingShifts,shorts,extras};
+}
+function buildVisualizerPngBlob(date, records, shiftFilter="ALL"){
+  const metrics=getVisualizerMetrics(records, shiftFilter);
+  const ins=visClearInsights(records, metrics);
+  const shiftLabel=shiftFilter==="ALL"?"Shifts A + B + C":shiftFilter;
+  const rowsCnt=Math.max(metrics.clItems.length, metrics.mheItems.length);
+  const W=1080, H=Math.max(900, 620 + rowsCnt*42);
+  const cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  const ctx=cv.getContext("2d"); if(!ctx) return Promise.resolve(null);
+  const grad=ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,"#e3f0fc"); grad.addColorStop(0.5,"#eef8f5"); grad.addColorStop(1,"#e1ebfa");
+  ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
+  const box=(x,y,w,h,bg="#ffffff",bd="#cbd5e1",r=18)=>{ctx.save();rRect(ctx,x,y,w,h,r);ctx.fillStyle=bg;ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle=bd;ctx.stroke();ctx.restore();};
+  // Header
+  ctx.fillStyle="#17365D"; ctx.font="900 28px system-ui,sans-serif"; ctx.fillText("MANPOWER VISUALIZER REPORT",36,52);
+  ctx.fillStyle="#475569"; ctx.font="700 16px system-ui,sans-serif"; ctx.fillText(`${displayDate(date)||date}  •  ${shiftLabel}`,36,78);
+  ctx.fillStyle="#0F6B78"; ctx.font="800 15px system-ui,sans-serif"; ctx.textAlign="right";
+  ctx.fillText(metrics.perShift.map(s=>`${s.shift.slice(-1)}: ${s.submitted?"✓":"—"}`).join("   "),W-36,52); ctx.textAlign="left";
+  // Verdict Banner
+  const vBg=ins.cls==="bad"?"#fff1f2":ins.cls==="warn"?"#fffbeb":"#ecfdf5";
+  const vBd=ins.cls==="bad"?"#fca5a5":ins.cls==="warn"?"#fbbf24":"#86efac";
+  const tBg=ins.cls==="bad"?"#dc2626":ins.cls==="warn"?"#d97706":ins.cls==="none"?"#64748b":"#16a34a";
+  box(36,96,W-72,96,vBg,vBd,18);
+  ctx.fillStyle=tBg; rRect(ctx,54,110,235,26,13); ctx.fill();
+  ctx.fillStyle="#fff"; ctx.font="900 13px system-ui,sans-serif"; ctx.fillText(ins.tag,66,128);
+  ctx.fillStyle="#13294B"; ctx.font="900 20px system-ui,sans-serif"; ctx.fillText(ins.headline,54,160);
+  const hintStr=[...ins.missingShifts.slice(0,2).map(s=>s+" Pending"),...ins.shorts.slice(0,2).map(s=>`${s.name}: ${s.present-s.plan}`),...ins.extras.slice(0,2).map(e=>`${e.name}: +${e.present-e.plan}`)].join("   •   ")||"All entered areas match Plan.";
+  ctx.fillStyle="#475569"; ctx.font="700 14px system-ui,sans-serif"; ctx.fillText(hintStr,54,182);
+  ctx.fillStyle="#17365D"; ctx.font="900 38px system-ui,sans-serif"; ctx.textAlign="right"; ctx.fillText(`${ins.pct}%`,W-56,154); ctx.textAlign="left";
+  // 3 Hero + 3 Shift Cards
+  const hw=(W-72-28)/3;
+  const kpis=[["GRAND TOTAL (CL+MHE)",metrics.grand],["CL CONTRACTORS (6)",metrics.cl],["MHE EQUIPMENT (5)",metrics.mhe]];
+  kpis.forEach(([title,obj],i)=>{
+    const x=36+i*(hw+14), df=obj.present-obj.plan, m=visStatusMeta(obj.present,obj.plan);
+    box(x,208,hw,108,"rgba(255,255,255,0.90)","#cbd5e1",16);
+    ctx.fillStyle="#64748b"; ctx.font="800 12px system-ui,sans-serif"; ctx.fillText(title,x+16,232);
+    ctx.fillStyle="#13294B"; ctx.font="900 26px system-ui,sans-serif"; ctx.fillText(`${obj.present} / ${obj.plan}`,x+16,266);
+    ctx.fillStyle=m.color; ctx.font="800 14px system-ui,sans-serif"; ctx.fillText(`${df>0?"+"+df+" Extra":df<0?(-df)+" Short":"On Plan"} (${Math.round(m.pct)}%)`,x+16,294);
+  });
+  metrics.perShift.forEach((s,i)=>{
+    const x=36+i*(hw+14), df=s.present-s.plan;
+    box(x,330,hw,70,"rgba(255,255,255,0.92)",s.submitted?"#cbd5e1":"#fca5a5",14);
+    ctx.fillStyle="#17365D"; ctx.font="900 16px system-ui,sans-serif"; ctx.fillText(s.shift,x+16,357);
+    ctx.fillStyle=s.submitted?"#15803d":"#b45309"; ctx.font="700 13px system-ui,sans-serif"; ctx.fillText(s.submitted?"✓ Submitted":"⏳ Pending",x+16,382);
+    ctx.textAlign="right"; ctx.fillStyle="#13294B"; ctx.font="900 17px system-ui,sans-serif"; ctx.fillText(s.submitted?`${s.present} / ${s.plan}`:`0 / ${s.plan}`,x+hw-16,368); ctx.textAlign="left";
+  });
+  // Bars Section
+  const colW=(W-72-20)/2, bY=416, bH=H-476;
+  const drawBarCol=(x,title,list,tot)=>{
+    box(x,bY,colW,bH,"rgba(255,255,255,0.92)","#cbd5e1",16);
+    ctx.fillStyle="#17365D"; ctx.font="900 15px system-ui,sans-serif"; ctx.fillText(title,x+18,bY+28);
+    ctx.textAlign="right"; ctx.fillStyle="#0F6B78"; ctx.fillText(`${tot.present} / ${tot.plan}`,x+colW-18,bY+28); ctx.textAlign="left";
+    list.forEach((item,idx)=>{
+      const ry=bY+48+idx*54, bw=colW-36, maxV=Math.max(item.present,item.plan,1), df=item.present-item.plan, m=visStatusMeta(item.present,item.plan);
+      ctx.fillStyle="#13294B"; ctx.font="800 14px system-ui,sans-serif"; ctx.fillText(item.name,x+18,ry+12);
+      ctx.textAlign="right"; ctx.fillStyle=m.color; ctx.fillText(`${item.present} / ${item.plan}  (${df>0?"+"+df:df===0?"On Plan":df+" Short"})`,x+colW-18,ry+12); ctx.textAlign="left";
+      ctx.fillStyle="#e2e8f0"; rRect(ctx,x+18,ry+20,bw,13,6); ctx.fill();
+      ctx.fillStyle=m.color; rRect(ctx,x+18,ry+20,Math.max(4,bw*Math.min(1,item.present/maxV)),13,6); ctx.fill();
+      if(item.plan>0){const mx=x+18+bw*Math.min(1,item.plan/maxV);ctx.fillStyle="#1e293b";ctx.fillRect(mx-1,ry+18,2.5,17);}
+    });
+  };
+  drawBarCol(36,"CONTRACTORS (CL)",metrics.clItems,metrics.cl);
+  drawBarCol(36+colW+20,"MHE VENDORS",metrics.mheItems,metrics.mhe);
+  const eqY=bY+48+metrics.mheItems.length*54+8, eqW=(colW-52)/3;
+  metrics.mheEqItems.slice(0,3).forEach((eq,i)=>{
+    const ex=36+colW+20+18+i*(eqW+8);
+    box(ex,eqY,eqW,56,"#f8fafc","#cbd5e1",10);
+    ctx.fillStyle="#17365D"; ctx.font="800 12px system-ui,sans-serif"; ctx.fillText(eq.name,ex+10,eqY+20);
+    ctx.fillStyle="#0F6B78"; ctx.font="900 16px system-ui,sans-serif"; ctx.fillText(`${eq.present} / ${eq.plan}`,ex+10,eqY+43);
+  });
+  ctx.fillStyle="#64748B"; ctx.font="700 13px system-ui,sans-serif"; ctx.fillText("Generated by JackinBox  •  Jack Rana (Asst. Manager, HR)",36,H-24);
+  return new Promise(res=>cv.toBlob(b=>res(b),"image/png"));
+}
 function renderVisualizerModal(){
   if(!activeVisCtx) return;
   const {date,records,count}=activeVisCtx;
   const m=getVisualizerMetrics(records,activeVisShift);
+  const ins=visClearInsights(records,m);
   $("visSub").textContent=`${displayDate(date)||date} · ${activeVisShift==="ALL"?"A + B + C":activeVisShift} · ${count}/3 shifts submitted`;
   document.querySelectorAll("#visShiftTabs .vis-tab").forEach(b=>b.classList.toggle("on",b.dataset.vshift===activeVisShift));
+
+  const chips=[
+    ...ins.missingShifts.map(s=>`<span class="vis-vchip short">⏳ ${s} Pending</span>`),
+    ...ins.shorts.slice(0,3).map(s=>`<span class="vis-vchip short">⚠ ${vcEsc(s.name)}: ${s.present-s.plan} Short (${s.present}/${s.plan})</span>`),
+    ...ins.extras.slice(0,2).map(e=>`<span class="vis-vchip extra">➕ ${vcEsc(e.name)}: +${e.present-e.plan} Extra</span>`)
+  ];
+  const vBox=$("visVerdict");
+  vBox.className=`vis-verdict ${ins.cls}`;
+  vBox.innerHTML=`<div><span class="vis-vtag">${ins.tag}</span><div class="vis-vhead">${vcEsc(ins.headline)}</div>${chips.length?`<div class="vis-vchips">${chips.join("")}</div>`:""}</div><div class="vis-vpct"><div class="vis-vpct-num">${ins.pct}%</div><div class="vis-vpct-lbl">Fulfillment</div></div>`;
+
   const heroes=[
     {sub:activeVisShift==="ALL"?"Shifts A + B + C":activeVisShift, title:"Grand Total (CL+MHE)", p:m.grand.present, l:m.grand.plan},
     {sub:"6 Contractors", title:"CL Manpower", p:m.cl.present, l:m.cl.plan},
-    {sub:"4 Vendors", title:"MHE Equipment", p:m.mhe.present, l:m.mhe.plan}
+    {sub:`${m.mheItems.length} Vendors`, title:"MHE Equipment", p:m.mhe.present, l:m.mhe.plan}
   ];
   $("visHero").innerHTML=heroes.map(h=>{
     const sm=visStatusMeta(h.p,h.l);
-    return `<div class="vis-card">${visDonutSvg(h.p,h.l,92,10)}<div class="vis-meta"><div class="vis-sub">${h.sub}</div><div class="vis-title">${h.title}</div><div class="vis-nums"><span>Present <b>${h.p}</b></span><span>Plan <b>${h.l}</b></span></div><div class="vis-pill" style="color:${sm.color}">${sm.label}</div></div></div>`;
+    return `<div class="vis-card">${visDonutSvg(h.p,h.l,84,9)}<div class="vis-meta"><div class="vis-sub">${h.sub}</div><div class="vis-title">${h.title}</div><div class="vis-nums"><span>Pres <b>${h.p}</b></span><span>Plan <b>${h.l}</b></span></div><div class="vis-pill" style="color:${sm.color}">${sm.label}</div></div></div>`;
   }).join("");
+
+  $("visShiftGrid").innerHTML=m.perShift.map(s=>{
+    const df=s.present-s.plan, sm=visStatusMeta(s.present,s.plan);
+    return `<div class="vis-sh-card" style="border-color:${s.submitted?"#cbd5e1":"#fca5a5"}">
+      <div><strong style="font-size:13px;color:#17365D">${s.shift}</strong><div style="font-size:11px;font-weight:700;color:${s.submitted?"#15803d":"#b45309"}">${s.submitted?"✓ Submitted":"⏳ Pending"}</div></div>
+      <div style="text-align:right;font-variant-numeric:tabular-nums"><div style="font-size:13.5px;font-weight:900;color:#13294b">${s.submitted?`${s.present} / ${s.plan}`:`0 / ${s.plan}`}</div><div style="font-size:11px;font-weight:800;color:${s.submitted?sm.color:"#b45309"}">${s.submitted?(df>0?"+"+df+" Extra":df<0?(-df)+" Short":"On Plan"):"No entry"}</div></div>
+    </div>`;
+  }).join("");
+
   const clm=visStatusMeta(m.cl.present,m.cl.plan), mhm=visStatusMeta(m.mhe.present,m.mhe.plan);
   $("visClSummary").innerHTML=`${m.cl.present} / ${m.cl.plan} <span style="color:${clm.color}">(${clm.label})</span>`;
   $("visMheSummary").innerHTML=`${m.mhe.present} / ${m.mhe.plan} <span style="color:${mhm.color}">(${mhm.label})</span>`;
-  const tileHtml=item=>{
+  const barHtml=item=>{
     const sm=visStatusMeta(item.present,item.plan);
-    return `<div class="vis-tile">${visDonutSvg(item.present,item.plan,72,8)}<div class="vis-tname">${vcEsc(item.name)}</div><div class="vis-tnum">${item.present} / ${item.plan}</div><div class="vis-pill" style="color:${sm.color}">${sm.label}</div></div>`;
+    const maxRef=Math.max(item.present,item.plan,1);
+    const w=Math.min(100,Math.round(item.present/maxRef*100));
+    const mk=item.plan>0?Math.min(100,Math.round(item.plan/maxRef*100)):0;
+    return `<div class="vis-bar-row">
+      <div class="vis-bar-top"><span class="vis-bar-name">${vcEsc(item.name)}</span><span class="vis-bar-val"><b>${item.present}</b> / ${item.plan} <span class="vis-bar-tag" style="background:${sm.color}20;color:${sm.color}">${sm.label}</span></span></div>
+      <div class="vis-track"><div class="vis-fill" style="width:${w}%;background:${sm.color}"></div>${mk>0?`<span class="vis-mk" style="left:calc(${mk}% - 1px)"></span>`:""}</div>
+    </div>`;
   };
-  $("visClGrid").innerHTML=m.clItems.map(tileHtml).join("");
-  $("visMheGrid").innerHTML=m.mheItems.map(tileHtml).join("");
+  $("visClGrid").innerHTML=m.clItems.map(barHtml).join("");
+  $("visMheGrid").innerHTML=m.mheItems.map(barHtml).join("");
+  $("visEqGrid").innerHTML=m.mheEqItems.map(eq=>`<div class="vis-eq-tile"><b>${vcEsc(eq.name)}</b><span>${eq.present} <small style="font-size:10.5px;color:#64748b">/ ${eq.plan}</small></span></div>`).join("");
 }
 function closeVisualizerModal(){ $("visualizerModal").classList.remove("open"); }
 function openVisualizerModal(){
@@ -4343,6 +4545,13 @@ $("visAlphaRange").addEventListener("input",e=>{
   $("visAlphaVal").textContent=v+"%";
   $("visBox").style.setProperty("--vis-alpha",(v/100).toFixed(2));
   $("visBox").style.setProperty("--vis-tile-alpha",Math.max(0.25,(v-14)/100).toFixed(2));
+});
+$("visSavePngBtn").addEventListener("click",async ()=>{
+  if(!activeVisCtx) return;
+  const blob=await buildVisualizerPngBlob(activeVisCtx.date,activeVisCtx.records,activeVisShift);
+  if(!blob) return;
+  triggerBlobDownload(blob,`Manpower_Visualizer_${activeVisCtx.date}_${activeVisShift==="ALL"?"ABC":activeVisShift.replace(" ","")}.png`);
+  $("submissionFeedback").textContent=`Visualizer PNG downloaded for ${activeVisCtx.date}.`;
 });
 $("visSavePdfBtn").addEventListener("click",()=>{
   if(!activeVisCtx) return;
@@ -5243,25 +5452,47 @@ $("directoryNumberOptions").addEventListener("click",e=>{
     const ledger = readDailyLedger();
     const allDates = Object.keys(ledger).sort().reverse();
     const ym = picker.value || localIso().slice(0,7);
-    const [y,m] = ym.split("-").map(Number), lastDay = new Date(y,m,0).getDate();
+    const [y,m] = ym.split("-").map(Number);
     const inMonth = allDates.filter(d=>d.startsWith(ym+"-")).map(d=>ledger[d]);
     if (!selectedDate || !ledger[selectedDate]) selectedDate = inMonth[0]?.date || allDates[0] || "";
 
-    const wDefs = [[1,1,Math.min(7,lastDay)],[2,8,Math.min(14,lastDay)],[3,15,Math.min(21,lastDay)],[4,22,Math.min(28,lastDay)],[5,29,lastDay]];
-    let md=0,mcp=0,mca=0,mmp=0,mma=0,m8a=0,m12a=0, wHtml="";
-    wDefs.forEach(([wn,d1,d2])=>{
-      if(d1>lastDay) return;
-      const rows=inMonth.filter(r=>{const dy=Number(r.date.slice(8,10));return dy>=d1&&dy<=d2;});
-      const days=rows.length, clP=rows.reduce((s,r)=>s+(Number(r.clPlan)||0),0), clA=rows.reduce((s,r)=>s+(Number(r.clPres)||0),0);
-      const mhP=rows.reduce((s,r)=>s+(Number(r.mhePlan)||0),0), mhA=rows.reduce((s,r)=>s+(Number(r.mhePres)||0),0);
-      const c8A=rows.reduce((s,r)=>s+(Number(r.cl8?.pres)||0),0), c12A=rows.reduce((s,r)=>s+(Number(r.cl12?.pres)||0),0);
-      const tP=clP+mhP, tA=clA+mhA, df=tA-tP;
-      md+=days;mcp+=clP;mca+=clA;mmp+=mhP;mma+=mhA;m8a+=c8A;m12a+=c12A;
-      wHtml+=`<tr><td><b>Week ${wn}</b></td><td>${String(d1).padStart(2,"0")} ${MON[m-1]} - ${String(d2).padStart(2,"0")} ${MON[m-1]}</td><td>${days}</td><td>${clP}</td><td>${clA}</td><td><span class="p3-chip s8">8h:${c8A}</span> <span class="p3-chip s12">12h:${c12A}</span></td><td>${mhP}</td><td>${mhA}</td><td class="bold-cell">${tP}</td><td class="bold-cell">${tA}</td><td class="${diffCls(df)}">${fmtDiff(df)}</td></tr>`;
-    });
+    const {monthDays, last7Days} = p3AnchorDatesForMonth(ledger, ym);
+    const buildHtmlRows = (items, totLabel) => {
+      let sClA=0,sClB=0,sClC=0,sClP=0,sClT=0,sMhA=0,sMhB=0,sMhC=0,sMhP=0,sMhT=0;
+      const body=items.map(it=>{
+        if(it.clA!=="")sClA+=Number(it.clA); if(it.clB!=="")sClB+=Number(it.clB); if(it.clC!=="")sClC+=Number(it.clC);
+        if(it.clPlan!==null)sClP+=it.clPlan; sClT+=it.clPres;
+        if(it.mhA!=="")sMhA+=Number(it.mhA); if(it.mhB!=="")sMhB+=Number(it.mhB); if(it.mhC!=="")sMhC+=Number(it.mhC);
+        if(it.mhPlan!==null)sMhP+=it.mhPlan; sMhT+=it.mhPres;
+        const tp=it.totPlan===null?"":it.totPlan, ta=it.totPres===null?"":it.totPres;
+        const df=it.diff===null?"":it.diff;
+        const dfCls=df===""?"p3-tot-green":(df>0?"p3-diff-pos":df<0?"p3-diff-neg":"p3-diff-zero");
+        return `<tr class="${it.iso===selectedDate?"is-picked":""}" style="cursor:pointer" data-p3-date="${it.iso}">
+          <td class="${it.wd==="Sun"?"p3-sun":""}">${it.wd}</td>
+          <td class="blue-cell">${it.label}</td>
+          <td>${it.clA}</td><td>${it.clB}</td><td>${it.clC}</td><td>${it.clPlan===null?"":it.clPlan}</td><td>${it.clPres}</td>
+          <td>${it.mhA}</td><td>${it.mhB}</td><td>${it.mhC}</td><td>${it.mhPlan===null?"":it.mhPlan}</td><td>${it.mhPres}</td>
+          <td class="p3-tot-green">${tp}</td><td class="p3-tot-green">${ta}</td><td class="${dfCls}">${df}</td>
+        </tr>`;
+      }).join("");
+      const gTp=sClP+sMhP, gTa=sClT+sMhT, gDf=gTa-gTp;
+      return body + `<tr class="month-tot">
+        <td>Total</td><td>${totLabel}</td>
+        <td>${sClA}</td><td>${sClB}</td><td>${sClC}</td><td>${sClP}</td><td>${sClT}</td>
+        <td>${sMhA}</td><td>${sMhB}</td><td>${sMhC}</td><td>${sMhP}</td><td>${sMhT}</td>
+        <td>${gTp}</td><td>${gTa}</td><td>${fmtDiff(gDf)}</td>
+      </tr>`;
+    };
+
+    const last7Items = p3BuildRangeRows(ledger, last7Days);
+    const monthItems = p3BuildRangeRows(ledger, monthDays);
+    byId("p3MonthlyBody").innerHTML = buildHtmlRows(last7Items, "Last 7 Days");
+    byId("p3DailyBody").innerHTML = buildHtmlRows(monthItems, `${MON[m-1]} ${y}`);
+
+    const md=inMonth.length, mcp=inMonth.reduce((s,r)=>s+(Number(r.clPlan)||0),0), mca=inMonth.reduce((s,r)=>s+(Number(r.clPres)||0),0);
+    const mmp=inMonth.reduce((s,r)=>s+(Number(r.mhePlan)||0),0), mma=inMonth.reduce((s,r)=>s+(Number(r.mhePres)||0),0);
+    const m8a=inMonth.reduce((s,r)=>s+(Number(r.cl8?.pres)||0),0), m12a=inMonth.reduce((s,r)=>s+(Number(r.cl12?.pres)||0),0);
     const mtP=mcp+mmp, mtA=mca+mma, mDf=mtA-mtP;
-    wHtml+=`<tr class="month-tot"><td>Month</td><td>${MON[m-1]} ${y}</td><td>${md}</td><td>${mcp}</td><td>${mca}</td><td>8h:${m8a} · 12h:${m12a}</td><td>${mmp}</td><td>${mma}</td><td>${mtP}</td><td>${mtA}</td><td class="${diffCls(mDf)}">${fmtDiff(mDf)}</td></tr>`;
-    byId("p3MonthlyBody").innerHTML=wHtml;
 
     byId("p3Kpis").innerHTML=`
       <div class="p3-kpi"><div class="p3-kpi-lbl">Days (${MON[m-1]} ${y})</div><div class="p3-kpi-val">${md}</div><div class="p3-kpi-sub">${allDates.length} / 366 days saved</div></div>
@@ -5269,22 +5500,6 @@ $("directoryNumberOptions").addEventListener("click",e=>{
       <div class="p3-kpi"><div class="p3-kpi-lbl">CL (8h + 12h)</div><div class="p3-kpi-val">${mca}</div><div class="p3-kpi-sub">8h: ${m8a} · 12h: ${m12a}</div></div>
       <div class="p3-kpi"><div class="p3-kpi-lbl">MHE Present</div><div class="p3-kpi-val">${mma}</div><div class="p3-kpi-sub">Plan ${mmp}</div></div>
     `;
-
-    byId("p3DailyBody").innerHTML=inMonth.map(r=>{
-      const tP=(Number(r.clPlan)||0)+(Number(r.mhePlan)||0), tA=(Number(r.clPres)||0)+(Number(r.mhePres)||0), df=tA-tP;
-      const sh=r.shifts||{}, fSh=(k,v)=>v?`${k}:${Number(v.clA||0)+Number(v.mheA||0)}`:`${k}:—`;
-      return `<tr class="${r.date===selectedDate?"is-picked":""}" style="cursor:pointer" data-p3-date="${r.date}">
-        <td class="blue-cell">${fmtShort(r.date)}</td>
-        <td class="blue-cell">${Number(r.clPlan)||0}</td>
-        <td class="blue-cell">${Number(r.clPres)||0}</td>
-        <td class="blue-cell">${Number(r.mhePlan)||0}</td>
-        <td class="blue-cell">${Number(r.mhePres)||0}</td>
-        <td class="bold-cell">${tP}</td>
-        <td class="bold-cell">${tA}</td>
-        <td class="${diffCls(df)}">${fmtDiff(df)}</td>
-        <td><div class="p3-sb-badges"><span class="p3-chip ok">${fSh("A",sh.A)}</span><span class="p3-chip ok">${fSh("B",sh.B)}</span><span class="p3-chip ok">${fSh("C",sh.C)}</span><span class="p3-chip s12">12h:${Number(r.cl12?.pres)||0}/${Number(r.cl12?.plan)||0}</span></div></td>
-      </tr>`;
-    }).join("") || `<tr><td colspan="9">No entries recorded for ${MON[m-1]} ${y} yet. Submit shifts on Page 1 or tap <b>＋ Enter / Edit Day</b>.</td></tr>`;
 
     const sel = (inMonth.find(r=>r.date===selectedDate)) || ledger[selectedDate] || inMonth[0];
     byId("p3DayDetail").innerHTML = sel ? `
@@ -5333,6 +5548,10 @@ $("directoryNumberOptions").addEventListener("click",e=>{
     renderP3();
     byId("p3Feedback").textContent=`✓ Saved ${fmtShort(d)} to 366-day local archive.`;
   });
+  byId("p3MonthlyBody").addEventListener("click", e => {
+    const tr=e.target.closest("[data-p3-date]"); if(!tr) return;
+    selectedDate=tr.dataset.p3Date; renderP3();
+  });
   byId("p3DailyBody").addEventListener("click", e => {
     const tr=e.target.closest("[data-p3-date]"); if(!tr) return;
     selectedDate=tr.dataset.p3Date; renderP3();
@@ -5350,7 +5569,7 @@ $("directoryNumberOptions").addEventListener("click",e=>{
     if(!Object.keys(ledger).length){byId("p3Feedback").textContent="No archived days yet. Submit a shift on Page 1 or enter a day first.";return;}
     const ym=picker.value||localIso().slice(0,7);
     triggerBlobDownload(buildLedgerWorkbookBlob(ledger,ym),`Daily_Monthly_Manpower_${ym}.xlsx`);
-    byId("p3Feedback").textContent=`✓ Downloaded Daily_Monthly_Manpower_${ym}.xlsx (3 sheets: Daily, Monthly, Shift & 12h).`;
+    byId("p3Feedback").textContent=`✓ Downloaded Daily_Monthly_Manpower_${ym}.xlsx (3 sheets: Daily, Last 7 Days, Shift & 12h).`;
   });
 
   byId("openPage3Btn").addEventListener("click", () => {
