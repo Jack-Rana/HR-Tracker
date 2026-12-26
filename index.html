@@ -930,6 +930,13 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
 .p3-leg-box{width:12px;height:12px;border-radius:3px;display:inline-block}
 .p3-bar-hit{cursor:pointer;transition:opacity .12s ease}
 .p3-bar-hit:hover{opacity:.82}
+.clear-opt-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;padding:11px 13px!important;border-radius:13px;border:1.5px solid #cbd5e1!important;background:#f8fafc!important;color:#13294b!important;cursor:pointer;box-shadow:0 3px 0 #dce4f0!important}
+.clear-opt-btn strong{font-size:13.5px;font-weight:900;display:flex;align-items:center;gap:6px}
+.clear-opt-btn span{font-size:11px;font-weight:600;color:#526780;line-height:1.3}
+.clear-opt-btn.opt-keep{background:linear-gradient(160deg,#f0fdf4,#ecfeff)!important;border-color:#86efac!important;box-shadow:0 3px 0 #bbf7d0!important}
+.clear-opt-btn.opt-mhe{background:linear-gradient(160deg,#eff6ff,#f0fdfa)!important;border-color:#93c5fd!important;box-shadow:0 3px 0 #bfdbfe!important}
+.clear-opt-btn.opt-danger{background:#fff5f5!important;border-color:#fca5a5!important;color:#991b1b!important;box-shadow:0 3px 0 #fecaca!important}
+.clear-opt-btn.opt-danger span{color:#b91c1c}
 .p3-sb-badges{display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:center}
 .p3-chip{padding:2px 6px;border-radius:999px;font-size:10.5px;font-weight:800;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
 .p3-chip.s8{background:#e0f2fe;color:#0369a1;border-color:#bae6fd}
@@ -1634,6 +1641,35 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
     </div>
     <div class="contact-footer">
       <button type="button" id="reportFormatCancel" class="contact-close">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="contact-modal" id="clearModeModal" role="dialog" aria-modal="true" aria-labelledby="clearModeTitle">
+  <div class="contact-box" style="width:min(100%,410px)">
+    <div class="contact-modal-head">
+      <div>
+        <h3 id="clearModeTitle">↻ Clear Form Options</h3>
+        <p class="modal-hint">Saved Plan &amp; submitted shifts stay safe.</p>
+      </div>
+      <button type="button" id="clearModeCloseX" class="contact-modal-x" aria-label="Close clear form options">×</button>
+    </div>
+    <div style="display:grid;gap:9px;margin:8px 0 4px">
+      <button type="button" id="clearOptAll" class="clear-opt-btn opt-danger">
+        <strong>🗑 1. Clear All</strong>
+        <span>Clears 8-Hr CL, 12-Hr CL, MHE &amp; remarks</span>
+      </button>
+      <button type="button" id="clearOptKeep12" class="clear-opt-btn opt-keep">
+        <strong>⏱ 2. Keep 12 Hrs &amp; Clear Other</strong>
+        <span>Keeps SA, ASC &amp; UHS (12h); clears 8-Hr CL, MHE &amp; remarks</span>
+      </button>
+      <button type="button" id="clearOptKeepMhe12" class="clear-opt-btn opt-mhe">
+        <strong>🚜 3. Keep MHE + 12 Hrs &amp; Clear 8h CL</strong>
+        <span>Keeps MHE + SA, ASC &amp; UHS (12h); clears only Krithik, GDS &amp; SRS</span>
+      </button>
+    </div>
+    <div class="contact-footer">
+      <button type="button" id="clearModeCancel" class="contact-close">Cancel</button>
     </div>
   </div>
 </div>
@@ -2886,24 +2922,73 @@ $("sendBtn").onclick=()=>{window.open("https://wa.me/?text="+encodeURIComponent(
 $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("output").value);$("feedback").textContent="Text copied."}catch(e){$("output").select();document.execCommand("copy");$("feedback").textContent="Report copied."}};
 $("saveBtn").onclick=()=>{const d=collect();let list=[];try{list=JSON.parse(localStorage.getItem("hrManpowerReports")||"[]")}catch(e){}list.unshift({savedAt:new Date().toISOString(),...d});try{localStorage.setItem("hrManpowerReports",JSON.stringify(list.slice(0,50)));$("feedback").textContent="Report saved on this device/browser."}catch(e){$("feedback").textContent="Could not save on this browser."}};
 $("downloadBtn").onclick=()=>{const blob=new Blob([$("output").value],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`Manpower_${fmtDate()||"Report"}_${$("shift").value.replace(" ","")}.txt`;a.click();URL.revokeObjectURL(a.href)};
-$("clearBtn").onclick=()=>{
+function closeClearModeModal(){
+  $("clearModeModal").classList.remove("open");
+}
+function openClearModeModal(){
+  $("clearModeModal").classList.add("open");
+}
+function executeClearForm(mode){
+  closeClearModeModal();
   const saved=savedPlanRead();
-  const msg=saved
-    ?"Clear entered Present counts and remarks? Your Saved Plan will stay filled (and saved submissions remain unchanged)."
-    :"Clear all entered manpower values and both remarks? Saved submissions will remain unchanged.";
-  if(!confirm(msg))return;
-  document.querySelectorAll('input[type="number"]').forEach(e=>{
-    if(saved && isPlanFieldId(e.id)) return;
-    e.value="";
-  });
-  if(saved) applySavedPlan(saved);
-  document.querySelectorAll('select[id^="m"]:not([id$="_slot"])').forEach(s=>{s.value=s.dataset.default||s.options[0].value;});
-  document.querySelectorAll("#shiftRemark,#quickRemark").forEach(e=>e.value="");
-  draftClear();refresh();
-  $("feedback").textContent=saved
-    ?"Present counts and remarks cleared. Saved Plan kept!"
-    :"Form values and remarks cleared. Previously submitted records are unchanged.";
-};
+  const cl12Ids=new Set();
+  contractors.forEach((n,i)=>{ if(CL_12H_NAMES.has(n)){ cl12Ids.add("c"+i); cl12Ids.add("cp"+i); } });
+  const isMheInput=id=>/^m\d+_|^mhePlanTotal$/.test(id);
+  const p1Nums=document.querySelectorAll('main input[type="number"]');
+  if(mode==="all"){
+    p1Nums.forEach(e=>{
+      if(saved && isPlanFieldId(e.id)) return;
+      e.value="";
+    });
+    if(saved) applySavedPlan(saved);
+    document.querySelectorAll('select[id^="m"]:not([id$="_slot"])').forEach(s=>{s.value=s.dataset.default||s.options[0].value;});
+    document.querySelectorAll("#shiftRemark,#quickRemark").forEach(e=>e.value="");
+    draftClear();refresh();
+    $("feedback").textContent=saved
+      ?"1. Cleared all Present counts and remarks. Saved Plan kept!"
+      :"1. All form values and remarks cleared. Saved submissions unchanged.";
+    return;
+  }
+  if(mode==="keep12h"){
+    p1Nums.forEach(e=>{
+      if(cl12Ids.has(e.id)) return;
+      if(saved && isPlanFieldId(e.id)) return;
+      e.value="";
+    });
+    if(saved){
+      Object.keys(saved.fields).forEach(id=>{
+        if(!cl12Ids.has(id) && isPlanFieldId(id) && $(id)) $(id).value=saved.fields[id];
+      });
+    }
+    document.querySelectorAll('select[id^="m"]:not([id$="_slot"])').forEach(s=>{s.value=s.dataset.default||s.options[0].value;});
+    document.querySelectorAll("#shiftRemark,#quickRemark").forEach(e=>e.value="");
+    draftSave();refresh();
+    $("feedback").textContent="2. Kept 12-Hr Shifts (SA, ASC, UHS) and cleared 8-Hr CL, MHE & remarks.";
+    return;
+  }
+  if(mode==="keepMhe12h"){
+    p1Nums.forEach(e=>{
+      if(cl12Ids.has(e.id) || isMheInput(e.id)) return;
+      if(saved && isPlanFieldId(e.id)) return;
+      e.value="";
+    });
+    if(saved){
+      Object.keys(saved.fields).forEach(id=>{
+        if(!cl12Ids.has(id) && !isMheInput(id) && isPlanFieldId(id) && $(id)) $(id).value=saved.fields[id];
+      });
+    }
+    document.querySelectorAll("#shiftRemark,#quickRemark").forEach(e=>e.value="");
+    draftSave();refresh();
+    $("feedback").textContent="3. Kept MHE + 12-Hr Shifts (SA, ASC, UHS) and cleared 8-Hr CL (Krithik, GDS, SRS).";
+  }
+}
+$("clearBtn").onclick=openClearModeModal;
+$("clearOptAll").onclick=()=>executeClearForm("all");
+$("clearOptKeep12").onclick=()=>executeClearForm("keep12h");
+$("clearOptKeepMhe12").onclick=()=>executeClearForm("keepMhe12h");
+$("clearModeCloseX").onclick=closeClearModeModal;
+$("clearModeCancel").onclick=closeClearModeModal;
+$("clearModeModal").addEventListener("click",e=>{if(e.target===$("clearModeModal"))closeClearModeModal();});
 
 /* ---------- Shift submissions and combined Excel ---------- */
 const SUBMISSION_KEY = "hrManpowerShiftSubmissions_v1";
@@ -4627,7 +4712,8 @@ $("reportFormatCancel").addEventListener("click",closeReportFormatModal);
 $("reportFormatModal").addEventListener("click",e=>{if(e.target===$("reportFormatModal"))closeReportFormatModal();});
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){
-    if($("visualizerModal").classList.contains("open")) closeVisualizerModal();
+    if($("clearModeModal").classList.contains("open")) closeClearModeModal();
+    else if($("visualizerModal").classList.contains("open")) closeVisualizerModal();
     else if($("reportFormatModal").classList.contains("open")) closeReportFormatModal();
   }
 });
