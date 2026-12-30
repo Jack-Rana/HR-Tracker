@@ -1012,6 +1012,51 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
   #mheGroups .act.act-po .pp.pp1,#srsExtraPhases .act.act-po .pp.pp1{width:64px;flex:0 0 64px}
   #mheGroups .act.act-po .pp.pp1 > input{height:30px;min-height:30px;font-size:13.5px}
 }
+.plan12h-box{margin-top:12px;padding:12px 13px;border-radius:16px;background:linear-gradient(155deg,rgba(238,242,255,.88),rgba(255,255,255,.78));border:1.5px solid rgba(99,102,241,.28);box-shadow:0 6px 16px rgba(49,46,129,.08),inset 0 1px 0 rgba(255,255,255,.95);transition:border-color .18s ease,box-shadow .18s ease}
+.plan12h-box.is-locked{background:linear-gradient(155deg,rgba(236,253,245,.85),rgba(248,250,252,.82));border-color:rgba(16,185,129,.35)}
+.plan12h-box.is-active-shift{box-shadow:0 0 0 2px rgba(79,70,229,.22),0 8px 18px rgba(49,46,129,.11),inset 0 1px 0 #fff}
+.plan12h-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.plan12h-title-wrap{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.plan12h-title{font-size:13.5px;font-weight:800;color:#1e293b}
+.plan12h-status{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid #cbd5e1;background:#f8fafc;color:#475569}
+.plan12h-status.is-locked{background:#dcfce7;color:#065f46;border-color:#86efac}
+.plan12h-status.is-editing{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+.plan12h-active-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd}
+.plan12h-active-pill[hidden]{display:none!important}
+.plan12h-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.plan12h-edit-btn{border:0;border-radius:10px;padding:7px 12px;min-height:34px;font:800 12px/1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:#fff;background:linear-gradient(180deg,#1aa16e 0%,#16845b 100%);box-shadow:0 3px 0 #0f5c3f,0 5px 12px rgba(22,132,91,.2)}
+.plan12h-edit-btn.is-locked-btn{background:linear-gradient(180deg,#2563eb 0%,#1d4ed8 100%);box-shadow:0 3px 0 #1e3a8a,0 5px 12px rgba(37,99,235,.22)}
+.plan12h-edit-btn:active{transform:translateY(1px)}
+.plan12h-clear-btn{border:1px solid #f1d38a;border-radius:10px;padding:7px 10px;min-height:34px;font:800 11.5px/1 inherit;cursor:pointer;background:#fff8e6;color:#b45309}
+.plan12h-clear-btn[hidden]{display:none!important}
+.plan12h-hint{margin:6px 0 9px;font-size:11.5px;color:#475569;line-height:1.35}
+.plan12h-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.plan12h-cell{display:flex;flex-direction:column;gap:4px;min-width:0}
+.plan12h-cell label{font-size:11.5px;font-weight:800;color:#1e293b;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plan12h-cell input{height:38px!important;min-height:38px!important;padding:5px 8px!important;text-align:center;font-size:15px!important;font-weight:800;border-radius:10px!important;border:1.5px solid #cbd5e1!important;background:#fff!important;color:#13294b}
+.plan12h-cell input:disabled{background:rgba(241,245,249,.92)!important;border-color:rgba(148,163,184,.5)!important;color:#0f172a!important;opacity:1;-webkit-text-fill-color:#0f172a;cursor:not-allowed}
+.plan12h-cell.is-total input{border-color:#a5b4fc!important;background:#f5f7ff!important}
+.plan12h-cell.is-total input:disabled{background:rgba(238,242,255,.85)!important;border-color:rgba(129,140,248,.4)!important}
+@media(max-width:600px){
+  .plan12h-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+}
+#plan12hBody[hidden],#overviewBody[hidden]{display:none!important}
+.plan12h-collapsed-summary{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe}
+.plan12h-collapsed-summary[hidden]{display:none!important}
+.group.is-mhe-locked{border-color:rgba(16,185,129,.42)!important;background:linear-gradient(155deg,rgba(236,253,245,.82),rgba(255,255,255,.78))!important}
+.mhe-head-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mhe-lock-badge{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:800;border:1px solid #cbd5e1;background:#f8fafc;color:#475569}
+.mhe-lock-badge.is-locked{background:#dcfce7;color:#065f46;border-color:#86efac}
+.mhe-lock-badge.is-editing{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+.mhe-lock-btn{border:0;border-radius:9px;padding:6px 10px;min-height:32px;font:800 11.5px/1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px;color:#fff;background:linear-gradient(180deg,#1aa16e 0%,#16845b 100%);box-shadow:0 2px 0 #0f5c3f}
+.mhe-lock-btn.is-locked-btn{background:linear-gradient(180deg,#2563eb 0%,#1d4ed8 100%);box-shadow:0 2px 0 #1e3a8a}
+.mhe-del-btn{border:1px solid #fecaca;border-radius:9px;padding:6px 9px;min-height:32px;font:800 11.5px/1 inherit;cursor:pointer;background:#fef2f2;color:#b91c1c}
+.mhe-del-btn[hidden]{display:none!important}
+#mheGroups input:disabled,#mheGroups select:disabled{background:rgba(241,245,249,.94)!important;border-color:rgba(148,163,184,.55)!important;color:#0f172a!important;opacity:1;-webkit-text-fill-color:#0f172a;cursor:not-allowed}
+.group.is-mhe-locked .vendor-edit-tag{display:none}
+.mhe-add-vendor-bar{margin-top:10px;display:flex;align-items:center;justify-content:center}
+.mhe-add-vendor-btn{width:100%;padding:10px 14px;border-radius:14px;border:1.5px dashed rgba(37,99,235,.45);background:linear-gradient(155deg,rgba(239,246,255,.85),rgba(255,255,255,.78));color:#1d4ed8;font:800 13px/1.2 inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s ease,border-color .15s ease,background .15s ease}
+.mhe-add-vendor-btn:hover{border-color:#2563eb;background:linear-gradient(155deg,rgba(219,234,254,.9),rgba(255,255,255,.92))}
 </style>
 </head>
 <body>
@@ -1062,6 +1107,31 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
 <div class="field"><label for="contractorPlanTotal">📋 Overall Contractor Plan Count</label><input id="contractorPlanTotal" type="number" min="0" inputmode="numeric" placeholder="Enter total plan"></div>
 <div class="field"><label>⚙️ Overall Contractor Actual</label><input id="contractorTotal" type="text" readonly value="0"></div>
 </div>
+<div class="plan12h-box" id="plan12hBox">
+  <div class="plan12h-head">
+    <div class="plan12h-title-wrap">
+      <span class="plan12h-title">🌙 12-Hr Shift Plan (7:00 PM – 7:00 AM)</span>
+      <span class="plan12h-status is-editing" id="plan12hLockBadge">✏️ Enter &amp; Save</span>
+      <span class="plan12h-collapsed-summary" id="plan12hCollapsedSummary" hidden></span>
+      <span class="plan12h-active-pill" id="plan12hActiveTag" hidden>● Active in Shift C 12h</span>
+    </div>
+    <div class="plan12h-actions">
+      <button type="button" class="plan12h-edit-btn" id="plan12hToggleBtn">💾 Save &amp; Lock</button>
+      <button type="button" class="plan12h-clear-btn" id="plan12hClearBtn" hidden>🗑 Clear</button>
+      <button type="button" class="chip-btn" id="plan12hCollapseBtn" aria-expanded="true" aria-controls="plan12hBody">▾ Hide</button>
+    </div>
+  </div>
+  <div id="plan12hBody">
+    <p class="plan12h-hint">Separate saved Plan for Shift C 12-Hr report (SA, ASC, UHS). Once saved &amp; locked, it stays unchanged across dates and Clear Form until you click Edit again.</p>
+    <div class="plan12h-grid">
+      <div class="plan12h-cell"><label for="plan12h_cp3">👷 SA Plan</label><input id="plan12h_cp3" type="number" min="0" inputmode="numeric" placeholder="Plan"></div>
+      <div class="plan12h-cell"><label for="plan12h_cp4">👷 ASC Plan</label><input id="plan12h_cp4" type="number" min="0" inputmode="numeric" placeholder="Plan"></div>
+      <div class="plan12h-cell"><label for="plan12h_cp5">👷 UHS Plan</label><input id="plan12h_cp5" type="number" min="0" inputmode="numeric" placeholder="Plan"></div>
+      <div class="plan12h-cell is-total"><label for="plan12h_total">📋 12h Total Plan</label><input id="plan12h_total" type="number" min="0" inputmode="numeric" placeholder="Auto"></div>
+    </div>
+    <p class="note" id="plan12hMsg" aria-live="polite" style="margin:6px 0 0;min-height:1em"></p>
+  </div>
+</div>
 </section>
 
 <section class="card">
@@ -1071,6 +1141,7 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
 </div>
 <p class="hint">Enter Present and Plan for each vehicle and activity. If Plan is left blank, Present is treated as the Plan.</p>
 <div id="mheGroups"></div>
+<div class="mhe-add-vendor-bar"><button type="button" id="addMheVendorBtn" class="mhe-add-vendor-btn">＋ Add MHE Vendor</button></div>
 <div class="row2" style="margin-top:12px">
 <div class="field"><label for="mhePlanTotal">📋 Overall MHE Plan Count</label><input id="mhePlanTotal" type="number" min="0" inputmode="numeric" placeholder="Enter total plan"></div>
 <div class="field"><label>⚙️ Overall MHE Actual</label><input id="mheActualTotal" type="text" readonly value="0"></div>
@@ -1080,7 +1151,7 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
 
 <section class="card" id="mheSummaryCard">
 <div class="sec-head"><div class="sec-title-wrap"><span class="sec-step" style="background:linear-gradient(145deg,#0f6b78,#0a4f59)">4</span><h2>📊 MHE Summary – Equipment Wise</h2></div></div>
-<p class="hint">Combined equipment totals across all MHE vendors (Watrana + Fonty + SRS + Gear + ASC).</p>
+<p class="hint">Combined equipment totals across all MHE vendors (Watrana, Fonty, SRS, Gear, ASC &amp; added vendors).</p>
 <div class="mhe-sum-grid" id="mheSummaryGrid"></div>
 <div class="mhe-sum-totbar">
   <span class="mhe-sum-tot-lbl">⚙️ Overall MHE Total</span>
@@ -1164,10 +1235,15 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
 </section>
 
 <section class="card" id="overviewSection">
-<div class="sec-head"><div class="sec-title-wrap"><span class="sec-step" style="background:linear-gradient(145deg,#16845b,#0e5e40)">8</span><h2>📊 Present vs Plan – Overview</h2></div></div>
+<div class="sec-head">
+  <div class="sec-title-wrap"><span class="sec-step" style="background:linear-gradient(145deg,#16845b,#0e5e40)">8</span><h2>📊 Present vs Plan – Overview</h2></div>
+  <button type="button" class="chip-btn" id="overviewToggleBtn" aria-expanded="true" aria-controls="overviewBody">▾ Hide</button>
+</div>
+<div id="overviewBody">
 <p class="hint">Combined CL + MHE summary at a glance. Blank Plan = Present counts as Plan.</p>
 <div class="legend"><span><i style="background:#10b981"></i>On Target (≥90%)</span><span><i style="background:#f59e0b"></i>Watch (75–89%)</span><span><i style="background:#f43f5e"></i>Short (&lt;75%)</span><span><i style="background:#0ea5e9"></i>Extra (&gt;100%)</span><span><i style="background:#172b4d;width:3px"></i>90%</span></div>
 <div id="chart"></div>
+</div>
 </section>
 <footer class="app-signature" id="appSignature" aria-label="Jack Rana, Asst. Manager, HR" title="Tap to replay AI Robot animation">
   <div class="robot-stage-top"><span>🤖 AI Assistant setting signature</span><span>Tap to replay</span></div>
@@ -1732,6 +1808,37 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
 
 <script>
 const $=id=>document.getElementById(id);
+const __memStorage={};
+function safeStorageGet(k){
+  try{const v=localStorage.getItem(k);if(v!=null)return v;}catch(_){}
+  try{const sv=sessionStorage.getItem(k);if(sv!=null)return sv;}catch(_){}
+  return Object.prototype.hasOwnProperty.call(__memStorage,k)?__memStorage[k]:null;
+}
+function safeStorageSet(k,val){
+  const str=String(val);
+  __memStorage[k]=str;
+  try{sessionStorage.setItem(k,str);}catch(_){}
+  try{
+    localStorage.setItem(k,str);
+    return {ok:true,mode:"local"};
+  }catch(err){
+    try{
+      const reps=JSON.parse(localStorage.getItem("hrManpowerReports")||"[]");
+      if(Array.isArray(reps)&&reps.length>8){
+        localStorage.setItem("hrManpowerReports",JSON.stringify(reps.slice(0,8)));
+        localStorage.setItem(k,str);
+        return {ok:true,mode:"local"};
+      }
+    }catch(_){}
+    try{if(sessionStorage.getItem(k)===str)return {ok:true,mode:"session"};}catch(_){}
+    return {ok:true,mode:"memory",error:err};
+  }
+}
+function safeStorageRemove(k){
+  delete __memStorage[k];
+  try{localStorage.removeItem(k);}catch(_){}
+  try{sessionStorage.removeItem(k);}catch(_){}
+}
 const contractors=["Krithik","GDS","SRS","SA","ASC","UHS"];
 const VENDOR_CONTACTS_KEY = "hrManpowerVendorContacts_v1";
 const VENDOR_CONTACTS_SEED_KEY = "hrManpowerVendorContactsSeed_v1";
@@ -1857,7 +1964,7 @@ function normalizeVendorList(list, prefix){
 }
 function loadVendorContactsStore(){
   let saved=null;
-  try{saved=JSON.parse(localStorage.getItem(VENDOR_CONTACTS_KEY)||"null")}catch(e){}
+  try{saved=JSON.parse(safeStorageGet(VENDOR_CONTACTS_KEY)||"null")}catch(e){}
   const store={contractor:{}, mhe:{}};
   const hasSaved=saved&&typeof saved==="object"&&!Array.isArray(saved);
   contractors.forEach(name=>{
@@ -1868,6 +1975,11 @@ function loadVendorContactsStore(){
     const raw=hasSaved&&saved.mhe&&Array.isArray(saved.mhe[name])?saved.mhe[name]:(defaultMheVendorContacts[name]||[]);
     store.mhe[name]=normalizeVendorList(raw,"m-"+name);
   });
+  if(hasSaved&&saved.mhe&&typeof saved.mhe==="object"){
+    Object.keys(saved.mhe).forEach(k=>{
+      if(!store.mhe[k]&&Array.isArray(saved.mhe[k])) store.mhe[k]=normalizeVendorList(saved.mhe[k],"m-"+k);
+    });
+  }
   if(!hasSaved){
     try{localStorage.setItem(VENDOR_CONTACTS_KEY, JSON.stringify(store))}catch(e){}
   }
@@ -1916,30 +2028,124 @@ let vendorContactsStore=loadVendorContactsStore();
 let vendorContacts=vendorContactsStore.contractor;
 let mheVendorContacts=vendorContactsStore.mhe;
 function saveVendorContactsStore(){
-  try{
-    localStorage.setItem(VENDOR_CONTACTS_KEY, JSON.stringify({contractor:vendorContacts, mhe:mheVendorContacts}));
-    if(typeof window.__refreshWalleAssistant==="function") window.__refreshWalleAssistant();
-    return true;
-  }catch(e){
-    if(typeof window.__refreshWalleAssistant==="function") window.__refreshWalleAssistant();
-    return false;
-  }
+  const res=safeStorageSet(VENDOR_CONTACTS_KEY, JSON.stringify({contractor:vendorContacts, mhe:mheVendorContacts}));
+  if(typeof window.__refreshWalleAssistant==="function") window.__refreshWalleAssistant();
+  return res.mode==="local";
 }
 
 const PHASES=["Phase I","Phase II","Phase III","Phase IV","Phase V"];
-const groups=[
+const BASE_MHE_GROUPS=[
  {name:"Watrana",vehicles:[{name:"RT",activities:[{name:"Dispatch",presentOnly:true},{name:"Putaway",presentOnly:true},{name:"Inventory",presentOnly:true}]},{name:"FLT",activities:[{name:"Receipt",presentOnly:true},{name:"Unloading",presentOnly:true}]},{name:"Wat-Clamp",activities:[]}]},
  {name:"SRS",editableVendor:true,vehicles:[{name:"RT",activities:[{phase:true,defaultPhase:"Phase IV",presentOnly:true},{name:"Inventory",presentOnly:true}]}]},
  {name:"Fonty",vehicles:[{name:"RT",activities:[{name:"Putaway",presentOnly:true}]},{name:"FLT",activities:[{name:"Receipt",presentOnly:true}]},{name:"LRT",activities:[]},{name:"TBR",activities:[]}]},
  {name:"Gear",vehicles:[{name:"Clamp",activities:[]}]},
- {name:"ASC",vehicles:[{name:"RT",activities:[]}]}
+ {name:"ASC",editableVendor:true,lockable:true,vehicles:[{name:"RT",activities:[]},{name:"FLT",activities:[]},{name:"Clamp",activities:[]}]}
 ];
-const MHE_DISPLAY_ORDER=[0,2,1,3,4]; // Card display order: Watrana, Fonty, SRS, Gear, ASC (preserves m0..m4 IDs)
 const CUSTOM_MHE_VENDORS_KEY="hrManpowerVendorNames_v1";
-function readCustomMheVendors(){try{const v=JSON.parse(localStorage.getItem(CUSTOM_MHE_VENDORS_KEY)||"{}");return v&&typeof v==="object"?v:{}}catch(e){return {}}}
-function saveCustomMheVendor(gi,name){try{const map=readCustomMheVendors(),id=`mheGrpName_${gi}`,clean=String(name||"").trim();if(clean&&groups[gi]&&clean!==groups[gi].name)map[id]=clean;else delete map[id];localStorage.setItem(CUSTOM_MHE_VENDORS_KEY,JSON.stringify(map));}catch(e){}}
-function mheGroupLabel(gi,fields){const g=groups[gi];if(!g)return "";const id=`mheGrpName_${gi}`;if(fields&&typeof fields[id]==="string"&&fields[id].trim())return fields[id].trim();const el=$(id);if(el&&el.value.trim())return el.value.trim();const saved=readCustomMheVendors();if(g.editableVendor&&typeof saved[id]==="string"&&saved[id].trim())return saved[id].trim();return g.name}
+const ASC_MHE_LOCK_KEY="hrManpowerAscMheSaved_v1";
+const CUSTOM_MHE_LIST_KEY="hrManpowerCustomMheList_v1";
+let groups=[];
+let MHE_DISPLAY_ORDER=[0,2,1,3,4];
+function readCustomMheVendors(){try{const v=JSON.parse(safeStorageGet(CUSTOM_MHE_VENDORS_KEY)||"{}");return v&&typeof v==="object"?v:{}}catch(e){return {}}}
+function saveCustomMheVendor(gi,name){
+  const clean=String(name||"").trim();
+  const map=readCustomMheVendors(),id=`mheGrpName_${gi}`;
+  if(clean&&groups[gi]&&clean!==groups[gi].name)map[id]=clean;else delete map[id];
+  safeStorageSet(CUSTOM_MHE_VENDORS_KEY,JSON.stringify(map));
+  if(gi===4){
+    const ascSaved=readAscMheSaved();
+    if(ascSaved&&!ascSaved.locked){
+      ascSaved.vendorName=clean||"ASC";
+      safeStorageSet(ASC_MHE_LOCK_KEY,JSON.stringify(ascSaved));
+    }
+  }else if(gi>=5){
+    const list=readCustomMheList(),item=list.find(x=>Number(x.idx)===gi);
+    if(item){item.name=clean||`Vendor ${gi-3}`;writeCustomMheList(list);}
+  }
+}
+function readAscMheSaved(){try{const v=JSON.parse(safeStorageGet(ASC_MHE_LOCK_KEY)||"null");return v&&typeof v==="object"&&!Array.isArray(v)?v:null;}catch(e){return null;}}
+function readCustomMheList(){
+  try{
+    const a=JSON.parse(safeStorageGet(CUSTOM_MHE_LIST_KEY)||"[]");
+    return Array.isArray(a)?a.filter(x=>x&&Number(x.idx)>=5):[];
+  }catch(e){return [];}
+}
+function writeCustomMheList(list){safeStorageSet(CUSTOM_MHE_LIST_KEY,JSON.stringify(list||[]));}
+function syncMheGroupsRegistry(){
+  const nextGroups=BASE_MHE_GROUPS.map(g=>({
+    name:g.name,editableVendor:!!g.editableVendor,lockable:!!g.lockable,
+    vehicles:g.vehicles.map(v=>({name:v.name,activities:Array.isArray(v.activities)?v.activities.slice():[]}))
+  }));
+  const customList=readCustomMheList().slice().sort((a,b)=>Number(a.idx)-Number(b.idx));
+  const extraOrder=[];
+  customList.forEach(item=>{
+    const gi=Number(item.idx);
+    const vList=Array.isArray(item.vehicles)&&item.vehicles.length?item.vehicles:[{name:"RT",plan:"",slot:"RT"},{name:"FLT",plan:"",slot:"FLT"},{name:"Clamp",plan:"",slot:"Clamp"}];
+    nextGroups[gi]={
+      name:String(item.name||"").trim()||`Vendor ${gi-3}`,
+      contactKey:`custom_mhe_${gi}`,
+      customIdx:gi,
+      editableVendor:true,
+      lockable:true,
+      vehicles:vList.map(v=>({name:String(v&&v.name||"RT"),activities:[]}))
+    };
+    extraOrder.push(gi);
+  });
+  groups=nextGroups;
+  MHE_DISPLAY_ORDER=[0,2,1,3,4,...extraOrder];
+}
+syncMheGroupsRegistry();
+function getMheLockedConfig(gi){
+  if(gi===4) return readAscMheSaved();
+  if(gi>=5) return readCustomMheList().find(x=>Number(x.idx)===gi)||null;
+  return null;
+}
+function isMheCardLocked(gi){
+  const cfg=getMheLockedConfig(gi);
+  return !!(cfg&&cfg.locked===true);
+}
+function mheGroupLabel(gi,fields){const g=groups[gi];if(!g)return "";const id=`mheGrpName_${gi}`;if(fields&&typeof fields[id]==="string"&&fields[id].trim())return fields[id].trim();const el=$(id);if(el&&el.value.trim())return el.value.trim();if(gi>=5)return g.name;const ascSaved=gi===4?readAscMheSaved():null;if(ascSaved&&typeof ascSaved.vendorName==="string"&&ascSaved.vendorName.trim())return ascSaved.vendorName.trim();const saved=readCustomMheVendors();if(g.editableVendor&&typeof saved[id]==="string"&&saved[id].trim())return saved[id].trim();return g.name}
 function mheGroupLabelFromRecords(records,gi,shiftList=["Shift A","Shift B","Shift C"]){let lbl=mheGroupLabel(gi);for(const sh of shiftList){const rec=records[sh];if(rec&&rec.fields&&typeof rec.fields[`mheGrpName_${gi}`]==="string"&&rec.fields[`mheGrpName_${gi}`].trim())lbl=rec.fields[`mheGrpName_${gi}`].trim();}return lbl}
+function buildExportMheSpec(records,shiftList=["Shift A","Shift B","Shift C"]){
+  const spec=[
+    {vendor:"Watrana",vehicles:[["RT","m0_0"],["FLT","m0_1"],["Wat-Clamp","m0_2"]]},
+    {vendor:"Fonty",vehicles:[["RT","m2_0"],["DDRT",null],["FLT","m2_1"],["LRT","m2_2"],["TBR","m2_3"]]},
+    {vendor:mheGroupLabelFromRecords(records,1,shiftList),vehicles:[["RT","m1_0"]]},
+    {vendor:"Gear India",vehicles:[["Clamp","m3_0"]]},
+    {vendor:mheGroupLabelFromRecords(records,4,shiftList),vehicles:[["RT","m4_0"],["FLT","m4_1"],["Clamp","m4_2"]]}
+  ];
+  const extraGis=new Set();
+  readCustomMheList().forEach(x=>{if(Number(x.idx)>=5)extraGis.add(Number(x.idx));});
+  shiftList.forEach(sh=>{
+    const rec=records&&records[sh],f=rec&&rec.fields;if(!f)return;
+    Object.keys(f).forEach(k=>{const m=k.match(/^m(\d+)_\d+_(?:p|l|name)$/);if(m&&Number(m[1])>=5)extraGis.add(Number(m[1]));});
+  });
+  [...extraGis].sort((a,b)=>a-b).forEach(gi=>{
+    const g=groups[gi];
+    const lbl=mheGroupLabelFromRecords(records,gi,shiftList)||(g&&g.name)||`Vendor ${gi-3}`;
+    const vCount=(g&&Array.isArray(g.vehicles)&&g.vehicles.length)?g.vehicles.length:3;
+    const vehicles=[];
+    for(let vi=0;vi<vCount;vi++){
+      const defName=(g&&g.vehicles&&g.vehicles[vi]&&g.vehicles[vi].name)||["RT","FLT","Clamp"][vi]||`V${vi+1}`;
+      vehicles.push([defName,`m${gi}_${vi}`]);
+    }
+    spec.push({vendor:lbl,vehicles});
+  });
+  return spec;
+}
+function collectMheIdsFromFields(f){
+  const ids=new Set(["m0_0","m0_1","m0_2","m1_0","m2_0","m2_1","m2_2","m2_3","m3_0","m4_0","m4_1","m4_2"]);
+  groups.forEach((g,gi)=>{if(g&&gi>=5&&Array.isArray(g.vehicles))g.vehicles.forEach((_,vi)=>ids.add(`m${gi}_${vi}`));});
+  if(f&&typeof f==="object"){
+    Object.keys(f).forEach(k=>{const m=k.match(/^(m\d+_\d+)_(?:p|l)$/);if(m)ids.add(m[1]);});
+  }
+  return [...ids];
+}
+function collectMheIdsFromRecords(records,shiftList=["Shift A","Shift B","Shift C"]){
+  const merged={};
+  shiftList.forEach(sh=>{const f=records&&records[sh]&&records[sh].fields;if(f)Object.assign(merged,f);});
+  return collectMheIdsFromFields(merged);
+}
 const SRS_EXTRA_PHASES_KEY="hrManpowerSrsExtraPhases_v1";
 function readSrsExtraPhases(){try{const a=JSON.parse(localStorage.getItem(SRS_EXTRA_PHASES_KEY)||"[]");return Array.isArray(a)?a.filter(x=>x&&Number(x.idx)>=2):[]}catch(e){return []}}
 function writeSrsExtraPhases(list){try{localStorage.setItem(SRS_EXTRA_PHASES_KEY,JSON.stringify(list));}catch(e){}}
@@ -1986,7 +2192,7 @@ function inp(id,ph){return `<input id="${id}" type="number" min="0" step="1" inp
 function vendorContactIconHtml(cnt){
  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4" fill="#d1fae5" stroke="#0f7653"/><circle cx="12" cy="9.5" r="2.6" fill="#0f7653" stroke="none"/><path d="M8.2 16.5c.8-1.9 2.2-2.7 3.8-2.7s3 .8 3.8 2.7" stroke="#0f7653" stroke-width="2"/><path d="M2.5 7.5h2M2.5 12h2M2.5 16.5h2" stroke="#0f7653" stroke-width="2"/></svg>${cnt>0?`<span class="call-icon-cnt">${cnt}</span>`:""}`;
 }
-function build(){
+function buildContractors(){
  const contractorMeta={
   "Krithik":{hours:"8 hours"},
   "GDS":{hours:"8 hours"},
@@ -1994,22 +2200,205 @@ function build(){
   "SA":{full:"Sandhiya Associate",hours:"12 hours"},
   "ASC":{full:"Aarambh",hours:"12 hours"},
   "UHS":{hours:"12 hours"}
-};
+ };
  $("contractors").innerHTML=contractors.map((n,i)=>{const cnt=(vendorContacts[n]||[]).length,meta=contractorMeta[n]||{};return `<div class="contractor"><div class="contractor-head"><label for="c${i}"><span class="contractor-name">👷 ${n}</span>${meta.full?`<span class="contractor-fullname">${meta.full}</span>`:""}<span class="contractor-hours">(${meta.hours||""})</span></label><button class="call-icon" type="button" data-vendor-btn="${vcEsc(n)}" data-vendor-mhe="0" aria-label="Contacts for ${vcEsc(n)}" title="${cnt?`Contacts (${cnt})`:"Add contacts"}" onclick="openVendorContacts('${n}')">${vendorContactIconHtml(cnt)}</button></div><div class="pp lbl"><span>Present</span><span>Plan</span></div><div class="pp">${inp("c"+i,"Present")}${inp("cp"+i,"Plan")}</div></div>`}).join("");
- $("mheGroups").innerHTML=MHE_DISPLAY_ORDER.map(gi=>{const g=groups[gi],dispVendor=mheGroupLabel(gi),cnt=(mheVendorContacts[g.name]||[]).length;const titleHtml=g.editableVendor?`<div class="vendor-edit-wrap"><input class="vendor-edit-input" id="mheGrpName_${gi}" type="text" value="${vcEsc(dispVendor)}" placeholder="${vcEsc(g.name)}" aria-label="Editable MHE vendor name"><span class="vendor-edit-tag">✏️ Edit</span></div>`:vcEsc(dispVendor);return `<div class="group${g.editableVendor?" is-editable-vendor":""}"><div class="group-head"><div class="group-title">🏢 ${titleHtml}</div><button class="call-icon" type="button" data-vendor-btn="${vcEsc(g.name)}" data-vendor-mhe="1" aria-label="Contacts for ${vcEsc(dispVendor)}" title="${cnt?`Contacts (${cnt})`:"Add contacts"}" onclick="openVendorContacts('${g.name}',true)">${vendorContactIconHtml(cnt)}</button></div>${g.editableVendor?`<p class="hint" style="margin:-4px 0 9px;color:#1e40af;font-weight:600">Editable vendor name — rename anytime (saved across Clear Form &amp; updates all reports).</p>`:""}<div class="vgrid">${g.vehicles.map((v,vi)=>{
+}
+function applyMheCardLockUi(gi){
+ const g=groups[gi];
+ if(!g||!g.lockable)return;
+ const card=$(`mheCard_${gi}`), badge=$(`mheLockBadge_${gi}`), btn=$(`mheLockBtn_${gi}`), del=$(`mheDelBtn_${gi}`), hint=$(`mheLockHint_${gi}`);
+ const locked=isMheCardLocked(gi);
+ const grpInp=$(`mheGrpName_${gi}`);
+ if(grpInp)grpInp.disabled=locked;
+ g.vehicles.forEach((_,vi)=>{
   const b=`m${gi}_${vi}`;
-  const acts=v.activities.map((a,ai)=>{
-   const isObj=a&&typeof a==="object";
-   const label=isObj?a.name:a;
-   const presOnly=isObj&&a.presentOnly;
-   const nm=isObj&&a.phase?`${ic("Phase")}<select id="${b}_a${ai}_n" aria-label="Phase" data-default="${vcEsc(a.defaultPhase||"")}">${PHASES.map(p=>`<option${p===a.defaultPhase?" selected":""}>${p}</option>`).join("")}</select>`:`${ic(label)}<span>${label}</span>`;
-   const inputs=presOnly?inp(`${b}_a${ai}_p`,"Present"):`${inp(`${b}_a${ai}_p`,"Present")}${inp(`${b}_a${ai}_l`,"Plan")}`;
-   return `<div class="act${presOnly?" act-po":""}"><div class="an">${nm}</div><div class="pp${presOnly?" pp1":""}">${inputs}</div></div>`}).join("");
-  const extraSrsHtml=b==="m1_0"?`<div id="srsExtraPhases"></div><div class="srs-phase-add-row"><button type="button" id="srsAddPhaseBtn" class="chip-btn" onclick="appendSrsExtraPhase()">＋ Add Phase</button></div>`:"";
-  const spanCls=(g.vehicles.length===1||(g.vehicles.length%2===1&&vi===g.vehicles.length-1))?" mhe-full-span":"";
-  return `<div class="vehicle${spanCls}"><div class="nm">${ic(v.name)}<input class="vehicle-name-input" id="${b}_name" type="text" value="${v.name}" aria-label="${dispVendor} vehicle name"></div><div class="mhe-slot-row" id="${b}_slotWrap" hidden><span>Sum in:</span><select id="${b}_slot" class="mhe-slot-select" aria-label="${dispVendor} ${v.name} summary group"><option value="RT">RT</option><option value="FLT">FLT</option><option value="Clamp">Clamp</option><option value="__SELF__">Separate</option></select></div><div class="pp lbl"><span>Present</span><span>Plan</span></div><div class="pp">${inp(b+"_p","Present")}${inp(b+"_l","Plan")}</div>${acts?`<div class="activity-list"><div class="activity-title">Activity breakdown</div>${acts}${extraSrsHtml}</div>`:""}</div>`;
- }).join("")}</div><div class="mhe-vendor-total" id="mheGroupTot_${gi}"><span class="mvt-lbl" id="mheGrpLbl_${gi}">📊 ${vcEsc(dispVendor)} Total</span><div class="mvt-nums"><span class="mvt-pill pres">Present: <b id="mheGrpPres_${gi}">0</b></span><span class="mvt-pill plan">Plan: <b id="mheGrpPlan_${gi}">0</b></span></div></div></div>`}).join("");
+  const nm=$(b+"_name"), sl=$(b+"_slot"), pl=$(b+"_l");
+  if(nm)nm.disabled=locked;
+  if(sl)sl.disabled=locked;
+  if(pl)pl.disabled=locked;
+ });
+ if(card)card.classList.toggle("is-mhe-locked",locked);
+ if(badge){badge.className=`mhe-lock-badge ${locked?"is-locked":"is-editing"}`;badge.textContent=locked?"🔒 Locked":"✏️ Editing";}
+ if(btn){btn.className=`mhe-lock-btn ${locked?"is-locked-btn":""}`;btn.textContent=locked?"✏️ Edit":"💾 Save & Lock";}
+ if(del)del.hidden=locked;
+ if(hint)hint.textContent=locked
+  ?"Saved & locked — Vendor Name, Vehicles & Plans stay fixed across Clear Form until you click Edit."
+  :"Editable vendor card — edit name/vehicles/Plans, then tap Save & Lock so Clear Form will not erase them.";
+}
+function applyLockedMheCardValues(gi,keepPresent=true){
+ const g=groups[gi], cfg=getMheLockedConfig(gi);
+ if(!g||!g.lockable||!cfg)return;
+ const grpInp=$(`mheGrpName_${gi}`);
+ if(grpInp){
+  const vn=gi===4?(cfg.vendorName||""):(cfg.name||"");
+  if(vn)grpInp.value=vn;
+ }
+ if(gi===4&&cfg.vehicles&&typeof cfg.vehicles==="object"&&!Array.isArray(cfg.vehicles)){
+  g.vehicles.forEach((_,vi)=>{
+   const b=`m4_${vi}`, vd=cfg.vehicles[b];if(!vd)return;
+   if(typeof vd.name==="string"&&vd.name.trim()&&$(b+"_name"))$(b+"_name").value=vd.name;
+   if(typeof vd.slot==="string"&&$(b+"_slot"))$(b+"_slot").value=vd.slot;
+   if(typeof vd.plan==="string"&&$(b+"_l"))$(b+"_l").value=vd.plan;
+   if(!keepPresent&&$(b+"_p"))$(b+"_p").value="";
+  });
+ }else if(gi>=5&&Array.isArray(cfg.vehicles)){
+  g.vehicles.forEach((_,vi)=>{
+   const b=`m${gi}_${vi}`, vd=cfg.vehicles[vi];if(!vd)return;
+   if(typeof vd.name==="string"&&vd.name.trim()&&$(b+"_name"))$(b+"_name").value=vd.name;
+   if(typeof vd.slot==="string"&&$(b+"_slot"))$(b+"_slot").value=vd.slot;
+   if(typeof vd.plan==="string"&&$(b+"_l"))$(b+"_l").value=vd.plan;
+   if(!keepPresent&&$(b+"_p"))$(b+"_p").value="";
+  });
+ }
+ applyMheCardLockUi(gi);
+}
+function applyAllLockedMheCards(keepPresent=true){
+ MHE_DISPLAY_ORDER.forEach(gi=>{
+  const g=groups[gi];
+  if(!g||!g.lockable)return;
+  if(isMheCardLocked(gi)) applyLockedMheCardValues(gi,keepPresent);
+  else applyMheCardLockUi(gi);
+ });
+}
+function toggleMheCardLock(gi){
+ const g=groups[gi];if(!g||!g.lockable)return;
+ const currentlyLocked=isMheCardLocked(gi);
+ const grpEl=$(`mheGrpName_${gi}`);
+ const vendorName=(grpEl&&grpEl.value.trim())||g.name;
+ const readVehArr=()=>g.vehicles.map((v,vi)=>{
+  const b=`m${gi}_${vi}`;
+  return {
+   name:($(b+"_name")&&$(b+"_name").value.trim())||v.name,
+   plan:$(b+"_l")?$(b+"_l").value.trim():"",
+   slot:$(b+"_slot")?$(b+"_slot").value:"RT"
+  };
+ });
+ if(gi===4){
+  const prev=readAscMheSaved()||{};
+  if(currentlyLocked){
+   safeStorageSet(ASC_MHE_LOCK_KEY,JSON.stringify({...prev,locked:false,vendorName,savedAt:prev.savedAt||new Date().toISOString()}));
+   applyMheCardLockUi(4);
+   if(grpEl){grpEl.focus();if(grpEl.select)grpEl.select();}
+   return;
+  }
+  const vMap={};
+  readVehArr().forEach((vd,vi)=>{vMap[`m4_${vi}`]=vd;});
+  saveCustomMheVendor(4,vendorName);
+  const res=safeStorageSet(ASC_MHE_LOCK_KEY,JSON.stringify({savedAt:new Date().toISOString(),locked:true,vendorName,vehicles:vMap}));
+  applyLockedMheCardValues(4,true);
+  refresh();
+  const h4=$("mheLockHint_4");
+  if(h4&&res.mode!=="local")h4.textContent="Locked for this session (browser blocked persistent storage).";
+  return;
+ }
+ if(gi>=5){
+  const list=readCustomMheList();
+  const idxPos=list.findIndex(x=>Number(x.idx)===gi);
+  if(idxPos<0)return;
+  if(currentlyLocked){
+   list[idxPos].locked=false;
+   writeCustomMheList(list);
+   applyMheCardLockUi(gi);
+   if(grpEl){grpEl.focus();if(grpEl.select)grpEl.select();}
+   return;
+  }
+  const vArr=readVehArr();
+  list[idxPos]={idx:gi,name:vendorName,locked:true,vehicles:vArr,savedAt:new Date().toISOString()};
+  writeCustomMheList(list);
+  syncMheGroupsRegistry();
+  applyLockedMheCardValues(gi,true);
+  refresh();
+ }
+}
+function snapshotMheDom(){
+ const snap={fields:{},extraSrs:[]};
+ const box=$("mheGroups");if(!box)return snap;
+ box.querySelectorAll("input,select").forEach(el=>{if(el.id)snap.fields[el.id]=el.value;});
+ document.querySelectorAll("#srsExtraPhases .act[data-srs-extra-idx]").forEach(row=>{
+  const idx=Number(row.dataset.srsExtraIdx),sel=row.querySelector("select"),numEl=row.querySelector('input[type="number"]');
+  snap.extraSrs.push({idx,phase:sel?sel.value:"Phase I",val:numEl?numEl.value:""});
+ });
+ return snap;
+}
+function restoreMheDom(snap){
+ if(!snap)return;
+ if(Array.isArray(snap.extraSrs)){
+  snap.extraSrs.forEach(x=>{
+   if(!$(`m1_0_a${x.idx}_n`))appendSrsExtraPhase(x.phase,x.idx,true);
+   const nEl=$(`m1_0_a${x.idx}_p`);if(nEl)nEl.value=x.val;
+  });
+ }
+ Object.keys(snap.fields||{}).forEach(id=>{
+  const el=$(id);if(el)el.value=snap.fields[id];
+ });
+}
+function addCustomMheVendor(){
+ const snap=snapshotMheDom();
+ const list=readCustomMheList();
+ const used=new Set(list.map(x=>Number(x.idx)));
+ let nextIdx=5;while(used.has(nextIdx))nextIdx++;
+ const newEntry={
+  idx:nextIdx,
+  name:`MHE Vendor ${list.length+1}`,
+  locked:false,
+  vehicles:[{name:"RT",plan:"",slot:"RT"},{name:"FLT",plan:"",slot:"FLT"},{name:"Clamp",plan:"",slot:"Clamp"}]
+ };
+ list.push(newEntry);
+ writeCustomMheList(list);
+ syncMheGroupsRegistry();
+ buildMheGroups();
+ restoreMheDom(snap);
+ applyAllLockedMheCards(true);
+ updateVendorContactButtons();
+ refresh();
+ const grpEl=$(`mheGrpName_${nextIdx}`);
+ if(grpEl){grpEl.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>{grpEl.focus();if(grpEl.select)grpEl.select();},60);}
+}
+function removeCustomMheVendor(gi){
+ if(gi<5)return;
+ const lbl=mheGroupLabel(gi);
+ if(!confirm(`Remove MHE vendor "${lbl}"?`))return;
+ const snap=snapshotMheDom();
+ const list=readCustomMheList().filter(x=>Number(x.idx)!==gi);
+ writeCustomMheList(list);
+ syncMheGroupsRegistry();
+ buildMheGroups();
+ restoreMheDom(snap);
+ applyAllLockedMheCards(true);
+ updateVendorContactButtons();
+ refresh();
+ if(typeof draftSave==="function")draftSave();
+}
+function buildMheGroups(){
+ $("mheGroups").innerHTML=MHE_DISPLAY_ORDER.map(gi=>{
+  const g=groups[gi];if(!g)return "";
+  const dispVendor=mheGroupLabel(gi), contactKey=g.contactKey||g.name, cnt=(mheVendorContacts[contactKey]||[]).length;
+  const locked=g.lockable&&isMheCardLocked(gi);
+  const titleHtml=g.editableVendor?`<div class="vendor-edit-wrap"><input class="vendor-edit-input" id="mheGrpName_${gi}" type="text" value="${vcEsc(dispVendor)}" placeholder="${vcEsc(g.name)}" aria-label="Editable MHE vendor name"><span class="vendor-edit-tag">✏️ Edit</span></div>`:vcEsc(dispVendor);
+  const lockControls=g.lockable?`<span class="mhe-lock-badge ${locked?"is-locked":"is-editing"}" id="mheLockBadge_${gi}">${locked?"🔒 Locked":"✏️ Editing"}</span><button type="button" class="mhe-lock-btn${locked?" is-locked-btn":""}" id="mheLockBtn_${gi}" data-mhe-lock="${gi}">${locked?"✏️ Edit":"💾 Save & Lock"}</button>${gi>=5?`<button type="button" class="mhe-del-btn" id="mheDelBtn_${gi}" data-mhe-del="${gi}"${locked?" hidden":""} title="Remove vendor">🗑 Remove</button>`:""}`:"";
+  const subHint=g.lockable
+   ?`<p class="hint" id="mheLockHint_${gi}" style="margin:-4px 0 9px;color:#0f5132;font-weight:600">${locked?"Saved & locked — Vendor Name, Vehicles & Plans stay fixed across Clear Form until you click Edit.":"Editable vendor card — edit name/vehicles/Plans, then tap Save & Lock so Clear Form will not erase them."}</p>`
+   :(g.editableVendor?`<p class="hint" style="margin:-4px 0 9px;color:#1e40af;font-weight:600">Editable vendor name — rename anytime (saved across Clear Form &amp; updates all reports).</p>`:"");
+  return `<div class="group${g.editableVendor?" is-editable-vendor":""}${locked?" is-mhe-locked":""}" id="mheCard_${gi}"><div class="group-head"><div class="group-title">🏢 ${titleHtml}</div><div class="mhe-head-right">${lockControls}<button class="call-icon" type="button" data-vendor-btn="${vcEsc(contactKey)}" data-vendor-mhe="1" aria-label="Contacts for ${vcEsc(dispVendor)}" title="${cnt?`Contacts (${cnt})`:"Add contacts"}" onclick="openVendorContacts('${vcEsc(contactKey)}',true)">${vendorContactIconHtml(cnt)}</button></div></div>${subHint}<div class="vgrid">${g.vehicles.map((v,vi)=>{
+   const b=`m${gi}_${vi}`;
+   const acts=v.activities.map((a,ai)=>{
+    const isObj=a&&typeof a==="object";
+    const label=isObj?a.name:a;
+    const presOnly=isObj&&a.presentOnly;
+    const nm=isObj&&a.phase?`${ic("Phase")}<select id="${b}_a${ai}_n" aria-label="Phase" data-default="${vcEsc(a.defaultPhase||"")}">${PHASES.map(p=>`<option${p===a.defaultPhase?" selected":""}>${p}</option>`).join("")}</select>`:`${ic(label)}<span>${label}</span>`;
+    const inputs=presOnly?inp(`${b}_a${ai}_p`,"Present"):`${inp(`${b}_a${ai}_p`,"Present")}${inp(`${b}_a${ai}_l`,"Plan")}`;
+    return `<div class="act${presOnly?" act-po":""}"><div class="an">${nm}</div><div class="pp${presOnly?" pp1":""}">${inputs}</div></div>`}).join("");
+   const extraSrsHtml=b==="m1_0"?`<div id="srsExtraPhases"></div><div class="srs-phase-add-row"><button type="button" id="srsAddPhaseBtn" class="chip-btn" onclick="appendSrsExtraPhase()">＋ Add Phase</button></div>`:"";
+   const spanCls=(g.vehicles.length===1||(g.vehicles.length%2===1&&vi===g.vehicles.length-1))?" mhe-full-span":"";
+   return `<div class="vehicle${spanCls}"><div class="nm">${ic(v.name)}<input class="vehicle-name-input" id="${b}_name" type="text" value="${vcEsc(v.name)}" aria-label="${vcEsc(dispVendor)} vehicle name"></div><div class="mhe-slot-row" id="${b}_slotWrap" hidden><span>Sum in:</span><select id="${b}_slot" class="mhe-slot-select" aria-label="${vcEsc(dispVendor)} ${vcEsc(v.name)} summary group"><option value="RT">RT</option><option value="FLT">FLT</option><option value="Clamp">Clamp</option><option value="__SELF__">Separate</option></select></div><div class="pp lbl"><span>Present</span><span>Plan</span></div><div class="pp">${inp(b+"_p","Present")}${inp(b+"_l","Plan")}</div>${acts?`<div class="activity-list"><div class="activity-title">Activity breakdown</div>${acts}${extraSrsHtml}</div>`:""}</div>`;
+  }).join("")}</div><div class="mhe-vendor-total" id="mheGroupTot_${gi}"><span class="mvt-lbl" id="mheGrpLbl_${gi}">📊 ${vcEsc(dispVendor)} Total</span><div class="mvt-nums"><span class="mvt-pill pres">Present: <b id="mheGrpPres_${gi}">0</b></span><span class="mvt-pill plan">Plan: <b id="mheGrpPlan_${gi}">0</b></span></div></div></div>`;
+ }).join("");
  readSrsExtraPhases().forEach(x=>appendSrsExtraPhase(x.phase,x.idx,true));
+ applyAllLockedMheCards(true);
+}
+function build(){
+ buildContractors();
+ buildMheGroups();
 }
 
 let activeVendorModal={vendor:null, isMhe:false, editingId:null};
@@ -2058,7 +2447,8 @@ function renderVendorContactList(){
   const {vendor, isMhe, editingId}=activeVendorModal;
   if(!vendor) return;
   const contacts=getVendorList(vendor, isMhe);
-  const label=isMhe?(vendor==="Gear"?"Gear India":(vendor==="SRS"?mheGroupLabel(1):vendor)):vendor;
+  const customMatch=isMhe&&String(vendor).match(/^custom_mhe_(\d+)$/);
+  const label=isMhe?(vendor==="Gear"?"Gear India":(vendor==="SRS"?mheGroupLabel(1):(vendor==="ASC"?mheGroupLabel(4):(customMatch?mheGroupLabel(Number(customMatch[1])):vendor)))):vendor;
   $("contactModalTitle").textContent="📞 "+label+" Contacts";
   $("contactModalHint").textContent=`${isMhe?"MHE Vendor":"Contractor"} · ${contacts.length} contact${contacts.length===1?"":"s"} · Auto-saved`;
   if(!contacts.length){
@@ -2219,6 +2609,16 @@ function displayDate(iso){
 function fmtDate(){const iso=parseDisplayDate($("reportDate").value);return iso?displayDate(iso):$("reportDate").value.trim();}
 
 const CL_12H_NAMES=new Set(["SA","ASC","UHS"]);
+function isOnly12hModeActive(){
+ const shiftEl=$("shift");
+ if(!shiftEl||shiftEl.value!=="Shift C")return false;
+ let has8=false,has12=false;
+ contractors.forEach((n,i)=>{
+  if(val("c"+i)==="")return;
+  if(CL_12H_NAMES.has(n))has12=true;else has8=true;
+ });
+ return has12&&!has8;
+}
 function makeReport(){
  const shiftName=$("shift").value;
  let clEnteredPlan=0,hasClPlan=false,has8hCl=false,has12hCl=false;
@@ -2227,25 +2627,23 @@ function makeReport(){
   const v=val("c"+i), pl=val("cp"+i);
   if(v==="")return;
   if(CL_12H_NAMES.has(n))has12hCl=true;else has8hCl=true;
-  clEntered.push({n,v,pl});
+  clEntered.push({i,n,v,pl});
  });
  const isOnly12hShift=(shiftName==="Shift C"&&has12hCl&&!has8hCl);
- const rows=clEntered.map(({n,v,pl})=>{
-  if(!isOnly12hShift){
-   if(pl!=="")hasClPlan=true;
-   clEnteredPlan+=(pl===""?num(v):num(pl));
-   return `${n.padEnd(8)}: ${v}${pl!==""?" / "+num(pl)+" Plan":""}`;
-  }
-  return `${n.padEnd(8)}: ${v}`;
+ const rows=clEntered.map(({i,n,v,pl})=>{
+  const effPl=isOnly12hShift?val("plan12h_cp"+i):pl;
+  if(effPl!=="")hasClPlan=true;
+  clEnteredPlan+=(effPl===""?num(v):num(effPl));
+  return `${n.padEnd(8)}: ${v}${effPl!==""?" / "+num(effPl)+" Plan":""}`;
  });
  const shiftCode=shiftName.replace(/^Shift\s+/i,"");
  const shiftLabel=isOnly12hShift?`${shiftCode}-shift-HC status Report (7:00 pm to 7:00 am)`:`${shiftCode}-shift-HC status Report`;
  const L=[`*📅 ${fmtDate()}  | ${shiftLabel}*`];
- const rawClTotPlan=isOnly12hShift?"":val("contractorPlanTotal");
+ const rawClTotPlan=isOnly12hShift?val("plan12h_total"):val("contractorPlanTotal");
  if(rows.length||rawClTotPlan!==""){
   L.push("","*👷 CONTRACTOR HC*");
   if(rows.length)L.push("```",...rows,"```");
-  if(!isOnly12hShift&&(hasClPlan||rawClTotPlan!=="")){
+  if(hasClPlan||rawClTotPlan!==""){
    const clPlanOut=rawClTotPlan!==""?num(rawClTotPlan):clEnteredPlan;
    L.push(`*TOTAL PLAN : ${clPlanOut}*`);
   }
@@ -2260,7 +2658,7 @@ function makeReport(){
    const aLines=[];
    v.activities.forEach((a,ai)=>{
     const ap=val(`${b}_a${ai}_p`), al=val(`${b}_a${ai}_l`);
-    if(ap!=="")aLines.push(`    ${actLabel(b,ai,a)} : ${ap}${!isOnly12hShift&&al!==""?" / "+al+" Plan":""}`);
+    if(ap!=="")aLines.push(`    ${actLabel(b,ai,a)} : ${ap}${al!==""?" / "+al+" Plan":""}`);
    });
    if(b==="m1_0"){
     document.querySelectorAll("#srsExtraPhases .act").forEach(row=>{
@@ -2270,10 +2668,10 @@ function makeReport(){
    }
    if(p!==""||aLines.length){
     if(p!==""){
-     if(!isOnly12hShift&&pl!=="")hasMhePlan=true;
+     if(pl!=="")hasMhePlan=true;
      const effMPl=pl===""?num(p):num(pl);
      mheEnteredPlan+=effMPl;
-     vLines.push(`  ${vehicleLabel(gi,vi)} : ${p}${!isOnly12hShift&&pl!==""?" / "+num(pl)+" Plan":""}`);
+     vLines.push(`  ${vehicleLabel(gi,vi)} : ${p}${pl!==""?" / "+num(pl)+" Plan":""}`);
     }else{
      vLines.push(`  ${vehicleLabel(gi,vi)} :`);
     }
@@ -2282,10 +2680,10 @@ function makeReport(){
   });
   if(vLines.length)mheBlocks.push(`*${mheGroupLabel(gi)}* -`,...vLines,"");
  });
- const rawMheTotPlan=isOnly12hShift?"":val("mhePlanTotal");
+ const rawMheTotPlan=isOnly12hShift?(mheBlocks.length?val("mhePlanTotal"):""):val("mhePlanTotal");
  if(mheBlocks.length||rawMheTotPlan!==""){
   L.push("","*🚜 MHE HC*",...mheBlocks);
-  if(!isOnly12hShift&&(hasMhePlan||rawMheTotPlan!=="")){
+  if(hasMhePlan||rawMheTotPlan!==""){
    const mhePlanOut=rawMheTotPlan!==""?num(rawMheTotPlan):mheEnteredPlan;
    L.push(`*MHE Plan : ${mhePlanOut}*`);
   }
@@ -2438,11 +2836,144 @@ function renderMheSummary(){
  }).join("");
  totBar.innerHTML=`<span class="mst-chip">Present: ${allVehicleActual()}</span><span class="mst-chip">Plan: ${mhePlanEff()}</span>`;
 }
+const SAVED_12H_PLAN_KEY="hrManpowerSaved12hPlan_v1";
+const PLAN_12H_IDS=["plan12h_cp3","plan12h_cp4","plan12h_cp5","plan12h_total"];
+const UI_TOGGLES_KEY="hrManpowerUiToggles_v1";
+let plan12hIsLocked=false;
+function readUiToggles(){
+ try{const o=JSON.parse(safeStorageGet(UI_TOGGLES_KEY)||"{}");return o&&typeof o==="object"?o:{};}catch(_){return {};}
+}
+function writeUiToggles(patch){
+ const cur=Object.assign({},readUiToggles(),patch||{});
+ safeStorageSet(UI_TOGGLES_KEY,JSON.stringify(cur));
+}
+function setPlan12hCollapsed(collapsed,persist=true){
+ const body=$("plan12hBody"),btn=$("plan12hCollapseBtn"),sum=$("plan12hCollapsedSummary");
+ if(!body||!btn)return;
+ body.hidden=!!collapsed;
+ btn.setAttribute("aria-expanded",collapsed?"false":"true");
+ btn.textContent=collapsed?"▸ Show":"▾ Hide";
+ if(sum){
+  const a=val("plan12h_cp3"),b=val("plan12h_cp4"),c=val("plan12h_cp5");
+  const tot=val("plan12h_total")||((a||b||c)?String(saved12hPlanAutoSum()):"");
+  sum.textContent=tot?`SA ${a||0} · ASC ${b||0} · UHS ${c||0} (Plan ${tot})`:"No plan set";
+  sum.hidden=!collapsed;
+ }
+ if(persist)writeUiToggles({plan12hHidden:!!collapsed});
+}
+function setOverviewCollapsed(collapsed,persist=true){
+ const body=$("overviewBody"),btn=$("overviewToggleBtn");
+ if(!body||!btn)return;
+ body.hidden=!!collapsed;
+ btn.setAttribute("aria-expanded",collapsed?"false":"true");
+ btn.textContent=collapsed?"▸ Show":"▾ Hide";
+ if(!collapsed&&typeof renderChart==="function")renderChart();
+ if(persist)writeUiToggles({overviewHidden:!!collapsed});
+}
+function saved12hPlanRead(){
+ try{
+  const p=JSON.parse(safeStorageGet(SAVED_12H_PLAN_KEY)||"null");
+  return p&&p.fields&&typeof p.fields==="object"?p:null;
+ }catch(e){return null;}
+}
+function saved12hPlanAutoSum(){
+ return ["plan12h_cp3","plan12h_cp4","plan12h_cp5"].reduce((s,id)=>s+num(val(id)),0);
+}
+function refresh12hPlanUi(){
+ const box=$("plan12hBox"), badge=$("plan12hLockBadge"), btn=$("plan12hToggleBtn"), clr=$("plan12hClearBtn"), totEl=$("plan12h_total"), actTag=$("plan12hActiveTag"), body=$("plan12hBody");
+ if(!box||!badge||!btn)return;
+ const hasAny=PLAN_12H_IDS.some(id=>val(id)!=="");
+ const saved=saved12hPlanRead();
+ const locked=!!plan12hIsLocked;
+ PLAN_12H_IDS.forEach(id=>{const el=$(id);if(el)el.disabled=locked;});
+ box.classList.toggle("is-locked",locked);
+ const active12=isOnly12hModeActive();
+ box.classList.toggle("is-active-shift",active12);
+ if(actTag)actTag.hidden=!active12;
+ if(locked){
+  badge.className="plan12h-status is-locked";
+  badge.textContent="🔒 Saved & Locked";
+  btn.className="plan12h-edit-btn is-locked-btn";
+  btn.textContent="✏️ Edit 12h Plan";
+  if(clr)clr.hidden=true;
+ }else{
+  badge.className="plan12h-status is-editing";
+  badge.textContent=saved?"✏️ Editing — tap Save & Lock":"✏️ Enter & Save";
+  btn.className="plan12h-edit-btn";
+  btn.textContent="💾 Save & Lock";
+  if(clr)clr.hidden=!(hasAny||saved);
+ }
+ if(totEl)totEl.placeholder="Auto: "+saved12hPlanAutoSum();
+ if(body&&body.hidden)setPlan12hCollapsed(true,false);
+}
+function applySaved12hPlan(planObj=saved12hPlanRead()){
+ if(!planObj||!planObj.fields){
+  plan12hIsLocked=false;
+  refresh12hPlanUi();
+  return false;
+ }
+ PLAN_12H_IDS.forEach(id=>{
+  const el=$(id);
+  if(el&&typeof planObj.fields[id]==="string")el.value=planObj.fields[id];
+ });
+ plan12hIsLocked=planObj.locked!==false;
+ refresh12hPlanUi();
+ return true;
+}
+function toggleSaveEdit12hPlan(){
+ const msg=$("plan12hMsg");
+ if(plan12hIsLocked){
+  plan12hIsLocked=false;
+  setPlan12hCollapsed(false,true);
+  refresh12hPlanUi();
+  if(msg)msg.textContent="Unlocked for editing. Update values, then tap Save & Lock.";
+  const firstEl=$("plan12h_cp3");
+  if(firstEl){firstEl.focus();if(firstEl.select)firstEl.select();}
+  return;
+ }
+ const fields={};
+ let filled=0;
+ PLAN_12H_IDS.forEach(id=>{
+  const v=val(id);
+  if(v!=="")filled++;
+  fields[id]=v;
+ });
+ if(!filled){
+  if(saved12hPlanRead()){
+   if(!confirm("All 12-Hr Plan fields are blank. Clear the saved 12-Hr Plan?"))return;
+   safeStorageRemove(SAVED_12H_PLAN_KEY);
+   plan12hIsLocked=false;
+   refresh();
+   if(msg)msg.textContent="Saved 12-Hr Plan cleared.";
+   return;
+  }
+  if(msg)msg.textContent="Enter at least one 12-Hr Plan number first, then tap Save & Lock.";
+  return;
+ }
+ const res=safeStorageSet(SAVED_12H_PLAN_KEY,JSON.stringify({savedAt:new Date().toISOString(),locked:true,fields}));
+ plan12hIsLocked=true;
+ refresh();
+ if(msg){
+  msg.textContent=res.mode==="local"
+   ?`✓ 12-Hr Plan saved & locked (${filled} field${filled===1?"":"s"}) — stays fixed until you click Edit 12h Plan.`
+   :`✓ 12-Hr Plan locked for this session (${filled} field${filled===1?"":"s"}; browser blocked persistent storage).`;
+ }
+}
+function clearSaved12hPlan(){
+ const saved=saved12hPlanRead();
+ if(saved&&!confirm("Remove the saved 12-Hr Shift Plan?"))return;
+ PLAN_12H_IDS.forEach(id=>{const el=$(id);if(el)el.value="";});
+ safeStorageRemove(SAVED_12H_PLAN_KEY);
+ plan12hIsLocked=false;
+ refresh();
+ if($("plan12hMsg"))$("plan12hMsg").textContent="12-Hr Shift Plan cleared.";
+}
 function refresh(){
  $("contractorTotal").value=totalContractors();
  $("contractorPlanTotal").placeholder="Auto: "+totalContractorPlan();
  $("mhePlanTotal").placeholder="Auto: "+totalMhePlan();
  $("mheActualTotal").value=allVehicleActual();
+ refresh12hPlanUi();
  updateMheVendorTotals();
  renderMheSummary();
  $("output").value=makeReport();
@@ -2451,8 +2982,9 @@ function refresh(){
  updateWishBanner();
  if(typeof window.__refreshWalleAssistant==="function") window.__refreshWalleAssistant();
 }
-function collect(){const data={date:parseDisplayDate(val("reportDate")),shift:val("shift"),fields:{}};document.querySelectorAll("input,select,textarea").forEach(e=>{if(e.id&&!/^(directory|backup|vendorContact|vis)/.test(e.id))data.fields[e.id]=e.value});return data}
+function collect(){const data={date:parseDisplayDate(val("reportDate")),shift:val("shift"),fields:{}};document.querySelectorAll("input,select,textarea").forEach(e=>{if(e.id&&!/^(directory|backup|vendorContact|vis|plan12h_)/.test(e.id))data.fields[e.id]=e.value});return data}
 build();
+applySaved12hPlan();
 updateWishBanner();
 setInterval(updateWishBanner,60000);
 if($("appSignature"))$("appSignature").addEventListener("click",replayRobotSignature);
@@ -2479,13 +3011,21 @@ function setupOrdinalDate(displayId,pickerId){
 setupOrdinalDate("reportDate","reportDatePicker");
 setupOrdinalDate("combinedDate","combinedDatePicker");
 
-document.addEventListener("input",e=>{if(e.target&&e.target.id==="mheGrpName_1")saveCustomMheVendor(1,e.target.value);if(e.target.matches("input,select"))refresh()});
-document.addEventListener("change",e=>{if(e.target&&e.target.id==="mheGrpName_1")saveCustomMheVendor(1,e.target.value);if(e.target&&e.target.closest&&e.target.closest("#srsExtraPhases"))syncSrsExtraPhasesFromDom();if(e.target.matches("input,select"))refresh()});
+document.addEventListener("input",e=>{const vm=e.target&&e.target.id&&e.target.id.match(/^mheGrpName_(\d+)$/);if(vm)saveCustomMheVendor(Number(vm[1]),e.target.value);if(e.target.matches("input,select"))refresh()});
+document.addEventListener("change",e=>{const vm=e.target&&e.target.id&&e.target.id.match(/^mheGrpName_(\d+)$/);if(vm)saveCustomMheVendor(Number(vm[1]),e.target.value);if(e.target&&e.target.closest&&e.target.closest("#srsExtraPhases"))syncSrsExtraPhasesFromDom();if(e.target.matches("input,select"))refresh()});
 $("mheGroups").addEventListener("click",e=>{
+ const lockBtn=e.target.closest("[data-mhe-lock]");
+ if(lockBtn){toggleMheCardLock(Number(lockBtn.dataset.mheLock));return;}
+ const delVendorBtn=e.target.closest("[data-mhe-del]");
+ if(delVendorBtn){removeCustomMheVendor(Number(delVendorBtn.dataset.mheDel));return;}
  const del=e.target.closest("[data-srs-del]");if(!del)return;
  const row=del.closest(".act[data-srs-extra-idx]");
  if(row){row.remove();syncSrsExtraPhasesFromDom();refresh();draftSave();}
 });
+$("addMheVendorBtn").addEventListener("click",addCustomMheVendor);
+$("plan12hCollapseBtn").addEventListener("click",()=>setPlan12hCollapsed(!$("plan12hBody").hidden));
+$("overviewToggleBtn").addEventListener("click",()=>setOverviewCollapsed(!$("overviewBody").hidden));
+(()=>{const t=readUiToggles();if(t.plan12hHidden)setPlan12hCollapsed(true,false);if(t.overviewHidden)setOverviewCollapsed(true,false);})();
 $("refreshSubmissionsBtn").onclick=refreshSavedShift;
 (function(){
   const CALC_PREF_KEY="hrManpowerCalcPrefs_v1";
@@ -2578,7 +3118,7 @@ $("refreshSubmissionsBtn").onclick=refreshSavedShift;
           const p=num(pr),l=num(lr);
           if(l>0&&p<l){
             const vLabel=(f[b+"_name"]&&String(f[b+"_name"]).trim())||v.name;
-            out.push({where:`${shiftLbl} · MHE HC`,shiftShort:shiftLbl.split(" ")[0]+" "+shiftLbl.split(" ")[1],vendor:vName,vendorKey:g.name,isMhe:true,item:`${vName} — ${vLabel}`,p,l,short:l-p});
+            out.push({where:`${shiftLbl} · MHE HC`,shiftShort:shiftLbl.split(" ")[0]+" "+shiftLbl.split(" ")[1],vendor:vName,vendorKey:g.contactKey||g.name,isMhe:true,item:`${vName} — ${vLabel}`,p,l,short:l-p});
           }
         }
       });
@@ -2931,44 +3471,55 @@ function openClearModeModal(){
 function executeClearForm(mode){
   closeClearModeModal();
   const saved=savedPlanRead();
+  const saved12h=saved12hPlanRead();
   const cl12Ids=new Set();
   contractors.forEach((n,i)=>{ if(CL_12H_NAMES.has(n)){ cl12Ids.add("c"+i); cl12Ids.add("cp"+i); } });
   const isMheInput=id=>/^m\d+_|^mhePlanTotal$/.test(id);
+  const is12hSavedId=id=>/^plan12h_/.test(String(id||""));
+  const isLockedMheProtected=id=>{
+   const m=String(id||"").match(/^m(\d+)_\d+_l$/);
+   return !!(m&&isMheCardLocked(Number(m[1])));
+  };
   const p1Nums=document.querySelectorAll('main input[type="number"]');
   if(mode==="all"){
     p1Nums.forEach(e=>{
+      if(is12hSavedId(e.id)||isLockedMheProtected(e.id)) return;
       if(saved && isPlanFieldId(e.id)) return;
       e.value="";
     });
     if(saved) applySavedPlan(saved);
+    if(saved12h) applySaved12hPlan(saved12h);
+    applyAllLockedMheCards(false);
     document.querySelectorAll('select[id^="m"]:not([id$="_slot"])').forEach(s=>{s.value=s.dataset.default||s.options[0].value;});
     document.querySelectorAll("#shiftRemark,#quickRemark").forEach(e=>e.value="");
     draftClear();refresh();
     $("feedback").textContent=saved
-      ?"1. Cleared all Present counts and remarks. Saved Plan kept!"
-      :"1. All form values and remarks cleared. Saved submissions unchanged.";
+      ?"1. Cleared all Present counts and remarks. Saved Plans & locked MHE kept!"
+      :"1. All form values and remarks cleared (locked MHE/12h plans kept). Saved submissions unchanged.";
     return;
   }
   if(mode==="keep12h"){
     p1Nums.forEach(e=>{
-      if(cl12Ids.has(e.id)) return;
+      if(is12hSavedId(e.id) || cl12Ids.has(e.id) || isLockedMheProtected(e.id)) return;
       if(saved && isPlanFieldId(e.id)) return;
       e.value="";
     });
     if(saved){
       Object.keys(saved.fields).forEach(id=>{
-        if(!cl12Ids.has(id) && isPlanFieldId(id) && $(id)) $(id).value=saved.fields[id];
+        if(!cl12Ids.has(id) && isPlanFieldId(id) && !isLockedMheProtected(id) && $(id)) $(id).value=saved.fields[id];
       });
     }
+    if(saved12h) applySaved12hPlan(saved12h);
+    applyAllLockedMheCards(false);
     document.querySelectorAll('select[id^="m"]:not([id$="_slot"])').forEach(s=>{s.value=s.dataset.default||s.options[0].value;});
     document.querySelectorAll("#shiftRemark,#quickRemark").forEach(e=>e.value="");
     draftSave();refresh();
-    $("feedback").textContent="2. Kept 12-Hr Shifts (SA, ASC, UHS) and cleared 8-Hr CL, MHE & remarks.";
+    $("feedback").textContent="2. Kept 12-Hr Shifts (SA, ASC, UHS) and cleared 8-Hr CL, MHE Present & remarks.";
     return;
   }
   if(mode==="keepMhe12h"){
     p1Nums.forEach(e=>{
-      if(cl12Ids.has(e.id) || isMheInput(e.id)) return;
+      if(is12hSavedId(e.id) || cl12Ids.has(e.id) || isMheInput(e.id) || isLockedMheProtected(e.id)) return;
       if(saved && isPlanFieldId(e.id)) return;
       e.value="";
     });
@@ -2977,6 +3528,8 @@ function executeClearForm(mode){
         if(!cl12Ids.has(id) && !isMheInput(id) && isPlanFieldId(id) && $(id)) $(id).value=saved.fields[id];
       });
     }
+    if(saved12h) applySaved12hPlan(saved12h);
+    applyAllLockedMheCards(true);
     document.querySelectorAll("#shiftRemark,#quickRemark").forEach(e=>e.value="");
     draftSave();refresh();
     $("feedback").textContent="3. Kept MHE + 12-Hr Shifts (SA, ASC, UHS) and cleared 8-Hr CL (Krithik, GDS, SRS).";
@@ -3033,7 +3586,7 @@ function ledgerShiftMetricsFromRecord(rec){
   }
   const manualCl=f.contractorPlanTotal!==""&&f.contractorPlanTotal!=null?Number(f.contractorPlanTotal):null;
   const clA=cl8A+cl12A, clP=manualCl!==null?manualCl:(cl8P+cl12P);
-  const mheIds=["m0_0","m0_1","m0_2","m1_0","m2_0","m2_1","m2_2","m2_3","m3_0","m4_0"];
+  const mheIds=collectMheIdsFromFields(f);
   let mheA=0,mhePAuto=0;
   mheIds.forEach(id=>{
     const pv=Number(f[id+"_p"]||0), lv=f[id+"_l"]!==""&&f[id+"_l"]!=null?Number(f[id+"_l"]):pv;
@@ -3323,10 +3876,11 @@ function refreshSavedShift(){
   if(!confirm(`Load saved ${shift} data for ${displayDate(date)}? Current form values will be replaced.`)) return;
   const fields=record.fields||{};
   Object.keys(fields).forEach(id=>{
-    if(["reportDate","reportDatePicker","combinedDate","combinedDatePicker","shift"].includes(id)) return;
+    if(["reportDate","reportDatePicker","combinedDate","combinedDatePicker","shift"].includes(id)||/^plan12h_/.test(id)) return;
     const el=$(id);
     if(el) el.value=fields[id];
   });
+  applyAllLockedMheCards(true);
   $("reportDate").value=displayDate(date);
   $("reportDatePicker").value=date;
   $("combinedDate").value=displayDate(date);
@@ -3414,7 +3968,7 @@ function makeReportSheet(date, records){
   }
 
   const shiftNames=["Shift A","Shift B","Shift C"];
-  const mheIds=["m0_0","m0_1","m0_2","m2_0","m2_1","m2_2","m2_3","m1_0","m3_0","m4_0"];
+  const mheIds=collectMheIdsFromRecords(records, shiftNames);
   const clShiftTotals=(rec)=>{
     if(!rec) return null;
     const f=rec.fields||{};
@@ -3484,13 +4038,7 @@ function makeReportSheet(date, records){
   push(["","","","Plan","Present","Plan","Present","Plan","Present","",""], mh3St, 19);
 
   // MHE Vendor & Vehicle Rows (B..J)
-  const mheGroups = [
-    {vendor:"Watrana", vehicles:[["RT","m0_0"],["FLT","m0_1"],["Wat-Clamp","m0_2"]]},
-    {vendor:"Fonty", vehicles:[["RT","m2_0"],["DDRT",null],["FLT","m2_1"],["LRT","m2_2"],["TBR","m2_3"]]},
-    {vendor:mheGroupLabelFromRecords(records,1), vehicles:[["RT","m1_0"]]},
-    {vendor:"Gear India", vehicles:[["Clamp","m3_0"]]},
-    {vendor:"ASC", vehicles:[["RT","m4_0"]]}
-  ];
+  const mheGroups = buildExportMheSpec(records, shiftNames);
   let mheRowIdx=0;
   for(const group of mheGroups){
     const gSt = fillRange(Array(11).fill(-1),1,9,4);
@@ -4086,13 +4634,7 @@ function buildCombinedPdfBlob(date, records){
     const plan=manual!==null?manual:cpField.reduce((t,k,i)=>t+(f[k]!==""&&f[k]!=null?Number(f[k]):Number(f[cField[i]]||0)),0);
     return {present,plan};
   };
-  const mheSpec=[
-    {vendor:"Watrana",vehicles:[["RT","m0_0"],["FLT","m0_1"],["Wat-Clamp","m0_2"]]},
-    {vendor:"Fonty",vehicles:[["RT","m2_0"],["FLT","m2_1"],["LRT","m2_2"],["TBR","m2_3"]]},
-    {vendor:mheGroupLabelFromRecords(records,1),vehicles:[["RT","m1_0"]]},
-    {vendor:"Gear India",vehicles:[["Clamp","m3_0"]]},
-    {vendor:"ASC",vehicles:[["RT","m4_0"]]}
-  ];
+  const mheSpec=buildExportMheSpec(records,shiftNames).map(g=>({vendor:g.vendor,vehicles:g.vehicles.filter(v=>v[1])}));
   const mheIds=mheSpec.flatMap(g=>g.vehicles.map(v=>v[1]));
   const mheTotals=rec=>{
     if(!rec) return null;
@@ -4177,8 +4719,9 @@ function buildCombinedPdfBlob(date, records){
     cell(x2[ci],y,colW2[ci],mhH,lbl,{bg:"#0F6B78",border:"#4B939D",fg:"#FFFFFF",sz:7.5,bold:true,align:ci<2?"left":"center"});
   });
   y+=mhH;
+  const mheRowH=mheIds.length>12?Math.max(11.5,Math.min(16,Math.floor(196/mheIds.length*10)/10)):rh;
   mheSpec.forEach(g=>{
-    const spanH=rh*g.vehicles.length;
+    const spanH=mheRowH*g.vehicles.length;
     cell(x2[0],y,colW2[0],spanH,g.vendor,{bg:"#F8FAFC",fg:"#0F6B78",sz:8,bold:true,align:"left"});
     g.vehicles.forEach(([vName,id])=>{
       let vPres=0, vPlan=0, dispName=vName;
@@ -4186,20 +4729,20 @@ function buildCombinedPdfBlob(date, records){
         const rec=records[sh];
         if(rec&&rec.fields&&rec.fields[id+"_name"]) dispName=rec.fields[id+"_name"];
       });
-      cell(x2[1],y,colW2[1],rh,dispName,{bg:"#FFFFFF",fg:"#172B4D",sz:8,align:"left"});
+      cell(x2[1],y,colW2[1],mheRowH,dispName,{bg:"#FFFFFF",fg:"#172B4D",sz:8,align:"left"});
       shiftNames.forEach((sh,si)=>{
         const rec=records[sh], f=rec?rec.fields:{};
         const p=rec?Number(f[id+"_p"]||0):null;
         const pl=rec?(f[id+"_l"]!==""&&f[id+"_l"]!=null?Number(f[id+"_l"]):p):null;
         if(rec){ vPres+=p; vPlan+=pl; }
-        cell(x2[2+si*2],y,colW2[2+si*2],rh,rec?String(pl):"-",{bg:"#FFFFFF",sz:8});
-        cell(x2[3+si*2],y,colW2[3+si*2],rh,rec?String(p):"-",{bg:"#FFFFFF",sz:8});
+        cell(x2[2+si*2],y,colW2[2+si*2],mheRowH,rec?String(pl):"-",{bg:"#FFFFFF",sz:8});
+        cell(x2[3+si*2],y,colW2[3+si*2],mheRowH,rec?String(p):"-",{bg:"#FFFFFF",sz:8});
       });
       const d=vPres-vPlan;
-      cell(x2[8],y,colW2[8],rh,String(vPres),{bg:"#FFFFFF",sz:8,bold:true});
-      cell(x2[9],y,colW2[9],rh,String(vPlan),{bg:"#FFFFFF",sz:8});
-      cell(x2[10],y,colW2[10],rh,diffFmt(d),{bg:"#FFFFFF",fg:diffColor(d),sz:8,bold:true});
-      y+=rh;
+      cell(x2[8],y,colW2[8],mheRowH,String(vPres),{bg:"#FFFFFF",sz:8,bold:true});
+      cell(x2[9],y,colW2[9],mheRowH,String(vPlan),{bg:"#FFFFFF",sz:8});
+      cell(x2[10],y,colW2[10],mheRowH,diffFmt(d),{bg:"#FFFFFF",fg:diffColor(d),sz:8,bold:true});
+      y+=mheRowH;
     });
   });
   let mheGrandPres=0, mheGrandPlan=0;
@@ -4274,13 +4817,8 @@ function getVisualizerMetrics(records, shiftFilter="ALL"){
   const cNames=["Krithik","GDS","SRS","SA","ASC","UHS"];
   const cField=["c0","c1","c2","c3","c4","c5"];
   const cpField=["cp0","cp1","cp2","cp3","cp4","cp5"];
-  const mheVendors=[
-    {name:"Watrana",ids:["m0_0","m0_1","m0_2"]},
-    {name:"Fonty",ids:["m2_0","m2_1","m2_2","m2_3"]},
-    {name:mheGroupLabelFromRecords(records,1,activeShifts),ids:["m1_0"]},
-    {name:"Gear India",ids:["m3_0"]},
-    {name:"ASC",ids:["m4_0"]}
-  ];
+  const expMheSpec=buildExportMheSpec(records,activeShifts).map(g=>({vendor:g.vendor,vehicles:g.vehicles.filter(v=>v[1])}));
+  const mheVendors=expMheSpec.map(g=>({name:g.vendor,ids:g.vehicles.map(v=>v[1])}));
   const clItems=cNames.map((name,i)=>{
     let present=0, plan=0;
     activeShifts.forEach(sh=>{
@@ -4334,7 +4872,10 @@ function getVisualizerMetrics(records, shiftFilter="ALL"){
     const mlp=mm!==null?mm:allMheIds.reduce((t,id)=>t+(f[id+"_l"]!==""&&f[id+"_l"]!=null?Number(f[id+"_l"]):Number(f[id+"_p"]||0)),0);
     return {shift:sh,submitted:true,present:cp+mp,plan:clp+mlp};
   });
-  const eqDef=[["RT","m0_0"],["RT","m2_0"],["RT","m2_2"],["RT","m2_3"],["RT","m1_0"],["RT","m4_0"],["FLT","m0_1"],["FLT","m2_1"],["Clamp","m0_2"],["Clamp","m3_0"]];
+  const eqDef=expMheSpec.flatMap(g=>g.vehicles.map(([vNm,id])=>{
+    const lc=String(vNm||"").trim().toLowerCase().replace(/\s+/g," ");
+    return [BUILTIN_MHE_SLOTS[lc]||vNm,id];
+  }));
   const eqBuckets=new Map([["RT",{name:"RT",present:0,plan:0}],["FLT",{name:"FLT",present:0,plan:0}],["Clamp",{name:"Clamp",present:0,plan:0}]]);
   eqDef.forEach(([defSlot,id])=>{
     activeShifts.forEach(sh=>{
@@ -4732,12 +5273,12 @@ refresh();
 /* ---------- v2 additions: draft auto-save + auto shift/date ---------- */
 const DRAFT_KEY="hrManpowerDraft_v1";
 let draftTimer=null;
-function draftFields(){const f={};document.querySelectorAll("input,select,textarea").forEach(e=>{if(!e.id||/^(directory|backup|vendorContact|vis|reportDate|combinedDate|shift$)/.test(e.id))return;f[e.id]=e.value});return f}
+function draftFields(){const f={};document.querySelectorAll("input,select,textarea").forEach(e=>{if(!e.id||/^(directory|backup|vendorContact|vis|reportDate|combinedDate|shift$|plan12h_)/.test(e.id))return;f[e.id]=e.value});return f}
 function draftSave(forceMeta=false){
  draftTimer=null;
  try{
   const prev=draftRead();
-  const hasPresent=[...document.querySelectorAll('input[type="number"]')].some(e=>!isPlanFieldId(e.id)&&e.value!=="");
+  const hasPresent=[...document.querySelectorAll('input[type="number"]')].some(e=>!isPlanFieldId(e.id)&&!/^plan12h_/.test(e.id)&&e.value!=="");
   const hasRemark=$("shiftRemark").value.trim()!==""||$("quickRemark").value.trim()!=="";
   const hasMeta=forceMeta||!!(prev&&prev.userPicked);
   if(!hasPresent&&!hasRemark&&!hasMeta){localStorage.removeItem(DRAFT_KEY);return;}
@@ -4754,6 +5295,7 @@ function draftRead(){try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"nu
 function draftApply(d){
  ensureSrsExtraPhasesFromFields(d.fields);
  Object.keys(d.fields).forEach(id=>{const el=$(id);if(el)el.value=d.fields[id]});
+ applyAllLockedMheCards(true);
  if(d.date){$("reportDate").value=displayDate(d.date);$("reportDatePicker").value=d.date;$("combinedDate").value=displayDate(d.date);$("combinedDatePicker").value=d.date}
  if(d.shift)$("shift").value=d.shift;
  $("autoShiftHint").hidden=true;
@@ -4793,7 +5335,7 @@ const PLAN_FIELD_RE=/^(cp\d+|m\d+_\d+(?:_a\d+)?_l|contractorPlanTotal|mhePlanTot
 function isPlanFieldId(id){return PLAN_FIELD_RE.test(String(id||""));}
 function savedPlanRead(){
   try{
-    const p=JSON.parse(localStorage.getItem(SAVED_PLAN_KEY)||"null");
+    const p=JSON.parse(safeStorageGet(SAVED_PLAN_KEY)||"null");
     return p&&p.fields&&typeof p.fields==="object"?p:null;
   }catch(e){return null;}
 }
@@ -4812,6 +5354,8 @@ function applySavedPlan(planObj=savedPlanRead()){
   if(!planObj||!planObj.fields) return false;
   Object.keys(planObj.fields).forEach(id=>{
     if(!isPlanFieldId(id)) return;
+    const m=id.match(/^m(\d+)_\d+_l$/);
+    if(m&&isMheCardLocked(Number(m[1]))) return;
     const el=$(id);
     if(el) el.value=planObj.fields[id];
   });
@@ -4832,23 +5376,21 @@ function saveCurrentPlan(){
     document.querySelectorAll("[data-save-plan-btn]").forEach(b=>{const t=b.textContent;b.textContent="Enter Plan first";setTimeout(()=>{b.textContent=t;},1800);});
     return;
   }
-  try{
-    localStorage.setItem(SAVED_PLAN_KEY, JSON.stringify({savedAt:new Date().toISOString(), fields}));
-    updateSavedPlanUI();
-    fb.textContent=`✓ Saved Plan (${filled} field${filled===1?"":"s"}). It will stay filled across dates and Clear Form until you change it.`;
-    document.querySelectorAll("[data-save-plan-btn],#savePlanBtn").forEach(b=>{
-      if(!b.dataset.origLabel) b.dataset.origLabel=b.textContent;
-      b.textContent="✓ Plan Saved";
-      clearTimeout(b._savedTimer);
-      b._savedTimer=setTimeout(()=>{b.textContent=b.dataset.origLabel;},2000);
-    });
-  }catch(e){
-    fb.textContent="Could not save Plan. Browser storage may be unavailable.";
-  }
+  const res=safeStorageSet(SAVED_PLAN_KEY, JSON.stringify({savedAt:new Date().toISOString(), fields}));
+  updateSavedPlanUI();
+  fb.textContent=res.mode==="local"
+   ?`✓ Saved Plan (${filled} field${filled===1?"":"s"}). It will stay filled across dates and Clear Form until you change it.`
+   :`✓ Saved Plan for this session (${filled} fields; browser blocked persistent storage).`;
+  document.querySelectorAll("[data-save-plan-btn],#savePlanBtn").forEach(b=>{
+    if(!b.dataset.origLabel) b.dataset.origLabel=b.textContent;
+    b.textContent="✓ Plan Saved";
+    clearTimeout(b._savedTimer);
+    b._savedTimer=setTimeout(()=>{b.textContent=b.dataset.origLabel;},2000);
+  });
 }
 function clearSavedPlan(){
   if(!confirm("Remove the Saved Plan? After removing, Clear Form will clear Plan fields too.")) return;
-  try{localStorage.removeItem(SAVED_PLAN_KEY);}catch(e){}
+  safeStorageRemove(SAVED_PLAN_KEY);
   updateSavedPlanUI();
   $("planCopyFeedback").textContent="Saved Plan removed.";
 }
@@ -4914,17 +5456,21 @@ function copyPlanFromPrevious(){
  if(!date){fb.textContent="Select a valid Report Date first.";return;}
  const pk=previousShiftKey(date,shift),[pd,ps]=pk.split("|"),rec=readSubmissions()[pk];
  if(!rec||!rec.fields){fb.textContent=`No saved ${ps} found for ${displayDate(pd)}. Submit that shift first (only the latest 3 dates are kept).`;return;}
- const ids=Object.keys(rec.fields).filter(id=>/^(cp\d+|m\d+_\d+(?:_a\d+)?_l|contractorPlanTotal|mhePlanTotal)$/.test(id)&&$(id));
+ const ids=Object.keys(rec.fields).filter(id=>{
+  if(!/^(cp\d+|m\d+_\d+(?:_a\d+)?_l|contractorPlanTotal|mhePlanTotal)$/.test(id)||!$(id))return false;
+  const m=id.match(/^m(\d+)_\d+_l$/);
+  return !(m&&isMheCardLocked(Number(m[1])));
+ });
  if(!ids.some(id=>String(rec.fields[id]).trim()!=="")){fb.textContent=`${ps} on ${displayDate(pd)} has no Plan values to copy.`;return;}
  if(ids.some(id=>$(id).value!==""&&$(id).value!==rec.fields[id])&&!confirm(`Replace the Plan values currently entered with the ${ps} Plan values from ${displayDate(pd)}?`))return;
  ids.forEach(id=>{$(id).value=rec.fields[id]});
  refresh();draftQueue();
  fb.textContent=`Plan copied from ${ps} (${displayDate(pd)}). Now enter the Present counts.`;
 }
-const BACKUP_KEYS={submissions:"hrManpowerShiftSubmissions_v1",directory:"hrManpowerPhoneDirectory_v1",recent:"hrManpowerPhoneDirectoryRecent_v1",vendorContacts:VENDOR_CONTACTS_KEY,savedPlan:SAVED_PLAN_KEY,dailyLedger:DAILY_LEDGER_KEY};
+const BACKUP_KEYS={submissions:"hrManpowerShiftSubmissions_v1",directory:"hrManpowerPhoneDirectory_v1",recent:"hrManpowerPhoneDirectoryRecent_v1",vendorContacts:VENDOR_CONTACTS_KEY,savedPlan:SAVED_PLAN_KEY,saved12hPlan:SAVED_12H_PLAN_KEY,ascMheSaved:ASC_MHE_LOCK_KEY,customMheList:CUSTOM_MHE_LIST_KEY,dailyLedger:DAILY_LEDGER_KEY};
 function backupExport(){
- const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
- const payload={app:"hr-manpower-tracker",version:3,exportedAt:new Date().toISOString(),submissions:read(BACKUP_KEYS.submissions)||{},directory:read(BACKUP_KEYS.directory)||[],recent:read(BACKUP_KEYS.recent)||[],vendorContacts:read(BACKUP_KEYS.vendorContacts)||{contractor:vendorContacts,mhe:mheVendorContacts},savedPlan:read(BACKUP_KEYS.savedPlan)||null,dailyLedger:read(BACKUP_KEYS.dailyLedger)||{}};
+ const read=k=>{try{return JSON.parse(safeStorageGet(k)||"null")}catch(e){return null}};
+ const payload={app:"hr-manpower-tracker",version:3,exportedAt:new Date().toISOString(),submissions:read(BACKUP_KEYS.submissions)||{},directory:read(BACKUP_KEYS.directory)||[],recent:read(BACKUP_KEYS.recent)||[],vendorContacts:read(BACKUP_KEYS.vendorContacts)||{contractor:vendorContacts,mhe:mheVendorContacts},savedPlan:read(BACKUP_KEYS.savedPlan)||null,saved12hPlan:read(BACKUP_KEYS.saved12hPlan)||null,ascMheSaved:read(BACKUP_KEYS.ascMheSaved)||null,customMheList:read(BACKUP_KEYS.customMheList)||[],dailyLedger:read(BACKUP_KEYS.dailyLedger)||{}};
  const blob=new Blob([JSON.stringify(payload,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`HR_Manpower_Backup_${localIso()}.json`;
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
@@ -4955,6 +5501,21 @@ function backupImport(file){
     localStorage.setItem(BACKUP_KEYS.savedPlan,JSON.stringify(o.savedPlan));
     applySavedPlan(o.savedPlan); updateSavedPlanUI(); refresh();
    }
+   if(o.saved12hPlan&&o.saved12hPlan.fields&&typeof o.saved12hPlan.fields==="object"){
+    safeStorageSet(BACKUP_KEYS.saved12hPlan,JSON.stringify(o.saved12hPlan));
+    applySaved12hPlan(o.saved12hPlan); refresh();
+   }
+   if(o.ascMheSaved&&typeof o.ascMheSaved==="object"){
+    safeStorageSet(BACKUP_KEYS.ascMheSaved,JSON.stringify(o.ascMheSaved));
+   }
+   if(Array.isArray(o.customMheList)){
+    safeStorageSet(BACKUP_KEYS.customMheList,JSON.stringify(o.customMheList));
+   }
+   syncMheGroupsRegistry();
+   buildMheGroups();
+   applyAllLockedMheCards(true);
+   updateVendorContactButtons();
+   refresh();
    if(o.dailyLedger&&typeof o.dailyLedger==="object"&&!Array.isArray(o.dailyLedger)){
     writeDailyLedger(Object.assign({},readDailyLedger(),o.dailyLedger));
     if(typeof window.__refreshDailyLedgerUi==="function") window.__refreshDailyLedgerUi();
@@ -4970,6 +5531,8 @@ function backupImport(file){
 }
 $("savePlanBtn").addEventListener("click",saveCurrentPlan);
 $("clearSavedPlanBtn").addEventListener("click",clearSavedPlan);
+$("plan12hToggleBtn").addEventListener("click",toggleSaveEdit12hPlan);
+$("plan12hClearBtn").addEventListener("click",clearSaved12hPlan);
 $("copyPlanBtn").addEventListener("click",copyPlanFromPrevious);
 $("backupExportBtn").addEventListener("click",backupExport);
 $("backupImportBtn").addEventListener("click",()=>$("backupImportFile").click());
